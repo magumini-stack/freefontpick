@@ -44,6 +44,8 @@ services:
   # 처음 한 번은 폰트 목록을 만들어야 한다(앱이 떠 있는 상태에서):
   #   docker compose exec finder python build_catalog.py
   # 타닥타닥 폰트는 /srv/freefontpick/finder_data/tdtd 에 tdtd-webfont 의 out/fonts.json 과 out/full 을 올려 두면 같이 들어간다.
+  # '비슷한 유료 폰트'(산돌구름 견본, 2026-11-30)는 /srv/freefontpick/finder_data/paid 에 paid.json·paid_ko.npz·img/ 를 풀어 두면 켜진다
+  # (finder/build_paid.py 가 만든 paid_data.tar.gz — 저장소에는 없음). 없으면 칸만 안 보이고 나머지는 그대로다.
   finder:
     build: ./finder
     image: freefontpick-finder:latest

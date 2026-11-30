@@ -107,6 +107,24 @@ async def similar(fid: str, w: int, text: str, style: str | None = None, image_i
         return _off()
 
 
+@router.get("/paid_img")
+async def paid_img(f: str):
+    """비슷한 유료 폰트(산돌구름 견본 그림) — finder 의 /data/paid/img 를 그대로 넘긴다. 검색엔진 색인은 막는다."""
+    if not FINDER_URL:
+        return _off()
+    try:
+        async with httpx.AsyncClient(timeout=TIMEOUT) as c:
+            r = await c.get(FINDER_URL + "/find/paid_img", params={"f": f[:24]})
+        if r.status_code != 200:
+            return Response(status_code=r.status_code)
+        return Response(r.content, media_type="image/webp",
+                        headers={"Cache-Control": "public, max-age=86400", "X-Robots-Tag": "noindex, nofollow"})
+    except httpx.TimeoutException:
+        return _busy()
+    except Exception:
+        return _off()
+
+
 @router.get("/render")
 async def render(fid: str, w: int, text: str, h: int = 56):
     if not FINDER_URL:

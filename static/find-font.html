@@ -261,6 +261,14 @@ transition:border-color .15s;}
     /* display:flex 가 hidden 속성을 이겨서 찾는 중에도 '비슷한 게 없어요'가 보였다(10/23) */
     .ff-fb[hidden],.ff-trail[hidden]{display:none}
     .ff-group{font-size:13px;font-weight:800;color:var(--text-secondary);margin:6px 2px -2px}
+    /* 비슷한 유료 폰트(2026-11-30 사용자님) — 산돌구름 견본 문장 그림. 결과 아래 별도 칸이라 위 후보 목록과 섞이지 않는다(서버 paid) */
+    .ff-paid{margin-top:18px;padding-top:14px;border-top:1px dashed var(--border-hover)}
+    .ff-paid-title{font-size:15px;font-weight:800;margin:0 0 4px;letter-spacing:-.2px}
+    .ff-paid-title small{font-size:12px;font-weight:600;color:var(--text-muted);margin-left:4px}
+    .ff-paid-note{font-size:12px;color:var(--text-muted);margin:0 0 4px;line-height:1.6;word-break:keep-all}
+    .ff-paid-card{border:1px solid var(--border);border-radius:var(--radius-md);padding:10px 12px;background:var(--bg-card);margin-top:8px}
+    .ff-paid-card img{display:block;max-width:100%;height:auto;background:#fff;border-radius:6px;padding:4px 6px;margin-top:6px}
+    .ff-badge.paid{background:var(--bg-secondary);color:var(--text-primary);border:1px solid var(--border-hover)}
     /* 좁혀 가기(2026-10-21): '이 느낌으로 더 보기' — 시안 폰트픽\폰트찾기_시안. 갈래 칩은 10/22 사용자님이 빼라 하심 */
     .ff-more{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:800;padding:6px 10px;border-radius:8px;border:1px solid var(--accent);background:var(--bg-card);color:var(--accent);cursor:pointer;font-family:inherit}
     .ff-more:hover{background:var(--accent-light)}
@@ -751,7 +759,8 @@ document.addEventListener('keydown', function(e){
 <script>
 /* ── 이미지로 비슷한 폰트 찾기 ─────────────────────────────────────
    서버: POST /api/find/detect(이미지) → {image_id, width, height, lines[{i, quad, text}]}
-         POST /api/find/match {image_id, line, text?} → {text, read, verdict, results[{fid, w, name, maker, source, link, why, group}]}
+         POST /api/find/match {image_id, line, text?} → {text, read, verdict, results[{fid, w, name, maker, source, link, why, group}], paid[{key, name, brand, img, w, h, link}]}
+         GET  /api/find/paid_img?f=<파일>.webp → 비슷한 유료 폰트(산돌구름 견본 문장 그림)
          GET  /api/find/similar?fid&w&text&image_id&line → {anchor, results} — '이 느낌으로 더 보기'(폰트끼리 견줌)
          GET  /api/find/render?fid&w&text → PNG
    좁혀 가기(2026-10-21 사용자님): 결과마다 '이 느낌으로 더 보기'(그 폰트와 닮은 폰트, 또 누르면 계속 좁혀 감), '← 처음 결과로'.
@@ -924,17 +933,30 @@ document.addEventListener('keydown', function(e){
     }).join('');
   }
 
+  // 비슷한 유료 폰트(2026-11-30, 서버 paid) — 산돌구름이 기본으로 보여 주는 견본 문장 그림(입력한 문장이 아니다). 눌러 보면 산돌구름 상세 페이지.
+  function paidHtml(items){
+    if(!items || !items.length) return '';
+    return '<div class="ff-paid"><h3 class="ff-paid-title">비슷한 유료 폰트<small>산돌구름</small></h3>'
+      + '<p class="ff-paid-note">산돌구름에서 파는 폰트 중 사진 글자와 결이 닮은 후보예요. 아래 글자는 입력한 문장이 아니라 산돌구름이 기본으로 보여 주는 견본 문장이고, 이용 조건과 가격은 산돌구름에서 확인해 주세요.</p>'
+      + items.map(function(p){
+        var brand = p.brand && !/^산돌/.test(p.brand) ? ' · ' + esc(p.brand) : '';
+        return '<div class="ff-paid-card"><div class="ff-head">' + esc(p.name) + '<span class="ff-badge paid">유료 · 산돌구름' + brand + '</span></div>'
+          + '<img src="/api/find/paid_img?f=' + encodeURIComponent(p.img) + '" alt="' + esc(p.name) + ' 견본 문장" width="' + Math.round(p.w / 2) + '" height="' + Math.round(p.h / 2) + '" loading="lazy">'
+          + '<div class="ff-actions"><a href="' + esc(p.link) + '" target="_blank" rel="noopener nofollow" data-paid="' + esc(p.key) + '">산돌구름에서 보기</a></div></div>';
+      }).join('') + '</div>';
+  }
+
   function render(j){
     view.mode = 'first'; view.anchor = null; view.first = j;
     view.text = j.text || textIn.value || '';
     var text = view.text;
     trail.hidden = true; anchorBox.hidden = true;
     fbCtx = { imageId: state.imageId, line: state.line };
-    if(!j.results || !j.results.length){ list.innerHTML = ''; none.hidden = false; fb.hidden = true; return; }
+    if(!j.results || !j.results.length){ list.innerHTML = paidHtml(j.paid); none.hidden = false; fb.hidden = true; return; }
     loose.hidden = j.verdict !== 'loose';   // 모양이 똑같은 폰트는 없고 느낌이 비슷한 것들(엔진 _list_first)
     var hand = !!(j.hand && state.cropUrl);
     list.innerHTML = (hand ? '<p class="ff-hand-note">손글씨는 사람마다 결이 달라 똑같은 폰트가 없을 수 있어요. 사진 글자와 나란히 놓고 골라 보세요.</p>' : '')
-      + listHtml(j.results, text, true, hand);
+      + listHtml(j.results, text, true, hand) + paidHtml(j.paid);
     setOn(noLike, false); fb.hidden = false;
   }
 
@@ -977,6 +999,11 @@ document.addEventListener('keydown', function(e){
     var a = e.target.closest ? e.target.closest('a[data-act]') : null; if(!a) return;
     var card = a.closest('.ff-cand'); if(!card) return;
     sendClick(a.getAttribute('data-act'), card.getAttribute('data-fid'), +card.getAttribute('data-w'));
+  });
+  // 비슷한 유료 폰트 칸의 '산돌구름에서 보기' — 눌러 본 수만 센다(data-paid = 보여 준 그림 파일 이름)
+  list.addEventListener('click', function(e){
+    var a = e.target.closest ? e.target.closest('a[data-paid]') : null; if(!a) return;
+    sendClick('paid', a.getAttribute('data-paid'), 0);
   });
   trail.addEventListener('click', function(e){
     var b = e.target.closest ? e.target.closest('.ff-back') : null; if(!b || !view.first || state.busy) return;

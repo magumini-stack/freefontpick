@@ -1,0 +1,137 @@
+"""산돌구름 견본 캡처 → 폰트 찾기 '비슷한 유료 폰트' 칸 자료 (2026-11-30, 사용자님 "그 방식으로 진행해줘").
+
+캡처 폴더(projects\\폰트픽\\산돌견본_2026-11-27: capture.jsonl·shots\\)에서
+  paid_ko.npz  한글 문구 견본의 줄 벡터(사이트 눈 = eyeline.main 그대로, float16) + 순서 맞춘 gid
+  paid.json    폰트마다 이름·브랜드·상세 주소·그림 크기
+  img\\<gid>.webp  화면에 보여 줄 작게 자른 견본 그림(앞 몇 글자만)
+을 만든다. **저장소에 넣지 않는다** — 서버 /data/paid 에 풀어 둔다(finder/service.py 가 있으면 읽고, 없으면 칸을 숨긴다).
+
+    python build_paid.py <캡처 폴더> <내보낼 폴더> [--limit N]
+
+고르는 법(사용자님 규칙)
+  · 한글 견본 문구가 그 폰트로 그려진 것만(글꼴 로드 완료·대체 글꼴 의심 없음). 영문 견본은 아직 안 씀(검증 전).
+  · 락폰트(사용자님 쪽 폰트 — 타닥타닥에서 판다)는 뺀다.
+  · 산돌구름 '무료 폰트' 코너 자료는 어디에도 쓰지 않는다(11/30 사용자님 지시). 그 코너에 있는 폰트와 이름이 같은 것은
+    유료 목록에서도 뺀다(capture_free.jsonl 은 이름 대조에만 읽는다).
+이름이 우리 목록(폰트픽·타닥타닥·RixFont)과 같은 폰트는 서비스가 뜰 때 서버 목록으로 거른다(service.py _paid_load).
+"""
+import argparse
+import json
+import os
+import re
+import sys
+
+import cv2
+import numpy as np
+from PIL import Image
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import engine_v0 as E
+import eyeline
+
+SENTENCE_KO = "초록빛"                       # 산돌구름 기본 견본 문구의 첫 낱말(한글 판)
+OWN_BRANDS = ("락폰트",)                     # 우리 쪽 폰트로 이미 소개되는 브랜드
+CROP_MAX_W = 760                             # 그림 가로(2배 해상도 픽셀) — 앞 12~14글자
+PAD = 8
+
+
+def norm(s):
+    s = (s or "").lower()
+    return re.sub(r"[\s\-_·.()\[\]'\"]+", "", s)
+
+
+def read_rows(path):
+    if not os.path.exists(path):
+        return []
+    return [json.loads(l) for l in open(path, encoding="utf-8") if l.strip()]
+
+
+def capture_gray(path):
+    return cv2.imdecode(np.fromfile(path, np.uint8), cv2.IMREAD_GRAYSCALE)      # 한글 경로라 imread 는 못 연다
+
+
+def capture_mask(gray):
+    _, m = cv2.threshold(gray, 0, 255, cv2.THRESH_BINARY_INV | cv2.THRESH_OTSU)
+    return m > 0
+
+
+def embed_masks(masks, chunk=64):
+    """캡처 마스크들 → (n, 128) 단위벡터(사이트 눈, 못 만든 줄은 0 벡터). 질의 줄과 똑같은 손질(_repr → line_input → 눈)."""
+    out = np.zeros((len(masks), 128), np.float32)
+    for a in range(0, len(masks), chunk):
+        items, idx = [], []
+        for k in range(a, min(len(masks), a + chunk)):
+            arr, w = eyeline.main.line_input(eyeline._repr(masks[k], E))
+            if arr is not None:
+                items.append((arr, w)); idx.append(k)
+        if items:
+            out[idx] = eyeline.main._embed(items)
+    return out
+
+
+def crop_sample(gray, mask, max_w=CROP_MAX_W, pad=PAD):
+    """잉크 둘레로 자르고, 너무 길면 글자 사이 빈 틈에서 자른다 → PIL 'L' 그림."""
+    ys, xs = np.flatnonzero(mask.any(axis=1)), np.flatnonzero(mask.any(axis=0))
+    y0, y1, x0, x1 = ys[0], ys[-1], xs[0], xs[-1]
+    if x1 - x0 > max_w:
+        lo, hi = x0 + int(max_w * 0.6), x0 + max_w
+        gap = np.flatnonzero(~mask[y0:y1 + 1, lo:hi].any(axis=0))
+        x1 = (lo + int(gap[-1])) if len(gap) else hi
+    h, w = gray.shape
+    box = (max(0, x0 - pad), max(0, y0 - pad), min(w, x1 + pad + 1), min(h, y1 + pad + 1))
+    return Image.fromarray(gray[box[1]:box[3], box[0]:box[2]])
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("src")
+    ap.add_argument("out")
+    ap.add_argument("--limit", type=int, default=0)
+    a = ap.parse_args()
+    os.makedirs(os.path.join(a.out, "img"), exist_ok=True)
+
+    paid_rows = read_rows(os.path.join(a.src, "capture.jsonl"))
+    # 산돌구름 '무료 폰트' 코너(capture_free.jsonl)는 사용자님 지시(11/30 "산돌구름 무료폰트 데이터는 모든 조건에서 제외")로
+    # 그림도 벡터도 쓰지 않는다. 이름만 '빼는 목록'으로 읽어, 무료인 폰트가 유료 목록에 섞여 들지 않게 한다.
+    free_names = set()
+    for r in read_rows(os.path.join(a.src, "capture_free.jsonl")):
+        free_names.add(norm(r["ko"])); free_names.add(norm(r["en"]))
+    free_names.discard("")
+
+    def ok(r):
+        return (r["text"].startswith(SENTENCE_KO) and not r["fallback_suspect"] and r.get("fonts_loaded")
+                and r["brand"] not in OWN_BRANDS)
+    rows = [r for r in paid_rows if ok(r) and norm(r["ko"]) not in free_names and norm(r["en"]) not in free_names]
+    if a.limit:
+        rows = rows[:a.limit]
+    print("한글 견본 쓸 수 있는 유료 폰트 %d개 (락폰트·산돌 무료 코너와 이름이 같은 것 뺌)" % len(rows), flush=True)
+
+    grays = [capture_gray(os.path.join(a.src, r["shot"])) for r in rows]
+    masks = [capture_mask(g) for g in grays]
+    V = embed_masks(masks)
+    good = [k for k in range(len(rows)) if np.linalg.norm(V[k]) > 0]
+    print("벡터 %d / %d" % (len(good), len(rows)), flush=True)
+
+    items, vecs = [], []
+    for k in good:
+        r = rows[k]
+        im = crop_sample(grays[k], masks[k])
+        fn = "%d.webp" % r["gid"]
+        im.save(os.path.join(a.out, "img", fn), "WEBP", quality=62, method=6)
+        items.append(dict(g=r["gid"], slug=r["slug"], n=r["ko"], e=r["en"], b=r["brand"],
+                          img=fn, w=im.width, h=im.height, k=r.get("weights", "")))
+        vecs.append(V[k])
+    np.savez(os.path.join(a.out, "paid_ko.npz"), vecs=np.stack(vecs).astype(np.float16), gids=np.array([i["g"] for i in items], np.int64))
+    import hashlib
+    with open(os.path.join(a.out, "paid.json"), "w", encoding="utf-8") as f:
+        # model_md5: 벡터를 만든 눈 모델 — service.py 가 지금 모델과 다르면 칸을 숨긴다(눈을 바꾸면 이 자료를 다시 만들 것)
+        json.dump(dict(sentence="초록빛 고래수염과 높이뛰는 황새다리건널목 신호등 아래 솜사탕우주맛집", base="https://www.sandollcloud.com",
+                       model_md5=hashlib.md5(open(eyeline.MODEL, "rb").read()).hexdigest(), items=items), f, ensure_ascii=False, separators=(",", ":"))
+    tot = sum(os.path.getsize(os.path.join(a.out, "img", i["img"])) for i in items)
+    print("폰트 %d개 · 그림 %.1fMB (평균 %.1fKB)" % (len(items), tot / 1e6, tot / len(items) / 1e3), flush=True)
+
+
+if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8")
+    main()

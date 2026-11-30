@@ -9,7 +9,11 @@
     POST /find/feedback {image_id, line, kind, fid?, w?, on, act?} → 사용자가 누른 '비슷해요'·'비슷한 게 없어요'와
                         결과를 눌러 본 것(kind=click, act=open 폰트 보기·design 디자인하기·more 이 느낌으로 더 보기)을 남긴다
     GET  /find/similar  ?fid=&w=&text=&style=&image_id=&line= → 그 폰트와 닮은 폰트들('이 느낌으로 더 보기', 폰트끼리 비교)
+    GET  /find/paid_img ?f=<gid>.webp → 유료 후보 견본 그림(/data/paid/img, 검색엔진 색인 막음)
 match 에 style(고딕·명조·손글씨·디스플레이)을 주면 처음 찾은 결과(15분 기억)를 그 갈래로 걸러 다시 세운다(갈래 칩).
+match 응답의 paid = '비슷한 유료 폰트'(산돌구름 견본, 2026-11-30) — 별도 칸이라 results·갈래·조이기와 섞이지 않는다. 파일이 폰트가 아니라
+산돌구름이 기본으로 보여 주는 견본 문장 그림 한 장(폰트마다 기본 굵기 하나)의 줄 벡터라서, 질의 줄 벡터와 코사인만 잰다(_paid_lane).
+자료는 /data/paid(build_paid.py 가 만듦, 저장소에는 없음)가 있을 때만 켜지고, 없으면 paid 가 비어 화면이 칸을 숨긴다.
 날짜별 사용 수는 /data/usage.json(한국 시각 날짜 → 항목별 수) — 숫자만, 이미지·글자·접속 주소는 남기지 않는다.
     GET  /find/health
 
@@ -17,18 +21,21 @@ match 에 style(고딕·명조·손글씨·디스플레이)을 주면 처음 찾
 폰트 목록(/data/catalog.json)·폰트 파일(/data/fonts)·글자 묶음 캐시(/data/stacks)는 build_catalog.py 가 만든다.
 메모리: 서버가 2GB 라 폰트는 지연 로드, 글자 묶음은 FINDER_MAX_STACKS(기본 30)개만 들고 있는다(≈ 400~500MB).
 """
+import hashlib
 import io
 import json
 import os
+import re
 import secrets
 import threading
 import time
 from datetime import datetime, timedelta, timezone
+from urllib.parse import quote
 
 import cv2
 import numpy as np
 from fastapi import FastAPI, File, HTTPException, Request, UploadFile
-from fastapi.responses import JSONResponse, Response
+from fastapi.responses import FileResponse, JSONResponse, Response
 from PIL import Image, ImageDraw, ImageOps
 from pydantic import BaseModel
 
@@ -59,13 +66,22 @@ FEEDBACK = os.environ.get("FINDER_FEEDBACK", os.path.join(DATA, "feedback", "fee
 #   match_style 갈래 칩(10/22 화면에서 뺌) · more '이 느낌으로 더 보기'(more_sec 초 합, more_style 그 화면에서 갈래 칩)
 #   match_chunked 긴 줄(10자 넘게)을 7~9자 조각으로 쪼개 찾은 수(엔진 rank_line, 10/22)
 #   match_hand 손글씨 사진으로 보고 사진 글자와 나란히 보여 준 수 · click_open/click_design/click_more 결과를 눌러 본 수(11/3)
+#   match_paid 비슷한 유료 폰트(산돌구름 견본) 칸이 나간 수 · click_paid 그 칸의 '산돌구름에서 보기'를 누른 수(11/30)
 USAGE = os.environ.get("FINDER_USAGE", os.path.join(DATA, "usage.json"))
 # 손글씨 사진(2026-11-03 사용자님 2번 "손글씨는 고르기 쉽게") — 결과 위 5개 중 갈래를 아는 폰트의 60% 이상이 손글씨·캘리면
 # 화면이 후보마다 사진 글자와 나란히 크게 보여 준다(_is_hand). 순서는 그대로 — 위 5개를 결이 겹치지 않게 섞는 것도
 # 실험실에서 재 봤지만(판단 손글씨 33줄) 위 3개·5개 안에 비슷한 게 드는 비율이 85%·91% 그대로였다.
 HAND = {"손글씨", "캘리"}
 # 결과를 눌러 본 것(2026-11-03 사용자님 1번 "방문자들의 선택으로 배우기") — '비슷해요'와 같은 기록 파일에 kind=click 으로
-CLICK_ACTS = ("open", "design", "more")
+CLICK_ACTS = ("open", "design", "more", "paid")
+# 비슷한 유료 폰트(2026-11-30 사용자님 "그 방식으로 진행해줘") — 산돌구름 견본 문장 그림(폰트마다 하나)을 같은 눈(eyeline.main)으로 잰 줄 벡터와
+# 사진 줄 벡터의 코사인. 실제 사진 111줄에서 후보 그림을 눈으로 보고 정한 바닥값: 0.60 이상이면 결이 닮은 후보가 대부분이었고,
+# 0.55 아래는 그냥 굵은 고딕이라서 나온 것이 늘었다. 바닥을 넘는 질의는 54%(평균 1.2개). 1위보다 PAID_GAP 넘게 낮은 후보는 뺀다.
+# 산돌구름 무료 폰트 코너 자료는 쓰지 않는다(사용자님 지시) — build_paid.py 가 이미 뺐다.
+PAID_DIR = os.environ.get("FINDER_PAID", os.path.join(DATA, "paid"))
+PAID_SHOW = 3
+PAID_FLOOR = float(os.environ.get("PAID_FLOOR", "0.60"))
+PAID_GAP = 0.10
 KST = timezone(timedelta(hours=9))
 
 app = FastAPI(title="freefontpick finder")
@@ -178,6 +194,89 @@ def _eye_ok():
         return False
 
 
+# ── 비슷한 유료 폰트(산돌구름 견본) ─────────────────────────────────────────
+_paid = None                        # None = 아직 안 읽음 · False = 자료 없음/못 씀(1분 뒤 다시 본다) · dict = 읽음
+_paid_t = 0.0
+
+
+def _pnorm(s):
+    return re.sub(r"[\s\-_·.()\[\]'\"]+", "", (s or "").lower())
+
+
+_PSTOP = ("regular", "bold", "light", "medium", "thin", "black", "big", "small", "basic", "outline", "체", "고딕", "굵기", "vf", "variable")
+
+
+def _pcore(s):
+    s = _pnorm(s)
+    for w in _PSTOP:
+        s = s.replace(w, "")
+    return s
+
+
+def _paid_load(db):
+    """/data/paid 의 유료 후보를 읽는다(처음 한 번). 자료가 없거나 눈 모델이 다르면 None — 칸이 없는 것처럼 돈다.
+    우리 목록(폰트픽·타닥타닥·RixFont)과 이름이 같은 산돌 폰트는 뺀다(같은 폰트가 유료로 또 나오지 않게)."""
+    global _paid, _paid_t
+    if _paid and isinstance(_paid, dict):
+        return _paid
+    if _paid is False and time.time() - _paid_t < 60:        # 자료를 나중에 올려도 재시작 없이 1분 안에 켜진다
+        return None
+    _paid_t = time.time()
+    try:
+        meta = json.load(open(os.path.join(PAID_DIR, "paid.json"), encoding="utf-8"))
+        import eyeline
+        want = meta.get("model_md5")
+        if want and want != hashlib.md5(open(eyeline.main.path, "rb").read()).hexdigest():
+            raise RuntimeError("벡터를 만든 눈 모델과 지금 눈 모델이 다릅니다 — build_paid.py 를 다시 돌리세요")
+        V = np.load(os.path.join(PAID_DIR, "paid_ko.npz"))["vecs"].astype(np.float32)
+        items = meta["items"]
+        if len(V) != len(items):
+            raise RuntimeError("paid.json 과 paid_ko.npz 개수가 다릅니다")
+        ours = set()
+        for info in db.info.values():
+            ours.add(_pnorm(info["name"]))
+            c = _pcore(info["name"])
+            if len(c) >= 3:
+                ours.add(c)
+        keep = []
+        for k, it in enumerate(items):
+            names = [_pnorm(it["n"]), _pnorm(it["e"])]
+            cores = [c for c in (_pcore(it["n"]), _pcore(it["e"])) if len(c) >= 3]
+            if any(n and n in ours for n in names) or any(c in ours for c in cores):
+                continue
+            keep.append(k)
+        _paid = dict(items=[items[k] for k in keep], V=V[keep], base=meta.get("base", "https://www.sandollcloud.com"),
+                     sentence=meta.get("sentence", ""))
+        print("유료 후보(산돌구름 견본) %d개 읽음 (우리 목록과 이름이 같은 %d개 뺌)" % (len(keep), len(items) - len(keep)), flush=True)
+    except FileNotFoundError:
+        _paid = False
+    except Exception as e:
+        print("유료 후보 자료를 못 씀:", e, flush=True)
+        _paid = False
+    return _paid or None
+
+
+def _paid_lane(db, r):
+    """사진 줄 → 비슷한 유료 폰트 (items 목록, 기록용 dict). 영문 줄·눈이 꺼졌거나 자료가 없으면 ([], None).
+    기록용 dict = {best: 가장 높은 코사인, shown: [[그림 파일, 코사인]]} — 바닥값을 나중에 다시 맞추려고 '비슷해요' 기록에 같이 남긴다."""
+    P = _paid_load(db)
+    if P is None or r.get("latin"):
+        return [], None
+    ctx = E._eye_ctx(dict(glyphs=r.get("glyphs") or [], text=r.get("text")))
+    if ctx is None:
+        return [], None
+    sims = P["V"] @ ctx[0]
+    order = np.argsort(-sims)[:PAID_SHOW]
+    best = float(sims[order[0]])
+    keep = [int(k) for k in order if sims[k] >= max(PAID_FLOOR, best - PAID_GAP)]
+    out = []
+    for k in keep:
+        it = P["items"][k]
+        out.append(dict(key=it["img"], name=it["n"] or it["e"], brand=it["b"], img=it["img"], w=it["w"], h=it["h"],
+                        link="%s/font/%d/%s" % (P["base"], it["g"], quote(it["slug"], safe=""))))
+    return out, dict(best=round(best, 3), shown=[[it["key"], round(float(sims[k]), 3)] for it, k in zip(out, keep)])
+
+
 def _eye_sim():
     """'더 보기'·꼭지 머리를 맡은 눈의 크기 판(새 눈 3 = 'g128'), 따로 없으면 False."""
     try:
@@ -196,7 +295,8 @@ def health():
                 "feel_lat": getattr(db, "_feel_refs_lat", None) is not None,
                 "eye": bool(E.EYE_ON and _eye_ok()),
                 "eye_sim": _eye_sim(),
-                "eye_refs": getattr(db, "_eye_refs", None) is not None}
+                "eye_refs": getattr(db, "_eye_refs", None) is not None,
+                "paid": len((_paid_load(db) or {}).get("items", []))}
     except Exception as e:                                        # 목록이 아직 없으면
         return JSONResponse({"ok": False, "error": str(e)}, status_code=503)
 
@@ -274,9 +374,12 @@ def match(req: MatchReq):
                                 ocr=tf.recognize, base_conf=base_conf)
             r = {k: r.get(k) for k in RUN_KEYS}
             runs[key] = r
+        if "paid" not in r:                                   # 비슷한 유료 폰트(산돌구름 견본) — 줄마다 한 번만 재서 기억
+            r["paid"], r["paid_ctx"] = _paid_lane(db, r)
         shown = E.relist(db, r, style) if style else (r.get("shown") or [])
         feel = _feel_of(db, r)
         ctx = _fb_context(db, r, feel)
+        ctx["paid"] = r.get("paid_ctx")
         out, cut = _results(db, r, shown, req.top, feel)
         ctx["eye"] = _eye_scores(db, r, [_face_index(db, x["fid"], x["w"]) for x in out])
     text = text_override or r.get("text") or ln["text"]
@@ -298,8 +401,11 @@ def match(req: MatchReq):
         inc["tight_cut"] = cut                            # 느낌이 너무 멀어 뺀 후보 수(하루 합)
     if fresh and hand:
         inc["match_hand"] = 1
+    if fresh and r.get("paid"):
+        inc["match_paid"] = 1                             # 비슷한 유료 폰트 칸이 나간 수(11/30)
     _count(**inc)
-    return {"text": text, "read": ln["text"], "verdict": r.get("verdict"), "style": style, "results": out, "hand": hand}
+    return {"text": text, "read": ln["text"], "verdict": r.get("verdict"), "style": style, "results": out, "hand": hand,
+            "paid": r.get("paid") or []}
 
 
 def _face_index(db, fid, w):
@@ -484,7 +590,13 @@ def feedback(req: FeedbackReq):
     if req.kind == "click" and req.act not in CLICK_ACTS:
         raise HTTPException(400, "act 는 open·design·more")
     pos, via = None, None
-    if req.kind in ("similar", "click"):
+    if req.kind == "click" and req.act == "paid":
+        # 비슷한 유료 폰트 칸의 '산돌구름에서 보기' — fid 는 보여 준 그림 파일 이름(ctx["paid"]["shown"])
+        pos = next((k for k, (key, _) in enumerate((ctx.get("paid") or {}).get("shown", [])) if key == req.fid), None)
+        if pos is None:
+            raise HTTPException(400, "보여 준 후보가 아닙니다")
+        via = "paid"
+    elif req.kind in ("similar", "click"):
         pos = next((k for k, (f, w) in enumerate(ctx["shown"]) if f == req.fid and w == req.w), None)
         if pos is None:
             if [req.fid, req.w] in ctx.get("more", []):
@@ -519,6 +631,17 @@ def _chars_for_text(ln, text):
         p3, p2 = lb + (rb - lb) * a, lb + (rb - lb) * b
         boxes.append((ch, [p0.tolist(), p1.tolist(), p2.tolist(), p3.tolist()]))
     return boxes
+
+
+@app.get("/find/paid_img")
+def paid_img(f: str):
+    """유료 후보 견본 그림 — /data/paid/img/<gid>.webp. 파일 이름이 숫자.webp 인 것만, 검색엔진 색인은 막는다."""
+    if not re.fullmatch(r"\d{1,12}\.webp", f):
+        raise HTTPException(404, "없는 그림")
+    p = os.path.join(PAID_DIR, "img", f)
+    if not os.path.isfile(p):
+        raise HTTPException(404, "없는 그림")
+    return FileResponse(p, media_type="image/webp", headers={"Cache-Control": "public, max-age=86400", "X-Robots-Tag": "noindex, nofollow"})
 
 
 @app.get("/find/render")
