@@ -267,6 +267,7 @@ transition:border-color .15s;}
     .ff-paid-title small{font-size:12px;font-weight:600;color:var(--text-muted);margin-left:4px}
     .ff-paid-note{font-size:12px;color:var(--text-muted);margin:0 0 4px;line-height:1.6;word-break:keep-all}
     .ff-paid-card{border:1px solid var(--border);border-radius:var(--radius-md);padding:10px 12px;background:var(--bg-card);margin-top:8px}
+    .ff-paid-wt{font-size:12px;font-weight:600;color:var(--text-muted);margin:0 6px}
     .ff-paid-card img{display:block;max-width:100%;height:auto;background:#fff;border-radius:6px;padding:4px 6px;margin-top:6px}
     .ff-badge.paid{background:var(--bg-secondary);color:var(--text-primary);border:1px solid var(--border-hover)}
     /* 좁혀 가기(2026-10-21): '이 느낌으로 더 보기' — 시안 폰트픽\폰트찾기_시안. 갈래 칩은 10/22 사용자님이 빼라 하심 */
@@ -759,7 +760,7 @@ document.addEventListener('keydown', function(e){
 <script>
 /* ── 이미지로 비슷한 폰트 찾기 ─────────────────────────────────────
    서버: POST /api/find/detect(이미지) → {image_id, width, height, lines[{i, quad, text}]}
-         POST /api/find/match {image_id, line, text?} → {text, read, verdict, results[{fid, w, name, maker, source, link, why, group}], paid[{key, name, brand, img, w, h, link}]}
+         POST /api/find/match {image_id, line, text?} → {text, read, verdict, results[{fid, w, name, maker, source, link, why, group}], paid[{key, name, brand, img, w, h, wl, link}]}
          GET  /api/find/paid_img?f=<파일>.webp → 비슷한 유료 폰트(산돌구름 견본 문장 그림)
          GET  /api/find/similar?fid&w&text&image_id&line → {anchor, results} — '이 느낌으로 더 보기'(폰트끼리 견줌)
          GET  /api/find/render?fid&w&text → PNG
@@ -937,10 +938,11 @@ document.addEventListener('keydown', function(e){
   function paidHtml(items){
     if(!items || !items.length) return '';
     return '<div class="ff-paid"><h3 class="ff-paid-title">비슷한 유료 폰트<small>산돌구름</small></h3>'
-      + '<p class="ff-paid-note">산돌구름에서 파는 폰트 중 사진 글자와 결이 닮은 후보예요. 아래 글자는 입력한 문장이 아니라 산돌구름이 기본으로 보여 주는 견본 문장이고, 이용 조건과 가격은 산돌구름에서 확인해 주세요.</p>'
+      + '<p class="ff-paid-note">산돌구름에서 파는 폰트 중 사진 글자와 결이 닮은 후보예요. 아래 글자는 입력한 문장이 아니라 산돌구름이 굵기별로 보여 주는 견본 문장 중 가장 닮은 굵기이고, 이용 조건과 가격은 산돌구름에서 확인해 주세요.</p>'
       + items.map(function(p){
         var brand = p.brand && !/^산돌/.test(p.brand) ? ' · ' + esc(p.brand) : '';
-        return '<div class="ff-paid-card"><div class="ff-head">' + esc(p.name) + '<span class="ff-badge paid">유료 · 산돌구름' + brand + '</span></div>'
+        var wt = p.wl ? '<span class="ff-paid-wt">' + esc(p.wl) + '</span>' : '';      // 가장 닮은 굵기 이름(굵기별 견본이 있는 폰트)
+        return '<div class="ff-paid-card"><div class="ff-head">' + esc(p.name) + wt + '<span class="ff-badge paid">유료 · 산돌구름' + brand + '</span></div>'
           + '<img src="/api/find/paid_img?f=' + encodeURIComponent(p.img) + '" alt="' + esc(p.name) + ' 견본 문장" width="' + Math.round(p.w / 2) + '" height="' + Math.round(p.h / 2) + '" loading="lazy">'
           + '<div class="ff-actions"><a href="' + esc(p.link) + '" target="_blank" rel="noopener nofollow" data-paid="' + esc(p.key) + '">산돌구름에서 보기</a></div></div>';
       }).join('') + '</div>';

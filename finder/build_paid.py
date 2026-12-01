@@ -44,7 +44,15 @@ def norm(s):
 def read_rows(path):
     if not os.path.exists(path):
         return []
-    return [json.loads(l) for l in open(path, encoding="utf-8") if l.strip()]
+    out = []
+    for l in open(path, encoding="utf-8"):
+        if not l.strip():
+            continue
+        try:
+            out.append(json.loads(l))
+        except ValueError:                       # 캡처가 한창 쓰는 중인 마지막 줄이 반쯤 읽힐 수 있다 — 건너뛴다(다음에 다시 만들 때 들어온다)
+            print("읽다 만 줄 건너뜀:", os.path.basename(path), flush=True)
+    return out
 
 
 def capture_gray(path):
@@ -82,6 +90,15 @@ def crop_sample(gray, mask, max_w=CROP_MAX_W, pad=PAD):
     box = (max(0, x0 - pad), max(0, y0 - pad), min(w, x1 + pad + 1), min(h, y1 + pad + 1))
     return Image.fromarray(gray[box[1]:box[3], box[0]:box[2]])
 
+# 산돌구름 굵기 이름 약어(상세 쪽 굵기 목록 '05 Bd' 꼴) → 화면에 보일 이름. 모르는 것은 앞 번호만 떼고 그대로 쓴다.
+LABELS = {"Th": "Thin", "Hl": "Hairline", "Ul": "Ultra Light", "Lt": "Light", "Rg": "Regular", "Md": "Medium", "Sb": "Semi Bold",
+          "Bd": "Bold", "Eb": "Extra Bold", "Hv": "Heavy", "Bk": "Black"}
+
+
+def clean_label(s):
+    s = re.sub(r"^\s*\d+\s*", "", (s or "").strip())
+    return LABELS.get(s, s)
+
 
 def main():
     ap = argparse.ArgumentParser()
@@ -116,39 +133,62 @@ def main():
         rows = rows[:a.limit]
     print("한글 견본 쓸 수 있는 유료 폰트 %d개 (락폰트·산돌 무료 코너와 이름이 같은 것 뺌)" % len(rows), flush=True)
 
-    grays = [capture_gray(os.path.join(a.src, r["shot"])) for r in rows]
+    # 굵기별 견본(capture_weights.py → capture_w.jsonl, 2026-12-01 사용자님 "굵기마다 견본을 받아서"): 폰트마다 기본 굵기 한 장뿐이면 굵기가 다른
+    # 사진(격동고딕2 그림의 Thin·Regular·Bold)을 못 찾았다. 굵기 견본이 있는 폰트는 굵기마다 한 항목 — 목록 쪽 기본 견본은 그 굵기 중 하나라 대신 뺀다.
+    wrows = {}
+    for r in read_rows(os.path.join(a.src, "capture_w.jsonl")):
+        if r.get("korean") and not r["fallback_suspect"] and (r.get("fam") or "").startswith("SDFONT_"):
+            wrows.setdefault(r["gid"], []).append(r)
+    ents = []                                    # 항목 하나 = (그림을 찍은 줄, 폰트 정보를 줄 목록 줄, 굵기 이름, 그림 파일 이름)
+    n_wfam = 0
+    for r in rows:
+        ws = wrows.get(r["gid"])
+        if ws:
+            n_wfam += 1
+            for w in sorted(ws, key=lambda x: x["order"]):
+                ents.append(dict(shot=w["shot"], base=r, wl=clean_label(w["label"]), img="%d_%d.webp" % (r["gid"], w["order"])))
+        else:
+            ents.append(dict(shot=r["shot"], base=r, wl="", img="%d.webp" % r["gid"]))
+    print("폰트 %d개 중 굵기별 견본이 있는 폰트 %d개 → 그림 %d장" % (len(rows), n_wfam, len(ents)), flush=True)
+
+    grays = [capture_gray(os.path.join(a.src, e["shot"])) for e in ents]
     masks = [capture_mask(g) for g in grays]
     V = embed_masks(masks)
-    good = [k for k in range(len(rows)) if np.linalg.norm(V[k]) > 0]
-    print("벡터 %d / %d" % (len(good), len(rows)), flush=True)
+    good = [k for k in range(len(ents)) if np.linalg.norm(V[k]) > 0]
+    print("벡터 %d / %d" % (len(good), len(ents)), flush=True)
 
     # 같은 벡터 덩어리 점검: 서로 다른 폰트 그림이 사실상 같은 벡터(코사인 > 0.9999)로 뭉치면 같은 가짜 그림이 섞인 것이다.
-    # 진짜 쌍(예: 210-MGothic·MGothicdis 같은 변형 파일)은 몇 개 안 되니 5개를 넘는 덩어리가 있으면 멈춘다.
+    # 진짜 쌍(예: 210-MGothic·MGothicdis 같은 변형 파일)은 몇 개 안 되니 서로 다른 폰트 5개를 넘는 덩어리가 있으면 멈춘다.
+    # (한 폰트의 굵기끼리는 같은 폰트라 세지 않는다.)
     Vg = V[good]
-    S = Vg @ Vg.T
+    gid_of = np.array([ents[k]["base"]["gid"] for k in good])
     seen, worst = set(), []
-    for i in range(len(good)):
-        if i in seen:
-            continue
-        grp = np.flatnonzero(S[i] > 0.9999)
-        seen.update(grp.tolist())
-        if len(grp) > 1:
-            worst.append(grp)
-    worst.sort(key=len, reverse=True)
+    for a0 in range(0, len(good), 1000):
+        blk = Vg[a0:a0 + 1000] @ Vg.T
+        for i in range(blk.shape[0]):
+            if a0 + i in seen:
+                continue
+            grp = np.flatnonzero(blk[i] > 0.9999)
+            seen.update(grp.tolist())
+            if len(set(gid_of[grp].tolist())) > 1:
+                worst.append(grp)
+    worst.sort(key=lambda g: len(set(gid_of[g].tolist())), reverse=True)
     if worst:
-        print("같은 벡터 덩어리 %d개 (가장 큰 것 %d개)" % (len(worst), len(worst[0])), flush=True)
-    if worst and len(worst[0]) > 5:
-        print("멈춤: 같은 벡터 덩어리가 너무 큽니다 —", [rows[good[i]]["slug"] for i in worst[0][:8]], flush=True)
+        print("같은 벡터 덩어리 %d개 (가장 큰 것 폰트 %d개)" % (len(worst), len(set(gid_of[worst[0]].tolist()))), flush=True)
+    if worst and len(set(gid_of[worst[0]].tolist())) > 5:
+        print("멈춤: 같은 벡터 덩어리가 너무 큽니다 —", [ents[good[i]]["base"]["slug"] for i in worst[0][:8]], flush=True)
         sys.exit(2)
 
     items, vecs = [], []
     for k in good:
-        r = rows[k]
+        e = ents[k]
+        r = e["base"]
         im = crop_sample(grays[k], masks[k])
-        fn = "%d.webp" % r["gid"]
-        im.save(os.path.join(a.out, "img", fn), "WEBP", quality=62, method=6)
-        items.append(dict(g=r["gid"], slug=r["slug"], n=r["ko"], e=r["en"], b=r["brand"],
-                          img=fn, w=im.width, h=im.height, k=r.get("weights", "")))
+        im.save(os.path.join(a.out, "img", e["img"]), "WEBP", quality=62, method=6)
+        it = dict(g=r["gid"], slug=r["slug"], n=r["ko"], e=r["en"], b=r["brand"], img=e["img"], w=im.width, h=im.height, k=r.get("weights", ""))
+        if e["wl"]:
+            it["wl"] = e["wl"]                                   # 이 그림의 굵기 이름(굵기별 견본일 때만)
+        items.append(it)
         vecs.append(V[k])
     np.savez(os.path.join(a.out, "paid_ko.npz"), vecs=np.stack(vecs).astype(np.float16), gids=np.array([i["g"] for i in items], np.int64))
     import hashlib
@@ -157,7 +197,7 @@ def main():
         json.dump(dict(sentence="초록빛 고래수염과 높이뛰는 황새다리건널목 신호등 아래 솜사탕우주맛집", base="https://www.sandollcloud.com",
                        model_md5=hashlib.md5(open(eyeline.MODEL, "rb").read()).hexdigest(), items=items), f, ensure_ascii=False, separators=(",", ":"))
     tot = sum(os.path.getsize(os.path.join(a.out, "img", i["img"])) for i in items)
-    print("폰트 %d개 · 그림 %.1fMB (평균 %.1fKB)" % (len(items), tot / 1e6, tot / len(items) / 1e3), flush=True)
+    print("그림 %d장(폰트 %d개) · %.1fMB (평균 %.1fKB)" % (len(items), len({i["g"] for i in items}), tot / 1e6, tot / len(items) / 1e3), flush=True)
 
 
 if __name__ == "__main__":

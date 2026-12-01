@@ -12,7 +12,8 @@
     GET  /find/paid_img ?f=<gid>.webp → 유료 후보 견본 그림(/data/paid/img, 검색엔진 색인 막음)
 match 에 style(고딕·명조·손글씨·디스플레이)을 주면 처음 찾은 결과(15분 기억)를 그 갈래로 걸러 다시 세운다(갈래 칩).
 match 응답의 paid = '비슷한 유료 폰트'(산돌구름 견본, 2026-11-30) — 별도 칸이라 results·갈래·조이기와 섞이지 않는다. 파일이 폰트가 아니라
-산돌구름이 기본으로 보여 주는 견본 문장 그림 한 장(폰트마다 기본 굵기 하나)의 줄 벡터라서, 질의 줄 벡터와 코사인만 잰다(_paid_lane).
+산돌구름이 기본으로 보여 주는 견본 문장 그림(폰트마다 굵기별 한 장 — 굵기별 견본이 없는 폰트는 기본 굵기 한 장)의 줄 벡터라서,
+질의 줄 벡터와 코사인만 잰다(_paid_lane). 폰트 하나는 가장 닮은 굵기 하나로 세고 그 굵기 그림(굵기 이름 wl)을 보여 준다.
 자료는 /data/paid(build_paid.py 가 만듦, 저장소에는 없음)가 있을 때만 켜지고, 없으면 paid 가 비어 화면이 칸을 숨긴다.
 날짜별 사용 수는 /data/usage.json(한국 시각 날짜 → 항목별 수) — 숫자만, 이미지·글자·접속 주소는 남기지 않는다.
     GET  /find/health
@@ -245,9 +246,11 @@ def _paid_load(db):
             if any(n and n in ours for n in names) or any(c in ours for c in cores):
                 continue
             keep.append(k)
-        _paid = dict(items=[items[k] for k in keep], V=V[keep], base=meta.get("base", "https://www.sandollcloud.com"),
+        kept = [items[k] for k in keep]
+        _paid = dict(items=kept, V=V[keep], g=np.array([it["g"] for it in kept], np.int64), base=meta.get("base", "https://www.sandollcloud.com"),
                      sentence=meta.get("sentence", ""))
-        print("유료 후보(산돌구름 견본) %d개 읽음 (우리 목록과 이름이 같은 %d개 뺌)" % (len(keep), len(items) - len(keep)), flush=True)
+        nfam = len({it["g"] for it in kept})
+        print("유료 후보(산돌구름 견본) 폰트 %d개·그림 %d장 읽음 (우리 목록과 이름이 같은 그림 %d장 뺌)" % (nfam, len(kept), len(items) - len(keep)), flush=True)
     except FileNotFoundError:
         _paid = False
     except Exception as e:
@@ -266,13 +269,22 @@ def _paid_lane(db, r):
     if ctx is None:
         return [], None
     sims = P["V"] @ ctx[0]
-    order = np.argsort(-sims)[:PAID_SHOW]
-    best = float(sims[order[0]])
-    keep = [int(k) for k in order if sims[k] >= max(PAID_FLOOR, best - PAID_GAP)]
+    # 폰트 하나에 굵기별 그림이 여럿일 수 있다(2026-12-01) — 폰트마다 가장 닮은 굵기 하나만 세고, 그 굵기 그림을 보여 준다.
+    order, seen, pick = np.argsort(-sims), set(), []
+    for k in order:
+        g = int(P["g"][k])
+        if g in seen:
+            continue
+        seen.add(g)
+        pick.append(int(k))
+        if len(pick) >= PAID_SHOW:
+            break
+    best = float(sims[pick[0]])
+    keep = [k for k in pick if sims[k] >= max(PAID_FLOOR, best - PAID_GAP)]
     out = []
     for k in keep:
         it = P["items"][k]
-        out.append(dict(key=it["img"], name=it["n"] or it["e"], brand=it["b"], img=it["img"], w=it["w"], h=it["h"],
+        out.append(dict(key=it["img"], name=it["n"] or it["e"], brand=it["b"], img=it["img"], w=it["w"], h=it["h"], wl=it.get("wl", ""),
                         link="%s/font/%d/%s" % (P["base"], it["g"], quote(it["slug"], safe=""))))
     return out, dict(best=round(best, 3), shown=[[it["key"], round(float(sims[k]), 3)] for it, k in zip(out, keep)])
 
@@ -296,7 +308,8 @@ def health():
                 "eye": bool(E.EYE_ON and _eye_ok()),
                 "eye_sim": _eye_sim(),
                 "eye_refs": getattr(db, "_eye_refs", None) is not None,
-                "paid": len((_paid_load(db) or {}).get("items", []))}
+                "paid": len({it["g"] for it in (_paid_load(db) or {}).get("items", [])}),            # 유료 후보 폰트 수
+                "paid_imgs": len((_paid_load(db) or {}).get("items", []))}                         # 그림(굵기별 견본 포함) 수
     except Exception as e:                                        # 목록이 아직 없으면
         return JSONResponse({"ok": False, "error": str(e)}, status_code=503)
 
@@ -635,8 +648,8 @@ def _chars_for_text(ln, text):
 
 @app.get("/find/paid_img")
 def paid_img(f: str):
-    """유료 후보 견본 그림 — /data/paid/img/<gid>.webp. 파일 이름이 숫자.webp 인 것만, 검색엔진 색인은 막는다."""
-    if not re.fullmatch(r"\d{1,12}\.webp", f):
+    """유료 후보 견본 그림 — /data/paid/img/<gid>.webp 또는 굵기별 <gid>_<순서>.webp. 파일 이름이 이 꼴인 것만, 검색엔진 색인은 막는다."""
+    if not re.fullmatch(r"\d{1,12}(_\d{1,3})?\.webp", f):
         raise HTTPException(404, "없는 그림")
     p = os.path.join(PAID_DIR, "img", f)
     if not os.path.isfile(p):
