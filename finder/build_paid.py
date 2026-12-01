@@ -92,6 +92,10 @@ def main():
     os.makedirs(os.path.join(a.out, "img"), exist_ok=True)
 
     paid_rows = read_rows(os.path.join(a.src, "capture.jsonl"))
+    # 다시 찍은 것(recapture.py → capture_fix.jsonl)이 같은 gid 의 옛 줄을 덮는다. 12/1 에 알게 된 일: 11/27 캡처 21개 쪽(503개)은
+    # 폰트별 글꼴이 걸리기 전에 찍혀 쪽 기본 글꼴 그림이 들어갔다(격동고딕2·네모니 포함, 180개가 한 벡터).
+    fix = {r["gid"]: r for r in read_rows(os.path.join(a.src, "capture_fix.jsonl"))}
+    paid_rows = [fix.get(r["gid"], r) for r in paid_rows]
     # 산돌구름 '무료 폰트' 코너(capture_free.jsonl)는 사용자님 지시(11/30 "산돌구름 무료폰트 데이터는 모든 조건에서 제외")로
     # 그림도 벡터도 쓰지 않는다. 이름만 '빼는 목록'으로 읽어, 무료인 폰트가 유료 목록에 섞여 들지 않게 한다.
     free_names = set()
@@ -100,8 +104,13 @@ def main():
     free_names.discard("")
 
     def ok(r):
+        # fam: 산돌구름이 폰트마다 입히는 글꼴 이름(SDFONT_<id>-<n>). 이게 아니면 쪽 기본 글꼴(SandollGothicNeo1Unicode)로 그려진
+        # 가짜 견본이라 쓰지 않는다 — 글꼴 로드 검사만으로는 기본 글꼴도 '로드됨' 이라 걸러지지 않았다.
         return (r["text"].startswith(SENTENCE_KO) and not r["fallback_suspect"] and r.get("fonts_loaded")
-                and r["brand"] not in OWN_BRANDS)
+                and (r.get("fam") or "").startswith("SDFONT_") and r["brand"] not in OWN_BRANDS)
+    n_fake = sum(1 for r in paid_rows if not (r.get("fam") or "").startswith("SDFONT_"))
+    if n_fake:
+        print("폰트별 글꼴이 안 걸린 견본 %d개는 뺌 (recapture.py 로 다시 찍으면 들어옵니다)" % n_fake, flush=True)
     rows = [r for r in paid_rows if ok(r) and norm(r["ko"]) not in free_names and norm(r["en"]) not in free_names]
     if a.limit:
         rows = rows[:a.limit]
@@ -112,6 +121,25 @@ def main():
     V = embed_masks(masks)
     good = [k for k in range(len(rows)) if np.linalg.norm(V[k]) > 0]
     print("벡터 %d / %d" % (len(good), len(rows)), flush=True)
+
+    # 같은 벡터 덩어리 점검: 서로 다른 폰트 그림이 사실상 같은 벡터(코사인 > 0.9999)로 뭉치면 같은 가짜 그림이 섞인 것이다.
+    # 진짜 쌍(예: 210-MGothic·MGothicdis 같은 변형 파일)은 몇 개 안 되니 5개를 넘는 덩어리가 있으면 멈춘다.
+    Vg = V[good]
+    S = Vg @ Vg.T
+    seen, worst = set(), []
+    for i in range(len(good)):
+        if i in seen:
+            continue
+        grp = np.flatnonzero(S[i] > 0.9999)
+        seen.update(grp.tolist())
+        if len(grp) > 1:
+            worst.append(grp)
+    worst.sort(key=len, reverse=True)
+    if worst:
+        print("같은 벡터 덩어리 %d개 (가장 큰 것 %d개)" % (len(worst), len(worst[0])), flush=True)
+    if worst and len(worst[0]) > 5:
+        print("멈춤: 같은 벡터 덩어리가 너무 큽니다 —", [rows[good[i]]["slug"] for i in worst[0][:8]], flush=True)
+        sys.exit(2)
 
     items, vecs = [], []
     for k in good:
