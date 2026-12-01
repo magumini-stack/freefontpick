@@ -135,10 +135,18 @@ def main():
 
     # 굵기별 견본(capture_weights.py → capture_w.jsonl, 2026-12-01 사용자님 "굵기마다 견본을 받아서"): 폰트마다 기본 굵기 한 장뿐이면 굵기가 다른
     # 사진(격동고딕2 그림의 Thin·Regular·Bold)을 못 찾았다. 굵기 견본이 있는 폰트는 굵기마다 한 항목 — 목록 쪽 기본 견본은 그 굵기 중 하나라 대신 뺀다.
+    # 쪽의 굵기 순서(order)가 겹치는 폰트가 있다(12/2 확인: 6곳 — 같은 order 두 줄이 같은 그림 파일 shots_w/<gid>_<order>.png 에 차례로 저장돼
+    # 앞 줄 그림이 뒷 줄 것으로 덮였다). 같은 그림 파일을 가리키는 줄은 나중 줄만 남긴다 — 그림 이름 <gid>_<order>.webp 도 겹치지 않게.
     wrows = {}
+    n_shared = 0
     for r in read_rows(os.path.join(a.src, "capture_w.jsonl")):
         if r.get("korean") and not r["fallback_suspect"] and (r.get("fam") or "").startswith("SDFONT_"):
-            wrows.setdefault(r["gid"], []).append(r)
+            d = wrows.setdefault(r["gid"], {})
+            n_shared += r["shot"] in d
+            d[r["shot"]] = r
+    wrows = {g: list(d.values()) for g, d in wrows.items()}
+    if n_shared:
+        print("같은 그림 파일을 가리키는 굵기 줄 %d개는 나중 줄만 씀" % n_shared, flush=True)
     ents = []                                    # 항목 하나 = (그림을 찍은 줄, 폰트 정보를 줄 목록 줄, 굵기 이름, 그림 파일 이름)
     n_wfam = 0
     for r in rows:
