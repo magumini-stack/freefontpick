@@ -63,6 +63,67 @@ def _latest(*vals):
     return max(got) if got else None
 
 
+# ── 폰트 상세 lastmod 는 '보이는 내용의 지문'이 바뀐 날 (2026-12-01) ────────────────
+# 위 방식(폰트 행 수정일·파일 시각)은 한꺼번에 하는 손질에 흔들렸다 — 10/29 에 817곳, 10/04 바닥값에 172곳이
+# 같은 날이 됐다(서치콘솔 '발견됨, 색인 안 됨' 827, 사용자님 12/1). 수정일은 실측값·라이선스 표 같은 일괄
+# 작업에도 오르고, 파일 시각은 서버를 옮기면 새로 찍힌다. 그런 날짜를 구글은 믿지 않는다.
+# 그래서 상세페이지에 보이는 것(이름·제작사·굵기·태그·소개·요약·라이선스·견본 문구·활용 예시 유무·대표 파일 크기)의
+# 지문을 user_data/sitemap_dates.json 에 적어 두고, 지문이 달라진 날에만 날짜를 올린다.
+# 처음 보는 폰트는 등록한 날(created_at)부터 시작한다.
+_SEEN_PATH = Path(os.getenv("SITEMAP_DATES_PATH", "/app/user_data/sitemap_dates.json"))
+_SIG_META = ("summary", "intro", "license", "preview_text", "sample_credit", "mood", "usage", "personality")
+
+
+def _load_seen() -> dict:
+    import json
+    try:
+        return json.loads(_SEEN_PATH.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+
+
+def _save_seen(seen: dict) -> None:
+    import json
+    try:
+        _SEEN_PATH.parent.mkdir(parents=True, exist_ok=True)
+        tmp = _SEEN_PATH.with_suffix(".tmp")
+        tmp.write_text(json.dumps(seen, ensure_ascii=False), encoding="utf-8")
+        tmp.replace(_SEEN_PATH)
+    except OSError:
+        pass
+
+
+def _font_sig(f, sample: bool) -> str:
+    import hashlib
+    import json
+    from .files import _pick_font_file
+    meta = f.meta if isinstance(f.meta, dict) else {}
+    try:
+        fp, _ = _pick_font_file(f.id, 0)
+        size = fp.stat().st_size if fp else 0
+    except Exception:
+        size = 0
+    body = {
+        "n": f.name, "m": f.maker, "w": f.weights, "en": bool(f.is_english), "url": f.url,
+        "t": sorted(t.name for t in (f.tags or [])),
+        "meta": {k: meta.get(k) for k in _SIG_META},
+        "s": bool(sample), "size": size,
+    }
+    return hashlib.sha1(json.dumps(body, ensure_ascii=False, sort_keys=True, default=str).encode("utf-8")).hexdigest()[:12]
+
+
+def _content_date(seen: dict, f, sample: bool):
+    """(lastmod, 기록을 바꿨는지). 지문이 처음이면 등록일, 바뀌었으면 오늘."""
+    sig = _font_sig(f, sample)
+    row = seen.get(str(f.id))
+    if row and row[0] == sig:
+        return datetime.fromisoformat(row[1]).replace(tzinfo=KST), False
+    d = datetime.now(KST) if row else (_as_kst(f.created_at) or datetime.now(KST))
+    d = datetime(d.year, d.month, d.day, tzinfo=KST)
+    seen[str(f.id)] = [sig, d.strftime("%Y-%m-%d")]
+    return d, True
+
+
 @router.get("/sitemap.xml", include_in_schema=False)
 def sitemap(db: Session = Depends(get_db)):
     pages = [
@@ -118,11 +179,13 @@ def sitemap(db: Session = Depends(get_db)):
         from .sample_image import has_sample, sample_version
         from .files import file_version_of
 
-        fonts = db.query(Font.id, Font.name, Font.updated_at).all()
-        font_dates = []
-        for fid, fname, fupd in fonts:
-            mod = _latest(LASTMOD_FLOOR, fupd, file_version_of(fid),
-                          sample_version(fid) if has_sample(fid) else 0)
+        fonts = db.query(Font).all()
+        seen = _load_seen()
+        font_dates, changed = [], False
+        for f in fonts:
+            fid, fname = f.id, f.name
+            mod, ch = _content_date(seen, f, has_sample(fid))
+            changed |= ch
             font_dates.append(mod)
             page = {
                 "loc": f"{SITE_URL}/font/{fid}",
@@ -139,6 +202,9 @@ def sitemap(db: Session = Depends(get_db)):
     except Exception:
         # DB 접근 실패해도 sitemap은 정적 페이지만이라도 반환
         pass
+    else:
+        if changed:
+            _save_seen(seen)
 
     # (주)와이즈폰트 자사 폰트 배포 페이지 (/wisefont/{slug})는 sitemap에서 뺐다.
     #
@@ -281,10 +347,15 @@ def ads_txt():
 
 @router.get("/robots.txt", include_in_schema=False)
 def robots():
+    # /api/ 는 막는다(2026-12-01 사용자님 — 서치콘솔 '발견됨, 색인 안 됨' 827). 10월 크롤링 통계에서 구글 요청의
+    # 절반 가까이가 JSON 이었다. 페이지 본문은 서버가 그려 넣으므로(목록·허브·상세 boot) JSON 없이도 읽힌다.
+    # 페이지가 그림으로 쓰는 공유 이미지·활용 예시만 연다 — 구글 규칙은 더 긴(구체적인) 줄이 이긴다.
     body = (
         "User-agent: *\nAllow: /\nDisallow: /admin.html\nDisallow: /admin/gif\n"
-        "Disallow: /api/auth/\nDisallow: /api/fonts/*/file\n"
-        "Disallow: /api/fonts/*/like\n\n"
+        "Disallow: /api/\n"
+        "Allow: /api/fonts/*/og-image.png\n"
+        "Allow: /api/fonts/*/sample-image\n"
+        "Allow: /api/use-cases/*/og-image.png\n\n"
         f"Sitemap: {SITE_URL}/sitemap.xml\n"
     )
     return Response(content=body, media_type="text/plain",
