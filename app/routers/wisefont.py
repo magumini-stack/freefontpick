@@ -227,6 +227,19 @@ WISEFONTS = [
         "tags": ["손글씨", "귀여운"],
         "font_id": 1010,
     },
+    {
+        # 12/2 — 타닥타닥 TDTD걱정말아요를 획 -22·평 88%·구불·획 끝 둥글리기로 바꿔 구운 것
+        # (폰트제작\newfont\걱정말아요_얇게_시안). 파일 속 이름 TDTD꾸불체 / TDTDKkubulChe.
+        "slug": "kkubul",
+        "ko_full": "TDTD꾸불체",
+        "name": "꾸불체",
+        "full_name": "TDTDKkubulChe",
+        "formats": "TTF, OTF",
+        "weights": "1종 Regular",
+        "glyphs": "완성형 11,172자 (OTF 는 한자 포함)",
+        "tags": ["손글씨", "귀여운"],
+        "font_id": 1022,
+    },
 ]
 
 _BY_SLUG = {f["slug"]: f for f in WISEFONTS}
