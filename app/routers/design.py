@@ -222,7 +222,9 @@ def _home_sections_data(db: Session) -> list:
                 "text": phrase_for("popular", r["rank"], bool(f.is_english), [], lack_of(f)),
             })
         if pcards:
-            out.insert(0, {
+            # 12/2 사용자님: '폰트픽 오리지널'을 메인 맨 위에 — 인기 TOP 100 은 그 바로 아래로
+            at = 1 if out and out[0]["slug"] == "original" else 0
+            out.insert(at, {
                 "slug": "popular", "title": "인기 TOP 100",
                 "subtitle": "요즘 많이 쓰는 무료폰트 — 매일 바뀌어요",
                 "count": None, "cards": pcards,
@@ -1027,14 +1029,16 @@ def _related_fonts(font: Font, db: Session) -> list:
 # 조건: 지금 폰트가 한글 고딕(아래 태그)이고 실측 폭(metric_w)이 _HOUSE_NARROW 이하인 '장체'일 때,
 # 폰트픽이 만든 장체 고딕을 앞에 둔다. 11/13 기준 느좋체·하다 콘덴스드·프리젠테이션·동그라미재단·
 # 굿네이버스 좋은이웃체·사월십육일체 약속·비트로 인스파이어체 7종. 손글씨 장체에는 넣지 않는다.
-_HOUSE_MAKER = "폰트픽"
+# 12/2 폰트픽916 제작사가 '폰트픽' → '(주)와이즈폰트' 로 바뀌어 제작사로 찾지 않고 id 로 고른다
+# (와이즈폰트 손글씨들이 장체 고딕 칸에 끼지 않게).
+_HOUSE_IDS = (1009,)
 _HOUSE_NARROW = 0.80
 _HOUSE_GOTHIC_TAGS = {"제목-본문용 고딕", "네모틀 고딕"}
 
 
 def _house_pins(font: Font, db: Session) -> list:
     try:
-        if font.is_english or (font.maker or "") == _HOUSE_MAKER:
+        if font.is_english or font.id in _HOUSE_IDS:
             return []
         if font.metric_w is None or font.metric_w > _HOUSE_NARROW:
             return []
@@ -1042,7 +1046,7 @@ def _house_pins(font: Font, db: Session) -> list:
             return []
         return (
             db.query(Font)
-            .filter(Font.maker == _HOUSE_MAKER, Font.has_file.is_(True), Font.id != font.id,
+            .filter(Font.id.in_(_HOUSE_IDS), Font.has_file.is_(True), Font.id != font.id,
                     Font.metric_w.isnot(None), Font.metric_w <= _HOUSE_NARROW)
             .order_by(Font.id.desc())
             .limit(2)

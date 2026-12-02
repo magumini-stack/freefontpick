@@ -61,6 +61,7 @@ def init_db():
         _migrate_clean_css_urls(db)
         _migrate_arita_weights(db)
         _migrate_pairing_josa(db)
+        _migrate_original_hub(db)
         _seed_gif_use_cases(db)
         _seed_gif_templates(db)
         # 11/10 까지 코드에 박혀 있던 타닥타닥 배너를 표로 옮긴다(한 번만) — 이제 관리자 '배너 관리' 탭이 정본
@@ -447,6 +448,123 @@ def _migrate_newfont_hub(db: Session):
         done.value = "1"
     db.commit()
     print(f"[migrate] '신상폰트' 허브 생성 완료 (추천 {rank}종, sort_order={uc.sort_order})")
+
+
+# ── '폰트픽 오리지널' 허브 (2026-12-02) ─────────────────────────────
+# 사용자님 12/2: 메인 맨 위에 와이즈폰트가 단독 배포하는 폰트만 모은 허브, 폰트픽916 포함,
+# 이름은 '폰트픽 오리지널'(916 은 OFL 이라 남도 다시 배포할 수 있어 '~에서만' 대신 '오리지널'),
+# 폰트릭스 계열(다른 곳에서도 배포)은 뺀다, 폰트픽916 제작사는 와이즈폰트로.
+# 대상 = /wisefont/{slug} 배포 페이지가 있는 16종(app/routers/wisefont.py WISEFONTS) + 폰트픽916.
+# 순서: 916 맨 앞, 다음은 12/2 인기 순위(/popular) 순 — 귀욤뭉이 18위·갬성명조 26·뚠뚠이 29·
+# 사진관 32·서울로 34·와일드액션 38·푸들 94, 나머지는 순위 밖이라 새 것(에그타르트)부터.
+ORIGINAL_HUB_MIGRATION_KEY = "original_hub_2026_12"
+_WISEFONT_MAKER = "(주)와이즈폰트"
+
+_ORIGINAL_PICKS = [
+    (1009, "폰트픽916",
+     "와이즈폰트가 나눔바른고딕을 68%로 좁혀 다듬은 장체 고딕이라, 세로 영상 자막처럼 좁은 자리에도 "
+     "긴 문장이 한 줄에 담깁니다."),
+    (153, "귀욤뭉이",
+     "동글동글한 자형과 통통한 획으로 말랑한 느낌을 살린 귀여운 손글씨체라, 브이로그 자막과 굿즈에 "
+     "두루 어울립니다."),
+    (154, "갬성명조",
+     "명조의 단정한 골격에 손글씨의 자연스러운 획을 더해, 감성 문구나 짧은 인용구에 차분한 손맛을 줍니다."),
+    (143, "뚠뚠이",
+     "동글동글하고 통통한 글자 형태라 스티커·굿즈·썸네일에서 멀리서 봐도 귀엽게 눈에 띕니다."),
+    (151, "사진관", ""),
+    (155, "서울로", ""),
+    (501, "와일드액션", ""),
+    (1010, "에그타르트", ""),
+    (100, "푸들", ""),
+    (175, "타닥타닥체", ""),
+    (152, "바른생활", ""),
+    (45, "별헤는밤", ""),
+    (31, "러브미텐더", ""),
+    (18, "고사리사랑", ""),
+    (19, "구름가득", ""),
+    (74, "음악의신", ""),
+    (105, "힙합", ""),
+]
+
+_ORIGINAL_PHRASES = [
+    "폰트픽에서 처음 공개한 글씨",
+    "와이즈폰트가 직접 만든 서체",
+    "오늘의 기분을 손글씨로",
+    "여기서만 만나는 폰트",
+]
+
+_ORIGINAL_TIPS = [
+    ["라이선스", "와이즈폰트 무료 라이선스 폰트는 인쇄·웹·영상·BI/CI 모두 무료이고, 수정·재배포는 안 됩니다. "
+                 "폰트픽916은 OFL 입니다."],
+    ["내려받기", "와이즈폰트 폰트는 폰트픽 배포 페이지에서만 받을 수 있습니다. 상세페이지의 내려받기 단추가 그리로 이어집니다."],
+    ["쓰임", "손글씨·디스플레이 서체가 많아 브이로그 자막, 굿즈, SNS 카드처럼 표정이 필요한 곳에 잘 맞습니다."],
+]
+
+
+def _migrate_original_hub(db: Session):
+    """'폰트픽 오리지널' 허브를 메인 맨 위 자리에 만들고, 폰트픽916 제작사를 와이즈폰트로 바꾼다.
+
+    한 번만 돈다(app_meta). 다른 허브의 sort_order 는 건드리지 않고 지금 가장 앞보다 10 작은 값을 쓴다.
+    그 뒤 관리자 화면에서 고친 순서·문구는 다시 덮지 않는다.
+    """
+    from .models import UseCase, UseCaseFont, UseCasePhrase
+
+    done = db.query(AppMeta).filter(AppMeta.key == ORIGINAL_HUB_MIGRATION_KEY).first()
+    if done and done.value == "1":
+        return
+
+    # 폰트픽916 제작사 — 아직 '폰트픽'일 때만 바꾼다(관리자가 이미 고쳤으면 그대로)
+    f916 = db.query(Font).filter(Font.id == 1009).first()
+    if f916 is not None and (f916.maker or "") == "폰트픽":
+        f916.maker = _WISEFONT_MAKER
+
+    uc = db.query(UseCase).filter(UseCase.slug == "original").first()
+    if uc is None:
+        first = db.query(UseCase).order_by(UseCase.sort_order).first()
+        slot = (first.sort_order - 10) if first else 0
+        uc = UseCase(slug="original", sort_order=slot)
+        db.add(uc)
+    uc.title = "폰트픽 오리지널"
+    uc.subtitle = "와이즈폰트가 만들어 폰트픽에서만 받을 수 있는 무료 폰트"
+    uc.tag_id = None          # 태그 없이 고른 목록만
+    uc.criteria = (
+        "와이즈폰트가 직접 만들어 폰트픽에서 처음 공개한 무료 폰트입니다. 손글씨와 디스플레이 서체가 많아 "
+        "흔한 폰트 사이에서 겹치지 않는 표정을 낼 수 있습니다. 와이즈폰트 무료 라이선스 폰트는 "
+        "폰트픽 배포 페이지에서만 내려받을 수 있습니다."
+    )
+    uc.howto = (
+        "상세페이지의 내려받기 단추를 누르면 폰트픽 배포 페이지로 이어집니다. "
+        "쓰기 전에 각 폰트의 라이선스 표를 한 번 확인하세요."
+    )
+    uc.tips = _ORIGINAL_TIPS
+    uc.is_active = True
+    db.flush()
+
+    db.query(UseCaseFont).filter(UseCaseFont.use_case_id == uc.id).delete()
+    rank = 0
+    missing = []
+    for font_id, name, reason in _ORIGINAL_PICKS:
+        f = db.query(Font).filter(Font.id == font_id).first()
+        if f is None:
+            missing.append(f"id={font_id}({name})")
+            continue
+        if f.name != name:
+            print(f"[migrate] 오리지널 이름 불일치 id={font_id}: DB='{f.name}' 기대='{name}'")
+        rank += 1
+        db.add(UseCaseFont(use_case_id=uc.id, font_id=font_id, rank=rank, reason=reason))
+    if missing:
+        print(f"[migrate] 오리지널 미발견: {', '.join(missing)}")
+
+    db.query(UseCasePhrase).filter(UseCasePhrase.use_case_id == uc.id).delete()
+    for i, text_ in enumerate(_ORIGINAL_PHRASES):
+        db.add(UseCasePhrase(use_case_id=uc.id, text=text_, sort_order=(i + 1) * 10))
+
+    if done is None:
+        db.add(AppMeta(key=ORIGINAL_HUB_MIGRATION_KEY, value="1"))
+    else:
+        done.value = "1"
+    db.commit()
+    print(f"[migrate] '폰트픽 오리지널' 허브 생성 완료 (추천 {rank}종, sort_order={uc.sort_order})")
 
 
 def _migrate_impact_hub(db: Session):
