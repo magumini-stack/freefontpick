@@ -252,10 +252,6 @@
 .hub-rank{font-family:var(--mono);font-size:11.5px;color:var(--accent);margin-left:2px}
 
   /* ── USAGE ── */
-  .u-cap{font-family:var(--mono);font-size:11px;color:var(--text-muted);letter-spacing:.4px;text-transform:uppercase;margin-bottom:6px}
-  .u-h1{font-size:clamp(28px,5vw,44px);font-weight:800;line-height:1.25;letter-spacing:-.6px}
-  .u-h2{font-size:clamp(19px,3vw,26px);font-weight:700;line-height:1.35}
-  .u-body{font-size:17px;font-weight:400;line-height:1.9;color:var(--text-primary);max-width:40em}
 
   /* ── GLYPHS ── */
   .glyphs{display:flex;flex-direction:column;gap:18px}
@@ -477,11 +473,16 @@
           <div class="weights" id="weightRows"></div>
         </section>
 
-        <!-- ③ 실제 사용 예시 -->
-        <section class="blk">
-          <div class="lbl">실제 사용 예시</div>
-          <!-- 예시 문구는 서버가 폰트마다 다르게 채운다(app/pairing_phrases.py) — 페이지끼리 중복 방지. -->
-          {{FFP_USAGE}}
+        <!-- ③ 큐레이터 코멘트 — 미리보기 바로 아래 (12/2 사용자님: 미리보기 → 큐레이터 코멘트 → 활용 예시 → 라이선스,
+             '실제 사용 예시'(Headline·Subhead·Body 견본)는 미리보기와 겹쳐 뺐다. 활용 예시 이미지는 1,016종 모두에 있다) -->
+        <section class="blk hidden" id="introSec">
+          <div class="lbl">큐레이터 코멘트</div>
+          <div class="curator">
+            <div class="c-lbl">✎ 왜 골랐나요</div>
+            <!-- 소개글은 여러 문단일 수 있다. 문단은 JS가 <p>로 나눠 넣는다. -->
+            <div id="fontIntro"></div>
+            <div class="sign">— 폰트픽 큐레이션팀</div>
+          </div>
         </section>
 
         <!-- ④ 글자 견본 / 샘플 이미지 -->
@@ -497,17 +498,6 @@
             <div id="glyphKo"><div class="g-cap">한글</div><div class="g-set uses-font">가 나 다 라 마 바 사 아 자 차 카 타 파 하</div></div>
             <div><div class="g-cap">영문</div><div class="g-set uses-font">A B C D E F G a b c d e f g</div></div>
             <div><div class="g-cap">숫자 · 기호</div><div class="g-set uses-font">0 1 2 3 4 5 6 7 8 9 . , ! ? ₩ @ #</div></div>
-          </div>
-        </section>
-
-        <!-- ⑤ 큐레이터 코멘트 -->
-        <section class="blk hidden" id="introSec">
-          <div class="lbl">큐레이터 코멘트</div>
-          <div class="curator">
-            <div class="c-lbl">✎ 왜 골랐나요</div>
-            <!-- 소개글은 여러 문단일 수 있다. 문단은 JS가 <p>로 나눠 넣는다. -->
-            <div id="fontIntro"></div>
-            <div class="sign">— 폰트픽 큐레이션팀</div>
           </div>
         </section>
 
@@ -863,79 +853,6 @@
     return (carried && hasHangul(carried) && (!window.FFPPhrases || FFPPhrases.fits(carried, lack))) ? carried : DEFAULT_TEXT;
   }
 
-  /* ── '실제 사용 예시' 굵기 — 요구 굵기를 이 폰트가 실제로 가진 굵기로 당긴다(가짜 볼드 방지) ── */
-  function usageWeights(avail){
-    var ws = avail.slice().sort(function(a, b){ return a - b; });
-    if (!ws.length) return null;
-    /* 동점이면 제목은 굵은 쪽, 본문은 가벼운 쪽. */
-    function near(t, heavier){
-      return ws.reduce(function(a, b){
-        var da = Math.abs(a - t), db = Math.abs(b - t);
-        return db < da || (heavier && db === da) ? b : a;
-      });
-    }
-    var head = near(800, true), body = near(400, false), sub = near(700, true);
-    /* 셋이 겹치면 벌린다 — 벌릴 자리가 없으면 그대로(없는 굵기를 지어내지 않는다). */
-    if (sub === head) {
-      var i = ws.indexOf(head) - 1;
-      if (i >= 0 && ws[i] > body) sub = ws[i];
-    }
-    if (sub === body) {
-      var j = ws.indexOf(body) + 1;
-      if (j < ws.length && ws[j] < head) sub = ws[j];
-    }
-    return { head: head, sub: sub, body: body };
-  }
-
-  function applyUsageWeights(f){
-    /* CDN 웹폰트 굵기는 CSS font-weight 에 맡긴다. */
-    var local = FILE_WEIGHTS
-      .filter(function(w){ return w.source !== 'webfont'; })
-      .map(function(w){ return w.weight; });
-    if (local.length >= 2) {
-      var pick = usageWeights(local);
-      if (!pick) return;
-      var rest = (f.stack || "sans-serif")
-        .replace(/'?FFP-\d+'?\s*,?\s*/, '');
-      [['.u-h1', pick.head], ['.u-h2', pick.sub], ['.u-body', pick.body]]
-        .forEach(function(p){
-          var el = document.querySelector(p[0]);
-          if (!el) return;
-          el.style.fontFamily = "'" + weightFamily(f.id, p[1]) + "'," + rest;
-          /* 굵기 파일이 직접 그리므로 CSS 굵기를 또 요구하지 않는다(가짜 볼드). */
-          el.style.fontWeight = '400';
-        });
-      return;
-    }
-
-    /* 로컬로는 못 나눈다 — CDN 에 굵기가 여럿이면 family 만 CDN 쪽으로 바꾸고 굵기는 브라우저에 맡긴다. */
-    var cdnW = FILE_WEIGHTS.filter(function(w){ return w.source === 'webfont'; });
-    var wf = webfontOf(f.name);
-    var cdnFam = null;
-    if (cdnW.length > 1 && f.webfont_family) {
-      cdnFam = "'" + f.webfont_family + "'," +
-               (f.stack || "sans-serif").replace(/'?FFP-\d+'?\s*,?\s*/, '');
-    } else if (wf && wf.weights.length > 1) {
-      cdnFam = wf.family + ',' + stackOf(f);
-    }
-    if (cdnFam) {
-      ['.u-h1', '.u-h2', '.u-body'].forEach(function(sel){
-        var el = document.querySelector(sel);
-        if (el) el.style.fontFamily = cdnFam;
-      });
-      return;
-    }
-
-    /* 굵기가 정말 1종뿐이면 400 그대로 두고 크기로만 위계를 준다(시스템 대체 폰트는 건드리지 않는다). */
-    var hasOwnFace = !!f.has_file || !!f.webfont_family || !!webfontOf(f.name);
-    if (hasOwnFace && FILE_WEIGHTS.length < 2) {
-      ['.u-h1', '.u-h2', '.u-body'].forEach(function(sel){
-        var el = document.querySelector(sel);
-        if (el) el.style.fontWeight = '400';
-      });
-    }
-  }
-
   function renderPreviewRows(){
     var wl = document.getElementById('weightRows');
     var wf = webfontOf(FONT.name);
@@ -1211,7 +1128,6 @@
             if (en) el.textContent = en;
           }
         });
-        applyUsageWeights(f);
         var _glyphKo = document.getElementById('glyphKo');
         if (_glyphKo && f.is_english) _glyphKo.classList.add('hidden');
 
