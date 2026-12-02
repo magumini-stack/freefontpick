@@ -235,8 +235,8 @@ WISEFONTS = [
         "name": "꾸불체",
         "full_name": "TDTDKkubulChe",
         "formats": "TTF, OTF",
-        # 12/2 Bold 추가 — Light 는 획을 가늘게 한 판, Bold 는 원도 굵기 그대로(파일 속 이름도 Light·Bold 로 고침)
-        "weights": "2종 Light · Bold",
+        # 12/2 굵기 추가 — Light 는 획을 가늘게 한 판, Medium 은 원도 굵기 그대로(파일 속 이름도 Light·Medium 으로 고침)
+        "weights": "2종 Light · Medium",
         "glyphs": "완성형 11,172자 (OTF 는 한자 포함)",
         "tags": ["손글씨", "귀여운"],
         "font_id": 1022,
