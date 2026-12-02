@@ -300,7 +300,7 @@ def wisefont_page(slug: str, db: Session = Depends(get_db)):
             intro_html = (
                 f'<section class="wf-intro"><h2>{_esc(name)} 소개</h2>{paras}</section>'
             )
-    thumb = f"{BASE_URL}{_thumb_url(slug)}"
+    thumb = f"{BASE_URL}{_thumb_url(slug)}?v=2"
     title = f"{name} 무료 다운로드 ({font['formats'].replace(', ', '·')}) - {MAKER} 공식 배포 | 폰트픽"
     desc = (
         f"{name} — 폰트 구독서비스 타닥타닥을 운영하는 {MAKER}가 제작·배포하는 "

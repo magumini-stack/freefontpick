@@ -234,6 +234,7 @@ def _upgrade_previous(cache_path: Path) -> bool:
         old.unlink(missing_ok=True)
     except Exception as e:
         print("[og] 로고 갈기 실패 %s: %s" % (name, e), flush=True)
+        tmp.unlink(missing_ok=True)
         return cache_path.is_file()
     return True
 

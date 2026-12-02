@@ -28,6 +28,7 @@ body{padding-top:60px}
 @media (max-width:480px){.logo .logo-img{height:22px}}   /* 좁은 화면: 예전 머리글만 한 폭 */
 :root{--logo-accent:#12318B}
 :root[data-theme="dark"]{--logo-accent:#7C97F0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--logo-accent:#7C97F0}}   /* 고른 적 없이 기기가 어두운 화면일 때 */
 .logo .logo-dot{width:7px;height:7px;background:var(--accent);border-radius:1px;display:inline-block;margin-bottom:2px}
 
 nav{display:flex;gap:2px}

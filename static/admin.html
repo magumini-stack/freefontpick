@@ -68,9 +68,10 @@
     /* HEADER */
     .header{background:var(--bg-card);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:200}
     .header-inner{max-width:1280px;margin:0 auto;padding:0 24px;height:60px;display:flex;align-items:center;gap:16px}
-    .logo{display:flex;align-items:center;text-decoration:none}
+    .logo{display:flex;align-items:center;text-decoration:none;color:var(--text-primary)}
     .logo .logo-img{height:28px;width:auto;display:block}
     :root[data-theme="dark"]{--logo-accent:#7C97F0}
+    @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--logo-accent:#7C97F0}}
     .admin-badge{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:800;color:#fff;background:var(--accent);padding:4px 10px;border-radius:20px;letter-spacing:.5px}
     .header-right{margin-left:auto;display:flex;align-items:center;gap:8px}
     .header-link{font-size:13px;color:var(--text-secondary);text-decoration:none;padding:6px 12px;border-radius:var(--radius-sm);transition:all .15s}
