@@ -51,7 +51,7 @@ LIST_DESC = (
     "폰트픽 블로그에 올린 글을 모았습니다. 무료폰트 소식, 폰트를 고르고 쓰는 방법, "
     "폰트픽 기능 이야기를 대표 사진과 함께 한눈에 봅니다."
 )
-DEFAULT_OG = f"{BASE_URL}/og-image-v3.png"
+DEFAULT_OG = f"{BASE_URL}/og-image-v4.png"
 
 
 def _esc(s) -> str:

@@ -16,6 +16,7 @@ render_header()가 만든 실제 HTML로 서버가 치환해서 응답한다.
 """
 import json
 
+from .logo_svg import LOGO_SVG
 from .site import SITE_URL, ORIGIN_MARKER
 
 # (내부 key, 링크, 표시 텍스트, 데스크톱용 id, 모바일용 id) — 순서가 곧 메뉴 노출 순서
@@ -530,7 +531,7 @@ def render_header(active: str = "") -> str:
 
     return f'''<header class="header">
   <div class="header-inner">
-    <a href="/" class="logo" id="ffpLogoLink" aria-label="폰트픽 홈으로"><img class="logo-mark" src="/favicon.svg" width="24" height="24" alt="" aria-hidden="true">폰트픽</a>
+    <a href="/" class="logo" id="ffpLogoLink" aria-label="폰트픽 홈으로">{LOGO_SVG}</a>
     <nav>
 {nav_desktop}
     </nav>

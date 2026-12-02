@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """조합 찾기 페이지의 공유 카드 이미지(1200×630)를 그린다.
 
-메인 og 이미지(static/og-image-v3.png)와 같은 결로 맞춘다 —
+메인 og 이미지(static/og-image-v4.png)와 같은 결로 맞춘다 —
 같은 바탕색·남색, 어깨글 / 큰 글자 / 알약 / 아래 한 줄의 네 단.
 
 가운데 정사각형 안에만 그린다
@@ -28,7 +28,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FONT_DIR = os.path.join(ROOT, 'tools', '_ogfonts')
-OUT = os.path.join(ROOT, 'static', 'og-font-pair.png')
+OUT = os.path.join(ROOT, 'static', 'og-font-pair-v2.png')
 # 사이트 주소 — app/site.py 와 같은 환경변수를 본다.
 # 도메인을 옮기면 SITE_URL 을 주고 돌린다.
 # 정본 주소는 app/site.py 한 곳에서만 정한다(환경변수 SITE_URL 이 있으면 그 값).
@@ -92,10 +92,11 @@ def center(text, font, cy, fill):
     return bb[2] - bb[0]
 
 
-# ── ① 어깨글 ────────────────────────────────────────────────
-f_kick, _ = fit(UI800, '폰트픽', 200)
-f_kick = ImageFont.truetype(UI800, 30)
-w_kick = center('폰트픽', f_kick, 176, NAVY)
+# ── ① 로고 ──────────────────────────────────────────────────
+logo = Image.open(os.path.join(ROOT, 'static', 'logo-og.png')).convert('RGBA')
+logo = logo.resize((round(logo.width * 46 / logo.height), 46), Image.LANCZOS)
+im.paste(logo, (CX - logo.width // 2, 176 - 23), logo)
+w_kick = logo.width
 
 # ── ② 큰 글자 ───────────────────────────────────────────────
 f_big, size_big = fit(UI900, '폰트 조합 찾기', SAFE)
@@ -131,6 +132,7 @@ f_url = ImageFont.truetype(UI800, 24)
 w_url = center(HOST, f_url, 545, NAVY)
 
 im.save(OUT, optimize=True)
+im.save(os.path.join(ROOT, 'static', 'og-font-pair.png'), optimize=True)   # 옛 주소로 부르는 곳에도 새 로고
 
 print('\n저장 %s' % OUT)
 print('  %dx%d · %.0fKB' % (W, H, os.path.getsize(OUT) / 1024))

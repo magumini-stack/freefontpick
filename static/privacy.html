@@ -24,7 +24,7 @@
   <meta property="og:title" content="개인정보처리방침 — 폰트픽">
   <meta property="og:description" content="폰트픽 개인정보처리방침">
   <meta property="og:url" content="{{FFP_ORIGIN}}/privacy.html">
-  <meta property="og:image" content="{{FFP_ORIGIN}}/logo.png">
+  <meta property="og:image" content="{{FFP_ORIGIN}}/og-image-v4.png">
   <meta property="og:locale" content="ko_KR">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -73,7 +73,9 @@
     .logo{display:flex;align-items:center;gap:6px;text-decoration:none;white-space:nowrap;
       font-family:'Noto Sans KR',-apple-system,sans-serif;font-weight:900;font-size:20px;
       letter-spacing:-.5px;color:var(--text-primary)}
-    .logo img{width:24px;height:24px;flex:0 0 auto;display:block}
+    .logo .logo-img{height:26px;width:auto;flex:0 0 auto;display:block}
+    @media (max-width:480px){.logo .logo-img{height:22px}}   /* 좁은 화면: 예전 머리글만 한 폭 */
+    :root[data-theme="dark"]{--logo-accent:#7C97F0}
     .header-right{margin-left:auto;display:flex;align-items:center;gap:8px}
     .btn-back{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;padding:0 14px;height:36px;border-radius:20px;border:1px solid var(--border);color:var(--text-secondary);background:transparent;text-decoration:none;transition:all .15s}
     .btn-back:hover{border-color:var(--accent);color:var(--accent)}
@@ -121,7 +123,7 @@
 <header class="header">
   <div class="header-inner">
     <a href="index.html" class="logo" aria-label="폰트픽 홈으로">
-      <img src="/favicon.svg" width="24" height="24" alt="" aria-hidden="true">폰트픽
+      <svg class="logo-img" viewBox="-30.96 194.76 687.50 164.71" width="109" height="26" role="img" focusable="false"><title>폰트픽</title><g transform="translate(-35.01 190.71) scale(2.7002)"><circle cx="32" cy="32" r="30.5" style="fill:var(--logo-accent,#12318B)"/><path d="M16 31.5 L27.5 43 L48.5 20" fill="none" stroke="#fff" stroke-width="9.6" stroke-linecap="butt" stroke-linejoin="miter"/></g><path fill="currentColor" d="M332.35 302.61L332.35 283.12L264.32 283.12L264.32 267.81L321.74 267.81L321.74 249.02L297.90 249.02L299.12 218.91L320.00 218.91L320.00 200.12L183.40 200.12L183.40 218.91L204.11 218.91L205.33 249.02L181.66 249.02L181.66 267.81L239.08 267.81L239.08 283.12L171.05 283.12L171.05 302.61L332.35 302.61ZM320.87 354.12L320.87 334.63L208.46 334.63L208.46 308.88L184.27 308.88L184.27 354.12L320.87 354.12ZM228.30 218.91L274.93 218.91L273.71 249.02L229.51 249.02L228.30 218.91Z"/><path fill="currentColor" d="M486.00 305.57L486.00 285.73L380.21 285.73L380.21 263.11L482.00 263.11L482.00 243.62L380.21 243.62L380.21 222.57L483.39 222.57L483.39 202.73L356.02 202.73L356.02 305.57L486.00 305.57ZM497.14 348.90L497.14 328.37L341.40 328.37L341.40 348.90L497.14 348.90Z"/><path style="fill:var(--logo-accent,#12318B)" d="M570.75 276.86L570.40 276.34L612.68 231.62L594.76 218.91L563.09 253.72L532.46 226.57L517.33 241.19L555.61 276.34L555.26 276.86L555.96 277.03L570.05 277.03L570.75 276.86Z"/><path fill="currentColor" d="M626.08 289.91L625.73 271.29L506.89 273.90L507.58 293.22L626.08 289.91ZM656.36 354.82L656.36 303.31L523.24 303.31L523.24 322.80L632.17 322.80L632.17 354.82L656.36 354.82ZM656.53 297.22L656.53 199.43L632.17 199.43C632.17 231.62 632.17 265.03 632.17 297.22L656.53 297.22ZM619.47 219.96L619.47 201.17L509.32 201.17L509.32 219.96L619.47 219.96Z"/></svg>
     </a>
     <div class="header-right">
       <button type="button" class="theme-toggle" onclick="toggleTheme()" aria-label="야간모드 전환">

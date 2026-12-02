@@ -1,6 +1,6 @@
 """폰트별 og:image(1200x630) 자동 생성.
 
-- 폰트명(실제 폰트 파일로 렌더링) + "OO 배포" + 하단 "폰트픽" 로고 마크를
+- 폰트명(실제 폰트 파일로 렌더링) + "OO 배포" + 하단 로고(static/logo-og.png)를
   합성한 PNG를 만든다.
 - 폰트명은 정사각형(630x630)으로 크롭됐을 때도 그 정사각형 너비의 90%를
   채우도록 폰트 크기를 이분탐색으로 계산한다 (소셜 공유 시 정사각형 썸네일 대비).
@@ -60,10 +60,10 @@ ACCENT = "#1E3A8A"
 _UI_FONT_ID = 10
 
 # 레이아웃/렌더링 로직이 바뀔 때마다 올려서 기존 캐시를 무효화한다.
-_CACHE_VERSION = 6
+_CACHE_VERSION = 7
 # 허브 카드는 폰트 카드와 레이아웃이 달라 버전을 따로 둔다 — 한쪽을 손봤다고
 # 다른 쪽 캐시 수백 장을 통째로 버릴 이유가 없다.
-_HUB_CACHE_VERSION = 1
+_HUB_CACHE_VERSION = 2
 
 
 # 배포용 ZIP 에서 꺼낸 폰트를 두는 자리.
@@ -196,6 +196,48 @@ def _subset_font_to_fontobject(path: Path, text: str):
     return buf
 
 
+# ── 하단 로고 (2026-12-02 새 로고) ─────────────────────────────────
+_LOGO_PNG = Path(__file__).resolve().parent.parent.parent / "static" / "logo-og.png"
+_LOGO_H = 42
+_LOGO_CY = H - 60 - 45                               # 카드 안쪽 아래 (pad 60)
+_LOGO_BOX = (W // 2 - 160, 500, W // 2 + 160, 556)   # 옛 '폰트픽■' 이 있던 자리
+
+
+def _paste_logo(img):
+    from PIL import Image
+    with Image.open(_LOGO_PNG) as src:
+        m = src.convert("RGBA").resize((round(src.width * _LOGO_H / src.height), _LOGO_H), Image.LANCZOS)
+    img.paste(m, (W // 2 - m.width // 2, _LOGO_CY - _LOGO_H // 2), m)
+
+
+def _upgrade_previous(cache_path: Path) -> bool:
+    """바로 앞 판(옛 로고) 카드가 남아 있으면 아래 로고만 갈아 새 판으로 만든다.
+
+    로고가 바뀌어 판을 올리면 카드 천여 장을 다시 그려야 하는데, 한 장에 수십 초가 걸려
+    그동안 공유하면 기본 카드가 나간다. 로고 자리만 덧그리면 폰트 파일을 읽지 않고
+    바로 끝난다. 앞 판 파일은 지운다.
+    """
+    name = cache_path.name
+    ver = _CACHE_VERSION if name.startswith("font-") else _HUB_CACHE_VERSION
+    old = CACHE_DIR / name.replace(f"-v{ver}-", f"-v{ver - 1}-")
+    if old.name == name or not old.is_file():
+        return False
+    tmp = cache_path.with_name(f"{name}.{threading.get_ident()}.tmp")
+    try:
+        from PIL import Image, ImageDraw
+        with Image.open(old) as src:
+            img = src.convert("RGB")
+        ImageDraw.Draw(img).rectangle(_LOGO_BOX, fill=CARD_BG)
+        _paste_logo(img)
+        img.save(tmp, format="PNG")
+        os.replace(tmp, cache_path)
+        old.unlink(missing_ok=True)
+    except Exception as e:
+        print("[og] 로고 갈기 실패 %s: %s" % (name, e), flush=True)
+        return cache_path.is_file()
+    return True
+
+
 def _generate(font: Font) -> bytes:
     from PIL import Image, ImageDraw, ImageFont
 
@@ -235,26 +277,6 @@ def _generate(font: Font) -> bytes:
         bbox = d.textbbox((0, 0), text, font=font)
         tw, th = bbox[2] - bbox[0], bbox[3] - bbox[1]
         d.text((cx - tw / 2, y), text, font=font, fill=fill)
-        return th
-
-    def center_logo_mark(y):
-        """사이트 좌상단 로고("폰트픽" + 포인트 사각 점)와 동일한 스타일의 하단 워터마크."""
-        text = "폰트픽"
-        logo_size = 32
-        logo_font = _ui_font(logo_size, ui_bold_bytes)
-        bbox = d.textbbox((0, 0), text, font=logo_font)
-        tw, th = bbox[2] - bbox[0], bbox[3] - bbox[1]
-
-        dot = round(logo_size * 0.35)
-        gap = round(logo_size * 0.28)
-        total_w = tw + gap + dot
-
-        start_x = cx - total_w / 2
-        d.text((start_x, y), text, font=logo_font, fill=TEXT_COLOR)
-
-        dot_x0 = start_x + tw + gap
-        dot_y0 = y + th - dot - round(logo_size * 0.06)
-        d.rounded_rectangle([dot_x0, dot_y0, dot_x0 + dot, dot_y0 + dot], radius=2, fill=ACCENT)
         return th
 
     font_name_text = font.name
@@ -352,8 +374,8 @@ def _generate(font: Font) -> bytes:
     sub_y = by + name_h + gap2 - sub_bbox[1]
     center_text(sub_y, sub_text, sub_font, MUTED)
 
-    # 하단 로고 마크 (사이트 좌상단 로고와 동일 스타일)
-    center_logo_mark(H - pad - 62)
+    # 하단 로고 (사이트 머리글과 같은 로고)
+    _paste_logo(img)
 
     out = io.BytesIO()
     img.save(out, format="PNG", optimize=True)
@@ -497,19 +519,8 @@ def _generate_hub(title: str, subtitle: str, total: int, lead_font_id: int | Non
                         radius=badge_h / 2, fill=ACCENT)
     d.text((x0 + 26 - l, y + badge_pad_y - t), badge, font=f_badge, fill="#FFFFFF")
 
-    # 하단 로고 마크 — 폰트 카드와 동일 (사이트 좌상단 로고 스타일)
-    logo_size = 32
-    lf = ui_font(logo_size)
-    l, t, r, b = d.textbbox((0, 0), "폰트픽", font=lf)
-    tw, th = r - l, b - t
-    dot = round(logo_size * 0.35)
-    gap = round(logo_size * 0.28)
-    ly = H - pad - 62
-    sx = cx - (tw + gap + dot) / 2
-    d.text((sx - l, ly), "폰트픽", font=lf, fill=TEXT_COLOR)
-    dx = sx + tw + gap
-    dy = ly + th - dot - round(logo_size * 0.06)
-    d.rounded_rectangle([dx, dy, dx + dot, dy + dot], radius=2, fill=ACCENT)
+    # 하단 로고 — 폰트 카드와 동일
+    _paste_logo(img)
 
     out = io.BytesIO()
     img.save(out, format="PNG", optimize=True)
@@ -555,7 +566,7 @@ def _ensure_cached(font: Font) -> tuple[Path, bytes | None]:
       - 디스크 쓰기에 실패하면 경로는 존재하지 않고 폴백데이터에 PNG 바이트가 담긴다
     """
     cache_path = CACHE_DIR / _cache_key(font)
-    if cache_path.exists():
+    if cache_path.exists() or _upgrade_previous(cache_path):
         return cache_path, None
 
     with _GEN_LOCK:
@@ -591,7 +602,7 @@ def _ensure_cached(font: Font) -> tuple[Path, bytes | None]:
 # 카드가 나가야 한다. 일꾼은 스레드 하나라 락이 하던 '한 번에 하나' 도 그대로다.
 # 실제 생성은 별도 프로세스에서 한다(app/og_build.py — 스레드로는 앱이 여전히 멈췄다).
 # 못 만든 것은 프로세스가 살아 있는 동안 다시 시도하지 않는다.
-_DEFAULT_OG = Path(__file__).resolve().parent.parent.parent / "static" / "og-image-v3.png"
+_DEFAULT_OG = Path(__file__).resolve().parent.parent.parent / "static" / "og-image-v4.png"
 
 _bg_jobs: "queue.Queue[tuple]" = queue.Queue()
 _bg_queued: set = set()
@@ -711,7 +722,7 @@ def get_og_image(font_id: int, db: Session = Depends(get_db)):
 
     key = _cache_key(font)
     cache_path = CACHE_DIR / key
-    if cache_path.exists():
+    if cache_path.exists() or _upgrade_previous(cache_path):
         return FileResponse(cache_path, media_type="image/png",
                             headers={"Cache-Control": "public, max-age=86400"})
     _queue_build(key, ("font", font.id))
@@ -759,7 +770,7 @@ def get_hub_og_image(slug: str, db: Session = Depends(get_db)):
         raise HTTPException(status_code=404, detail="허브를 찾을 수 없습니다")
     key, _ = target
     cache_path = CACHE_DIR / key
-    if cache_path.exists():
+    if cache_path.exists() or _upgrade_previous(cache_path):
         return FileResponse(cache_path, media_type="image/png",
                             headers={"Cache-Control": "public, max-age=86400"})
     _queue_build(key, ("hub", slug))

@@ -139,7 +139,7 @@ def popular_page(request: Request, db: Session = Depends(get_db)):
         "{{P_TITLE}}": _esc(title),
         "{{P_DESC}}": _esc(desc),
         "{{P_CANONICAL}}": url,
-        "{{P_OG_IMAGE}}": f"{SITE_URL}/og-image-v3.png",
+        "{{P_OG_IMAGE}}": f"{SITE_URL}/og-image-v4.png",
         "{{P_JSONLD}}": jsonld,
         "{{P_DATE}}": _md(end),
         "{{P_ROWS}}": body,
