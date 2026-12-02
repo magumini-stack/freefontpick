@@ -345,7 +345,7 @@ def _design_page_meta(font: Font) -> dict:
     )
     # canonical/og:url은 상세페이지(/font/{id})로 통일 (중복 색인 방지)
     url = f"{BASE_URL}/font/{font.id}"
-    og_image = f"{BASE_URL}/api/fonts/{font.id}/og-image.png?v=2"
+    og_image = f"{BASE_URL}/api/fonts/{font.id}/og-image.png?v=3"
     return {
         "title": title, "desc": desc, "keywords": keywords,
         "url": url, "og_image": og_image, "name": name, "maker": maker, "tags": tags,
@@ -1062,7 +1062,7 @@ def _font_detail_meta(font: Font) -> dict:
         [name, f"{name} 다운로드", f"{name} 상업용", "무료폰트", "무료 한글 폰트", maker] + tags[:4]
     )
     url = f"{BASE_URL}/font/{font.id}"
-    og_image = f"{BASE_URL}/api/fonts/{font.id}/og-image.png?v=2"
+    og_image = f"{BASE_URL}/api/fonts/{font.id}/og-image.png?v=3"
     return {
         "title": title, "desc": desc, "keywords": keywords,
         "url": url, "og_image": og_image, "name": name, "maker": maker, "tags": tags,

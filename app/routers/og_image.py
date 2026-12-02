@@ -60,10 +60,10 @@ ACCENT = "#1E3A8A"
 _UI_FONT_ID = 10
 
 # 레이아웃/렌더링 로직이 바뀔 때마다 올려서 기존 캐시를 무효화한다.
-_CACHE_VERSION = 7
+_CACHE_VERSION = 8
 # 허브 카드는 폰트 카드와 레이아웃이 달라 버전을 따로 둔다 — 한쪽을 손봤다고
 # 다른 쪽 캐시 수백 장을 통째로 버릴 이유가 없다.
-_HUB_CACHE_VERSION = 2
+_HUB_CACHE_VERSION = 3
 
 
 # 배포용 ZIP 에서 꺼낸 폰트를 두는 자리.
@@ -211,7 +211,7 @@ def _paste_logo(img):
 
 
 def _upgrade_previous(cache_path: Path) -> bool:
-    """바로 앞 판(옛 로고) 카드가 남아 있으면 아래 로고만 갈아 새 판으로 만든다.
+    """앞 두 판(옛 로고) 카드가 남아 있으면 아래 로고만 갈아 새 판으로 만든다.
 
     로고가 바뀌어 판을 올리면 카드 천여 장을 다시 그려야 하는데, 한 장에 수십 초가 걸려
     그동안 공유하면 기본 카드가 나간다. 로고 자리만 덧그리면 폰트 파일을 읽지 않고
@@ -219,8 +219,11 @@ def _upgrade_previous(cache_path: Path) -> bool:
     """
     name = cache_path.name
     ver = _CACHE_VERSION if name.startswith("font-") else _HUB_CACHE_VERSION
-    old = CACHE_DIR / name.replace(f"-v{ver}-", f"-v{ver - 1}-")
-    if old.name == name or not old.is_file():
+    for back in (1, 2):                       # 12/2 에 로고를 두 번 바꿨다
+        old = CACHE_DIR / name.replace(f"-v{ver}-", f"-v{ver - back}-")
+        if old.name != name and old.is_file():
+            break
+    else:
         return False
     tmp = cache_path.with_name(f"{name}.{threading.get_ident()}.tmp")
     try:
@@ -603,7 +606,7 @@ def _ensure_cached(font: Font) -> tuple[Path, bytes | None]:
 # 카드가 나가야 한다. 일꾼은 스레드 하나라 락이 하던 '한 번에 하나' 도 그대로다.
 # 실제 생성은 별도 프로세스에서 한다(app/og_build.py — 스레드로는 앱이 여전히 멈췄다).
 # 못 만든 것은 프로세스가 살아 있는 동안 다시 시도하지 않는다.
-_DEFAULT_OG = Path(__file__).resolve().parent.parent.parent / "static" / "og-image-v4.png"
+_DEFAULT_OG = Path(__file__).resolve().parent.parent.parent / "static" / "og-image-v5.png"
 
 _bg_jobs: "queue.Queue[tuple]" = queue.Queue()
 _bg_queued: set = set()

@@ -122,7 +122,7 @@ def use_case_page(request: Request, slug: str, db: Session = Depends(get_db)):
     # 허브 전용 og:image. 예전엔 추천 1순위 폰트의 카드를 그대로 썼는데,
     # 허브 링크를 공유하면 폰트 이름만 큼지막하게 뜨고 어느 허브인지 알 수 없었다.
     # (1순위가 같은 허브끼리는 아예 같은 그림이 나왔다.)
-    og_image = f"{BASE_URL}/api/use-cases/{slug}/og-image.png?v=2"
+    og_image = f"{BASE_URL}/api/use-cases/{slug}/og-image.png?v=3"
 
     # ── JSON-LD: 추천 4종을 ItemList로 노출 ──────────────────
     json_ld = json.dumps({

@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """조합 찾기 페이지의 공유 카드 이미지(1200×630)를 그린다.
 
-메인 og 이미지(static/og-image-v4.png)와 같은 결로 맞춘다 —
+메인 og 이미지(static/og-image-v5.png)와 같은 결로 맞춘다 —
 같은 바탕색·남색, 어깨글 / 큰 글자 / 알약 / 아래 한 줄의 네 단.
 
 가운데 정사각형 안에만 그린다
@@ -28,7 +28,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FONT_DIR = os.path.join(ROOT, 'tools', '_ogfonts')
-OUT = os.path.join(ROOT, 'static', 'og-font-pair-v2.png')
+OUT = os.path.join(ROOT, 'static', 'og-font-pair-v3.png')
 # 사이트 주소 — app/site.py 와 같은 환경변수를 본다.
 # 도메인을 옮기면 SITE_URL 을 주고 돌린다.
 # 정본 주소는 app/site.py 한 곳에서만 정한다(환경변수 SITE_URL 이 있으면 그 값).
@@ -132,7 +132,8 @@ f_url = ImageFont.truetype(UI800, 24)
 w_url = center(HOST, f_url, 545, NAVY)
 
 im.save(OUT, optimize=True)
-im.save(os.path.join(ROOT, 'static', 'og-font-pair.png'), optimize=True)   # 옛 주소로 부르는 곳에도 새 로고
+for _n in ('og-font-pair-v2.png', 'og-font-pair.png'):
+    im.save(os.path.join(ROOT, 'static', _n), optimize=True)   # 옛 주소로 부르는 곳에도 새 로고
 
 print('\n저장 %s' % OUT)
 print('  %dx%d · %.0fKB' % (W, H, os.path.getsize(OUT) / 1024))
