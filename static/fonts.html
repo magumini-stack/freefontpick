@@ -795,6 +795,7 @@
       <option value="popular">인기순</option>
       <option value="recommend">추천순</option>
       <option value="new">최근 추가순</option>
+      <option value="original">폰트픽 오리지널</option>
     </select>
   </div>
   </div>
@@ -1514,7 +1515,7 @@ function getFilteredFonts(){
 
 /* ── 정렬 · 라이선스 조건 (2026-10-27) ──
    고른 값은 탭 안에서만 기억한다(sessionStorage) — 상세에 갔다 돌아와도 그대로, 새로 온 사람은 인기순. */
-const SORTS = ['popular', 'recommend', 'new'];
+const SORTS = ['popular', 'recommend', 'new', 'original'];
 const WTS = ['1', '2', '3', '4', '5', '6', '7'];   // 1~6 은 그 개수만, 7 은 7개 이상 (10/27 사용자님)
 /* meta.lic 8글자 자리: 0 인쇄 · 1 웹사이트 · 2 포장지 · 3 영상 · 4 임베딩 · 5 BI/CI · 6 수정 · 7 재배포 */
 const LIC_FILTERS = {
@@ -1571,6 +1572,10 @@ function sortGallery(list){
       mixShapesOnTop(list);
       break;
     case 'new':       list.sort(newerFirst); break;
+    // 폰트픽 오리지널(12/2 사용자님) — 와이즈폰트가 만든 폰트(메인 맨 위 칸, meta.orig)를 그 칸 순서대로 먼저, 나머지는 인기순
+    case 'original':
+      list.sort((a, b) => (((a.meta && a.meta.orig) || 1e9) - ((b.meta && b.meta.orig) || 1e9)) || (popularKey(a) - popularKey(b)));
+      break;
     default:          list.sort((a, b) => popularKey(a) - popularKey(b));
   }
 }

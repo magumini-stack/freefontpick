@@ -241,24 +241,31 @@ def _release_dates() -> dict:
 
 
 def _hub_picks(db: Session):
-    """용도 허브에서 뽑힌 자리 → (신상폰트 순서 {font_id: 1부터}, 허브 점수 {font_id: 0~2}).
+    """용도 허브에서 뽑힌 자리 → (신상폰트 순서 {font_id: 1부터}, 허브 점수 {font_id: 0~2},
+    폰트픽 오리지널 순서 {font_id: 1부터}).
 
     허브 점수(2026-10-27 '추천순'): 공개 중인 허브(신상폰트 빼고)마다 그 칸에 들었으면
     맨 위 1.0 ~ 맨 아래 0.5 를 더하고 2 에서 자른다 — 여러 쓰임에 두루 뽑힌 폰트가 앞선다.
     어드민이 칸을 고치면 use_case_fonts 가 바뀌어 목록 캐시 판도 오른다(content_cache._CONTENT_TABLES)."""
     from ..models import UseCase
-    new_rank, hub = {}, {}
+    new_rank, hub, orig_rank = {}, {}, {}
     for uc in db.query(UseCase).all():
         picks = list(uc.fonts)
         if uc.slug == "new":
             new_rank = {x.font_id: i + 1 for i, x in enumerate(picks)}
+            continue
+        # '폰트픽 오리지널'(12/2)은 쓰임 허브가 아니라 만든 곳으로 모은 칸이라 추천 점수에 넣지 않는다.
+        # 대신 전체 무료폰트 정렬 칸의 '폰트픽 오리지널'이 이 순서를 쓴다.
+        if uc.slug == "original":
+            if uc.is_active:
+                orig_rank = {x.font_id: i + 1 for i, x in enumerate(picks)}
             continue
         if not uc.is_active or not picks:
             continue
         n = len(picks)
         for i, x in enumerate(picks):
             hub[x.font_id] = hub.get(x.font_id, 0) + 1.0 - 0.5 * i / max(1, n - 1)
-    return new_rank, {k: min(2.0, v) for k, v in hub.items()}
+    return new_rank, {k: min(2.0, v) for k, v in hub.items()}, orig_rank
 
 
 def _rec_score(hub: float, lic8: str, weights: str) -> int:
@@ -327,7 +334,7 @@ def _build_list(weights: bool) -> bytes:
     try:
         fonts = db.query(Font).options(selectinload(Font.tags)).order_by(Font.sort_order, Font.id).all()
         paired = _paired_font_ids(db)
-        new_rank, hub = _hub_picks(db)
+        new_rank, hub, orig_rank = _hub_picks(db)
         rel = _release_dates()
         wmt = weight_file_mtimes()
         out = []
@@ -348,6 +355,8 @@ def _build_list(weights: bool) -> bytes:
                 meta["rel"] = d
             if f.id in new_rank:
                 meta["new"] = new_rank[f.id]
+            if f.id in orig_rank:
+                meta["orig"] = orig_rank[f.id]   # 전체 무료폰트 정렬 '폰트픽 오리지널'(12/2)
             meta["rec"] = _rec_score(hub.get(f.id, 0.0), lic8, f.weights)
             lack = lack_of(f)          # 견본 문구 글자 중 이 폰트에 없는 것(app/preview_lack.py, 11/13)
             if lack:
