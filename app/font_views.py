@@ -152,13 +152,33 @@ def base_weight(day: date) -> float:
     return _W_FROM + (_W_TO - _W_FROM) * t
 
 
+# ── 고정 자리 (2026-12-04) ───────────────────────────────────────
+# 사용자님: "폰트픽 산스를 인기 3위에 고정해줘". font_id → 인기 순위 자리(1부터). 인기 TOP 100(/popular·
+# 메인), 갤러리 '인기 N' 배지와 인기순에 같이 걸린다(blended_order · mixed_top 끝). 급상승만 보는
+# trending_fonts 는 조회 그대로. 풀려면 그 줄을 지우면 된다.
+PINNED_RANKS = {1026: 3}   # 폰트픽산스
+
+
+def pin_ranks(order: list, exists, limit: int | None = None) -> list:
+    """order 에서 고정 폰트를 정한 자리로 옮긴다. exists 에 없는(지워진) 폰트는 끼워 넣지 않는다."""
+    out = list(order)
+    for fid, rank in sorted(PINNED_RANKS.items(), key=lambda kv: kv[1]):
+        if fid not in exists:
+            continue
+        if fid in out:
+            out.remove(fid)
+        out.insert(rank - 1, fid)
+    return out if limit is None else out[:limit]
+
+
 def blended_order(db, end_day: date, days: int) -> list:
-    """end_day(포함)까지 days 일 조회와 바탕 점수를 섞은 순서 — 폰트 전부의 font_id (높은 순, 같으면 id 순)."""
+    """end_day(포함)까지 days 일 조회와 바탕 점수를 섞은 순서 — 폰트 전부의 font_id (높은 순, 같으면 id 순).
+    고정 자리(PINNED_RANKS)가 있는 폰트는 그 자리에 놓는다."""
     since = end_day - timedelta(days=days - 1)
     counts = _sum_by_font(db, since, end_day)
     base, default = _base()
     if not base:      # 바탕 점수가 없으면 예전 그대로(조회가 있는 폰트만, 많이 본 순)
-        return [fid for fid, _ in sorted(counts.items(), key=lambda kv: (-kv[1], kv[0]))]
+        return pin_ranks([fid for fid, _ in sorted(counts.items(), key=lambda kv: (-kv[1], kv[0]))], counts)
     top = max(counts.values()) if counts else 0
     w = base_weight(end_day)
     ids = [int(r[0]) for r in db.execute(select(Font.id)).all()]
@@ -167,7 +187,7 @@ def blended_order(db, end_day: date, days: int) -> list:
         v = math.log1p(counts.get(fid, 0)) / math.log1p(top) if top else 0.0
         scored.append((-(w * base.get(fid, default) + (1 - w) * v), fid))
     scored.sort()
-    return [fid for _, fid in scored]
+    return pin_ranks([fid for _, fid in scored], set(ids))
 
 
 def top_fonts(db, days: int = 7, limit: int = 10) -> list:
@@ -321,7 +341,9 @@ def mixed_top(db, days: int = 7, limit: int = 10) -> list:
             break
         out.append(fid)
         used.add(fid)
-    return out
+    # 섞으면 인기 3위가 다섯째 칸이 되므로 고정 자리를 한 번 더 건다. pop 은 인기 목록이라 고정 폰트가
+    # 있으면(지워지지 않았으면) 앞쪽에 이미 들어 있다.
+    return pin_ranks(out, set(pop), limit)
 
 
 def prune(db, keep_days: int = 400) -> int:
