@@ -63,6 +63,10 @@
     .theme-toggle .ti-sun{display:none}
     :root[data-theme="dark"] .theme-toggle .ti-moon{display:none}
     :root[data-theme="dark"] .theme-toggle .ti-sun{display:block}
+    @media(prefers-color-scheme:dark){   /* 고른 적 없이 기기가 어두운 화면이면 해 모양 */
+      :root:where(:not([data-theme])) .theme-toggle .ti-moon{display:none}
+      :root:where(:not([data-theme])) .theme-toggle .ti-sun{display:block}
+    }
     body{font-family:'Noto Sans KR',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo',sans-serif;background:var(--bg);color:var(--text-primary);min-height:100vh;line-height:1.7}
 
     /* HEADER */

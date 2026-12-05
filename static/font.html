@@ -155,6 +155,7 @@
     background:#FFE9F0;color:#E0457B}
   .td-ico svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
   :root[data-theme="dark"] .td-ico{background:#3A1726;color:#FF7FA8}
+  @media(prefers-color-scheme:dark){:root:where(:not([data-theme])) .td-ico{background:#3A1726;color:#FF7FA8}}
 
   /* 텍스트 디자인 모달(2026-10-21) — 안은 /text-design?font=ID&embed (글씨는 이 폰트로 고정).
      12/5 화면을 거의 꽉 채우는 편집기로 — 위 막대(제목·복사·저장·닫기)는 안쪽 페이지 것 하나뿐이다. */
