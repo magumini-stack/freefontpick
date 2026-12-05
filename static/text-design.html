@@ -335,51 +335,86 @@ html.ed-td .ed .ad ins.adsbygoogle{width:100%;max-width:728px;height:90px;margin
   html.ed-td .ed:not([data-pane="recs"]) .ed-side{flex-basis:clamp(190px,calc((100dvh - var(--ffp-anchor-h,0px)) * .44),460px)}
 }
 /* 상세페이지 '디자인하기' 모달(?embed) — 이 막대가 모달의 하나뿐인 위 막대: 제목 · 알림 · 다른 폰트로도 만들기 · 복사 · 저장 · 닫기 */
-/* 글자·색·효과 패널 — 크게(12/5 사용자님 "세부 메뉴가 너무 작고 불편해, 크게 크게") */
-@media (min-width:861px){ html.ed-td .ed .ed-side{width:420px} }
-@media (max-width:1500px) and (min-width:861px){ html.ed-td .ed .ed-side{width:380px} }
+/* ── 글자·색·효과 패널 (12/5 다시 짬 — 사용자님 "크게 키우라니까 그냥 크게만 키운거야? UI/UX를 깔끔하게 다시 해봐")
+   고르는 칸은 글자 단추가 아니라 결과가 보이는 그림이고, 고른 표시는 어디나 같은 강조색 테 하나다.
+   꺼 둔 효과의 색 줄은 감춘다. 새 이름(.opts .segi)을 써서 리뉴얼 덧씌우기의 .seg 규칙이 닿지 않는다. */
+@media (min-width:861px){ html.ed-td .ed .ed-side{width:400px} }
+@media (max-width:1500px) and (min-width:861px){ html.ed-td .ed .ed-side{width:372px} }
 @media (max-width:1240px) and (min-width:861px){ html.ed-td .ed .ed-side{width:336px} }
-@media (min-width:861px){ html.ed-td .ed[data-pane="color"] .ctl>.row:has(#hlmode){border-bottom:0} }
-html.ed-td .ed[data-pane="fx"] .ctl>.row:has(#box){border-bottom:0}
-html.ed-td .ed .ctl{padding:22px 22px 32px;gap:0}
-html.ed-td .ed .ctl>.row{padding:0 0 24px;margin:0 0 22px;border-bottom:1px solid var(--border)}
-html.ed-td .ed .ctl>.row:last-child{border-bottom:0;margin-bottom:0}
-html.ed-td .ed[data-pane="text"] .ctl>.row[data-g="text"]:last-of-type{border-bottom:0}
-html.ed-td .ed .ctl>.row>label{display:block;margin:0 0 12px;font-size:15.5px;font-weight:800;letter-spacing:-.3px;color:var(--text-primary)}
-html.ed-td .ed .ctl .seg{display:grid;grid-auto-flow:row;grid-template-columns:repeat(auto-fit,minmax(72px,1fr));gap:8px;padding:0;border:0;background:transparent}
-html.ed-td .ed .ctl #ow,html.ed-td .ed .ctl #sh{grid-template-columns:repeat(6,minmax(0,1fr))}   /* 다섯 칸은 3 + 2 */
-html.ed-td .ed .ctl #ow>button,html.ed-td .ed .ctl #sh>button{grid-column:span 2}
-html.ed-td .ed .ctl #ow>button:nth-child(n+4),html.ed-td .ed .ctl #sh>button:nth-child(n+4){grid-column:span 3}
-html.ed-td .ed .ctl .seg button{min-height:52px;padding:8px 6px;border:1.5px solid var(--border);border-radius:12px;background:var(--bg-secondary);
-  box-shadow:none;color:var(--text-primary);font-size:15px;font-weight:700;letter-spacing:-.3px;white-space:nowrap}
-html.ed-td .ed .ctl .seg button:hover{border-color:var(--accent)}
-html.ed-td .ed .ctl .seg button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent);color:var(--on-accent,#fff)}
-html.ed-td .ed .ctl .sw{grid-template-columns:repeat(6,minmax(0,1fr));gap:14px 10px;justify-items:center;padding:2px}
-html.ed-td .ed .ctl .sw button,html.ed-td .ed .ctl .sw .pal{width:100%;max-width:48px;height:auto;aspect-ratio:1}
-html.ed-td .ed .ctl .seg+.sw{margin-top:16px!important}
-html.ed-td .ed .ctl .sl{grid-template-columns:58px minmax(0,1fr) 48px;gap:12px;margin-top:16px;font-size:14.5px;font-weight:700;color:var(--text-primary)}
-html.ed-td .ed .ctl .sl output{font-size:14px}
-html.ed-td .ed .ctl input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:36px;margin:0;background:transparent;cursor:pointer}
-html.ed-td .ed .ctl #amt{margin-top:14px}
-html.ed-td .ed .ctl input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:999px;background:var(--border-hover)}
-html.ed-td .ed .ctl input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-10px;border-radius:50%;
-  border:4px solid var(--accent);background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.25)}
-html.ed-td .ed .ctl input[type=range]::-moz-range-track{height:8px;border-radius:999px;background:var(--border-hover)}
-html.ed-td .ed .ctl input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;border:4px solid var(--accent);background:#fff}
-html.ed-td .ed .ctl .morebtn{min-height:54px;margin:0;padding:14px 16px;border-radius:12px;border-width:1.5px;font-size:15.5px;align-items:center}
-html.ed-td .ed .ctl .fmore{max-height:min(480px,52vh);margin-top:10px;padding:6px;border-radius:12px;gap:2px}
-html.ed-td .ed .ctl .fmore button{flex:none;min-height:56px;padding:12px 14px;font-size:23px}
-html.ed-td .ed .ctl .reset{min-height:44px;font-size:14.5px}
+html.ed-td .ed .ctl{padding:20px 20px 32px;gap:28px}
+html.ed-td .ed .ctl>.row{margin:0;padding:0}
+html.ed-td .ed .ctl>.row>label{display:block;margin:0 0 10px;font-size:14px;font-weight:700;letter-spacing:-.2px;color:var(--text-primary)}
+html.ed-td .ed .ctl .help{display:none;margin:-4px 0 10px;font-size:12px;line-height:1.45;color:var(--text-secondary)}
+
+/* 그림 칸 — 한 줄에 나란히 */
+html.ed-td .ed .ctl .opts{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px}
+html.ed-td .ed .ctl .opts button{display:flex;flex-direction:column;align-items:stretch;gap:7px;min-width:0;padding:0;border:0;background:transparent;
+  color:var(--text-secondary);font:500 12px/1.2 var(--ui);letter-spacing:-.3px;white-space:nowrap;text-align:center;cursor:pointer}
+html.ed-td .ed .ctl .opts .pv{position:relative;display:block;height:58px;overflow:hidden;border-radius:10px;background:#EEF0F3;
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.07);transition:box-shadow .15s ease-out,transform .1s ease-out}
+html.ed-td .ed .ctl .opts .pv.mid{background:#8D94A1}
+html.ed-td .ed .ctl .opts .pv.dark{background:#222328;box-shadow:inset 0 0 0 1px rgba(255,255,255,.09)}
+html.ed-td .ed .ctl .opts .pv canvas{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);height:auto;pointer-events:none}
+html.ed-td .ed .ctl .opts button:hover .pv{box-shadow:0 0 0 2px var(--border-hover)}
+html.ed-td .ed .ctl .opts button:active .pv{transform:scale(.96)}
+html.ed-td .ed .ctl .opts button[aria-pressed="true"]{color:var(--accent);font-weight:700}
+html.ed-td .ed .ctl .opts button[aria-pressed="true"] .pv{box-shadow:0 0 0 2px var(--bg-card),0 0 0 4px var(--accent)}
+html.ed-td .ed .ctl .opts.ico .pv{height:48px;background:var(--bg-secondary);box-shadow:none}
+html.ed-td .ed .ctl .opts.ico .pv svg{position:absolute;inset:0;margin:auto;width:40px;height:26px;fill:none;stroke:var(--text-primary);stroke-width:2.2;stroke-linecap:round}
+html.ed-td .ed .ctl .opts.ico button[aria-pressed="true"] .pv{background:var(--accent-light);box-shadow:inset 0 0 0 2px var(--accent)}
+html.ed-td .ed .ctl .opts.ico button[aria-pressed="true"] .pv svg{stroke:var(--accent)}
+
+/* 정렬(과 휴대폰의 저장 배경) — 이어진 칸 */
+html.ed-td .ed .ctl .segi,html.ed-td .ed .ctl #bg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;padding:4px;border:0;border-radius:12px;background:var(--bg-secondary)}
+html.ed-td .ed .ctl .segi button,html.ed-td .ed .ctl #bg button{display:flex;align-items:center;justify-content:center;height:38px;padding:0;border:0;border-radius:9px;
+  background:transparent;box-shadow:none;color:var(--text-secondary);font:600 13px var(--ui);cursor:pointer}
+html.ed-td .ed .ctl .segi svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+html.ed-td .ed .ctl .segi button:hover,html.ed-td .ed .ctl #bg button:hover{color:var(--text-primary)}
+html.ed-td .ed .ctl .segi button[aria-pressed="true"],html.ed-td .ed .ctl #bg button[aria-pressed="true"]{background:var(--accent-light);color:var(--accent);box-shadow:inset 0 0 0 2px var(--accent)}
+
+/* 색 — 여덟 칸 줄(글자색만 여섯 칸 두 줄) */
+html.ed-td .ed .ctl .sw{grid-template-columns:repeat(8,minmax(0,1fr));gap:12px 6px;justify-items:center;padding:4px 0}
+html.ed-td .ed .ctl #col{grid-template-columns:repeat(6,minmax(0,1fr))}
+html.ed-td .ed .ctl .sw button,html.ed-td .ed .ctl .sw .pal{width:100%;max-width:34px;height:auto;aspect-ratio:1;border:0;outline:0;box-shadow:inset 0 0 0 1px var(--border-hover);transition:transform .1s ease-out}
+html.ed-td .ed .ctl #col button,html.ed-td .ed .ctl #col .pal{max-width:38px}
+html.ed-td .ed .ctl .sw button:hover,html.ed-td .ed .ctl .sw .pal:hover{transform:scale(1.08)}
+html.ed-td .ed .ctl .sw button[aria-pressed="true"],html.ed-td .ed .ctl .sw .pal[aria-pressed="true"]{box-shadow:0 0 0 2px var(--bg-card),0 0 0 4px var(--accent)}
+html.ed-td .ed .ctl .opts+.sw{margin-top:14px}
+
+/* 밀대 — 이름 | 채워지는 밀대 | 값 */
+html.ed-td .ed .ctl .sl{grid-template-columns:52px minmax(0,1fr) 42px;gap:12px;margin-top:12px;font-size:13px;font-weight:500;color:var(--text-secondary)}
+html.ed-td .ed .ctl .sl output{font-size:13px;font-weight:700;color:var(--text-primary)}
+html.ed-td .ed .ctl input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:32px;margin:0;background:transparent;cursor:pointer}
+html.ed-td .ed .ctl input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:99px;
+  background:linear-gradient(var(--accent),var(--accent)) 0 0/var(--p,0%) 100% no-repeat,var(--border-hover)}
+html.ed-td .ed .ctl input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;margin-top:-7px;border:0;border-radius:50%;background:#fff;
+  box-shadow:0 0 0 1px rgba(0,0,0,.14),0 2px 6px rgba(0,0,0,.28)}
+html.ed-td .ed .ctl input[type=range]::-moz-range-track{height:4px;border-radius:99px;background:var(--border-hover)}
+html.ed-td .ed .ctl input[type=range]::-moz-range-progress{height:4px;border-radius:99px;background:var(--accent)}
+html.ed-td .ed .ctl input[type=range]::-moz-range-thumb{width:18px;height:18px;border:0;border-radius:50%;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.14),0 2px 6px rgba(0,0,0,.28)}
+
+/* 폰트 — 지금 폰트 이름을 그 폰트로. 펼치면 패널이 통째로 목록이 된다 */
+html.ed-td .ed .ctl .morebtn{position:sticky;top:8px;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:52px;margin:0;
+  padding:8px 14px;border:1px solid var(--border-hover);border-radius:12px;background:var(--bg-card);color:var(--text-primary);cursor:pointer}
+html.ed-td .ed .ctl .morebtn::after{content:none}
+html.ed-td .ed .ctl .morebtn .fcur{flex:1;min-width:0;font-size:21px;font-weight:400;line-height:1.4;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html.ed-td .ed .ctl .morebtn svg{flex:none;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s ease-out}
+html.ed-td .ed .ctl .morebtn:hover,html.ed-td .ed .ctl .morebtn[aria-expanded="true"]{border-color:var(--accent)}
+html.ed-td .ed .ctl .morebtn[aria-expanded="true"] svg{transform:rotate(180deg)}
+html.ed-td .ed .ctl .fmore{max-height:none;overflow:visible;margin-top:10px;padding:0;gap:2px;border:0;border-radius:0;background:transparent}
+html.ed-td .ed .ctl .fmore button{flex:none;min-height:48px;padding:9px 12px;border-radius:10px;font-size:21px}
+html.ed-td .ed .ctl .fmore button[aria-pressed="true"]{background:var(--accent-light);color:var(--accent);box-shadow:inset 0 0 0 2px var(--accent)}
+html.ed-td .ed[data-pane="text"] .ctl:has(#fmore:not([hidden]))>:not(#fontRow){display:none}
+html.ed-td .ed .ctl .reset{align-self:center;min-height:36px;margin-top:-8px;font-size:13.5px;color:var(--accent);text-decoration:none}
 
 @media (max-width:860px){
-  html.ed-td .ed .ctl{padding:16px 14px 24px}
-  html.ed-td .ed .ctl>.row{padding-bottom:18px;margin-bottom:16px}
-  html.ed-td .ed .ctl>.row>label{font-size:14.5px;margin-bottom:10px}
-  html.ed-td .ed .ctl .seg{grid-template-columns:repeat(auto-fit,minmax(68px,1fr));gap:7px}
-  html.ed-td .ed .ctl #ow,html.ed-td .ed .ctl #sh{grid-template-columns:repeat(6,minmax(0,1fr))}
-  html.ed-td .ed .ctl .seg button{min-height:48px;font-size:14.5px;padding:6px 4px}
-  html.ed-td .ed .ctl .sw button,html.ed-td .ed .ctl .sw .pal{max-width:44px}
-  html.ed-td .ed .ctl .fmore button{font-size:21px;min-height:52px}
+  html.ed-td .ed .ctl{padding:14px 14px 22px;gap:22px}
+  html.ed-td .ed .ctl>.row>label{margin-bottom:8px}
+  html.ed-td .ed .ctl .help{display:block}
+  html.ed-td .ed .ctl .opts{gap:7px}
+  html.ed-td .ed .ctl .opts .pv{height:50px}
+  html.ed-td .ed .ctl .opts.ico .pv{height:42px}
+  html.ed-td .ed .ctl .fmore button{min-height:46px;font-size:19px}
 }
 
 html.ed-td.embed .ed .ed-lead{display:none}
@@ -429,36 +464,35 @@ html.ed-td.embed .ed .ed-x:hover{background:var(--bg-secondary)}
       <summary>더 꾸미기</summary>
       <div class="ctl">
         <div data-g="text" class="row" id="fontRow"><label>폰트</label>
-          <button class="morebtn" id="fmoreBtn" aria-expanded="false"></button>
+          <button class="morebtn" id="fmoreBtn" aria-expanded="false" aria-controls="fmore" title="폰트 바꾸기"><span class="fcur" id="fcur"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
           <div class="fmore" id="fmore" hidden></div>
         </div>
         <div data-g="text" class="row"><label>글자 배치</label>
-          <div class="seg" id="align"><button data-a="left">왼쪽</button><button data-a="center">가운데</button><button data-a="right">오른쪽</button></div>
+          <div class="segi" id="align"><button data-a="left" aria-label="왼쪽 정렬" title="왼쪽 정렬"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h13"/></svg></button><button data-a="center" aria-label="가운데 정렬" title="가운데 정렬" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M5.5 18h13"/></svg></button><button data-a="right" aria-label="오른쪽 정렬" title="오른쪽 정렬"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M10 12h10M7 18h13"/></svg></button></div>
           <div class="sl"><span>자간</span><input type="range" id="ls" min="-10" max="40" step="1" value="0" aria-label="자간"><output id="lsv">0</output></div>
           <div class="sl"><span>줄 간격</span><input type="range" id="lh" min="70" max="180" step="5" value="100" aria-label="줄 간격"><output id="lhv">100%</output></div>
         </div>
         <div data-g="color" class="row"><label>글자색</label><div class="sw" id="col"></div></div>
-        <div data-g="color" class="row"><label>강조 (자동 · [대괄호]로 직접)</label>
-          <div class="seg" id="hlmode"><button data-m="none">없음</button><button data-m="text">글자색</button><button data-m="marker">형광펜</button><button data-m="half" title="밑줄 형광펜 — 글자 아래쪽만">밑줄</button></div>
-          <div class="sw" id="hcol" style="margin-top:8px"></div>
+        <div data-g="color" class="row"><label>강조</label>
+          <p class="help">문구에서 [대괄호]로 감싼 곳을 직접 고를 수 있어요.</p>
+          <div class="opts" id="hlmode"><button data-m="none"><span class="pv" aria-hidden="true"></span><span>없음</span></button><button data-m="text"><span class="pv" aria-hidden="true"></span><span>글자색</span></button><button data-m="marker"><span class="pv" aria-hidden="true"></span><span>형광펜</span></button><button data-m="half" title="밑줄 형광펜 — 글자 아래쪽만"><span class="pv" aria-hidden="true"></span><span>밑줄</span></button></div>
+          <div class="sw" id="hcol"></div>
         </div>
         <div data-g="fx" class="row"><label>테두리</label>
-          <div class="seg" id="ow"><button data-w="0">없음</button><button data-w="6">얇게</button><button data-w="10">보통</button><button data-w="16">굵게</button><button data-w="two">두 겹</button></div>
-          <div class="sw" id="ocol" style="margin-top:8px"></div>
+          <div class="opts" id="ow"><button data-w="0"><span class="pv" aria-hidden="true"></span><span>없음</span></button><button data-w="6"><span class="pv" aria-hidden="true"></span><span>얇게</span></button><button data-w="10"><span class="pv" aria-hidden="true"></span><span>보통</span></button><button data-w="16"><span class="pv" aria-hidden="true"></span><span>굵게</span></button><button data-w="two"><span class="pv" aria-hidden="true"></span><span>두 겹</span></button></div>
+          <div class="sw" id="ocol"></div>
         </div>
         <div data-g="fx" class="row"><label>그림자</label>
-          <div class="seg" id="sh"><button data-v="none">없음</button><button data-v="faint">은은하게</button><button data-v="soft">부드럽게</button><button data-v="strong">진하게</button><button data-v="glow">빛나게</button></div>
-          <div class="sw" id="gcol" style="margin-top:8px" hidden></div>
+          <div class="opts" id="sh"><button data-v="none"><span class="pv" aria-hidden="true"></span><span>없음</span></button><button data-v="faint"><span class="pv" aria-hidden="true"></span><span>은은하게</span></button><button data-v="soft"><span class="pv" aria-hidden="true"></span><span>부드럽게</span></button><button data-v="strong"><span class="pv" aria-hidden="true"></span><span>진하게</span></button><button data-v="glow"><span class="pv" aria-hidden="true"></span><span>빛나게</span></button></div>
+          <div class="sw" id="gcol" hidden></div>
         </div>
         <div data-g="fx" class="row"><label>글자 뒤 박스</label>
-          <div class="seg" id="box"><button data-b="none">없음</button><button data-b="line">줄 박스</button><button data-b="pill">알약</button><button data-b="circle">동그라미</button></div>
-          <div class="sw" id="bcol" style="margin-top:8px"></div>
+          <div class="opts" id="box"><button data-b="none"><span class="pv" aria-hidden="true"></span><span>없음</span></button><button data-b="line"><span class="pv" aria-hidden="true"></span><span>줄 박스</span></button><button data-b="pill"><span class="pv" aria-hidden="true"></span><span>알약</span></button><button data-b="circle"><span class="pv" aria-hidden="true"></span><span>동그라미</span></button></div>
+          <div class="sw" id="bcol"></div>
         </div>
         <div data-g="text" class="row"><label>곡선</label>
-          <div class="seg" id="curve">
-            <button data-c="none" aria-pressed="true">없음</button><button data-c="arch">아치</button><button data-c="smile">아래로</button><button data-c="wave">물결</button>
-          </div>
-          <input type="range" id="amt" min="10" max="100" value="45" aria-label="곡선 정도" hidden>
+          <div class="opts ico" id="curve"><button data-c="none" aria-pressed="true"><span class="pv" aria-hidden="true"><svg viewBox="0 0 40 26"><path d="M7 13h26"/></svg></span><span>없음</span></button><button data-c="arch"><span class="pv" aria-hidden="true"><svg viewBox="0 0 40 26"><path d="M7 19Q20 1 33 19"/></svg></span><span>아치</span></button><button data-c="smile"><span class="pv" aria-hidden="true"><svg viewBox="0 0 40 26"><path d="M7 7Q20 25 33 7"/></svg></span><span>아래로</span></button><button data-c="wave"><span class="pv" aria-hidden="true"><svg viewBox="0 0 40 26"><path d="M5 13c4-8 11-8 15 0s11 8 15 0"/></svg></span><span>물결</span></button></div>
+          <div class="sl" id="amtRow" hidden><span>휨 정도</span><input type="range" id="amt" min="10" max="100" value="45" aria-label="곡선 정도"><output id="amtv">45</output></div>
         </div>
       </div>
     </details>
@@ -941,6 +975,7 @@ async function draw(){
     '</a> · 쓰기 전에 상세페이지에서 라이선스를 한 번 확인해 주세요.</span>';
   $('hint').hidden = !(st.hl || st.marker);
   syncControls(st);
+  paintTiles();
 }
 let timer = 0;
 function drawSoon(){ clearTimeout(timer); timer = setTimeout(draw, 90); }
@@ -970,7 +1005,6 @@ function pickUse(i){
   }));
   // 폰트 더보기 — 이 쓸 곳에 폰트픽이 추천한 폰트 전부(허브 위쪽·꾸밈에 쓴 폰트 → 나머지), 처음엔 접혀 있다
   const all = u.fonts.concat(u.more);
-  $('fmoreBtn').textContent = '폰트 더보기 (' + all.length + ')';
   $('fmoreBtn').setAttribute('aria-expanded', 'false');
   $('fmore').hidden = true;
   $('fmore').replaceChildren.apply($('fmore'), all.map(id => {
@@ -1014,6 +1048,72 @@ function press(el, attr, val){
     if (custom) { pal.style.setProperty('--cur', val); pal.querySelector('input').value = String(val).toLowerCase(); }
   }
 }
+/* ── 고르는 칸의 그림 (12/5) — 지금 꾸밈에서 그 항목 하나만 바꿔 실제 엔진으로 그린다.
+   누를 때와 그릴 때가 같은 PATCH 를 쓰므로 그림 = 누른 결과. 보이는 패널의 칸만, 바뀐 칸만 다시 그린다. */
+const PATCH = {
+  hlmode(m, st){
+    const cl = st.marker || st.hl || '#FFE400';
+    if (m === 'none') return { hl: null, marker: null };
+    if (m === 'text') return { hl: cl === '#FFF27A' ? '#FFE400' : cl, marker: null };
+    return { marker: cl === '#FFE400' ? '#FFF27A' : cl, hl: null, markerHalf: m === 'half' };
+  },
+  ow(w, st){
+    /* 두 겹 — 고른 테두리 색은 안쪽에 그대로 두고, 바깥에 대비되는 색(어두우면 흰색, 밝으면 검정)을 하나 더 두른다.
+       10/21 사용자님 "두 겹을 한 번 선택하면 컬러가 흰색으로 지정되고, 다른 테두리를 선택해도 계속 두 겹으로 나와" —
+       전에는 안쪽 색을 흰색으로 바꿔 버려서, 한 겹으로 돌아가도 흰 테가 남아 그림자와 겹쳐 두 겹처럼 보였다. */
+    const inner = st.outlineW ? st.outline : '#111111';
+    if (w === 'two') return { outline: inner, outlineW: Math.max(st.outlineW || 0, 10), outer: lum(inner) > 0.5 ? '#111111' : '#FFFFFF', outerW: 26 };
+    return { outlineW: +w, outline: inner, outer: null, outerW: 0 };
+  },
+  sh(v){ return { shadow: v }; },
+  box(b, st){ return { box: b === 'none' ? null : Object.assign({ color: '#FFE14D', alpha: 1 }, st.box, { shape: b }) }; },
+};
+const TILE = {   // 묶음: [data 이름, 견본 글자, 화면에 줄이는 비율]
+  hlmode: ['m', '가[나]', 0.33], ow: ['w', '가', 0.37], sh: ['v', '가', 0.42], box: ['b', '가나', 0.27] };
+function tileState(id, v, st){
+  const s = Object.assign({}, st, { text: TILE[id][1], wrap: 0, bg: '', curve: 'none', align: 'center', ls: 0, lh: 100 });
+  if (id !== 'hlmode') { s.hl = null; s.marker = null; }
+  if (id !== 'box') s.box = null;
+  if (id === 'sh') { s.outlineW = 0; s.outerW = 0; }                              // 두꺼운 테두리 뒤에서는 그림자 차이가 안 보인다
+  if (id === 'hlmode') { s.outlineW = Math.min(s.outlineW, 10); s.outerW = 0; s.shadow = 'none'; }   // 두꺼운 테두리는 밑줄 형광펜을 덮는다
+  return Object.assign(s, PATCH[id](v, s));
+}
+// 칸 바탕 — 밝은 글씨는 어두운 칸, 검은 그림자가 보여야 하는 칸·흰 테두리 칸은 중간 회색
+function tileTone(id, s){
+  if (s.shadow === 'glow') return 'dark';
+  if (needsDark(s) || (s.marker && lum(s.grad ? s.grad[0] : s.color) > 0.65 && !s.outlineW)) return id === 'sh' ? 'mid' : 'dark';
+  const edge = s.outerW ? s.outer : s.outlineW ? s.outline : null;
+  return edge && lum(edge) > 0.8 && !s.box ? 'mid' : '';
+}
+async function paintTiles(){
+  const pane = $('ed').dataset.pane;
+  const groups = pane === 'color' ? ['hlmode'] : pane === 'fx' ? ['ow', 'sh', 'box'] : [];
+  if (!groups.length) return;
+  const st = current();
+  await ensure(st.font, st.w);
+  if (cssOf(st.font)) await document.fonts.load(fontSpec(st.font, st.w, 40), '가나').catch(() => {});
+  const now = current();
+  if (now.font !== st.font || now.w !== st.w) return;
+  groups.forEach(id => [...$(id).children].forEach(b => {
+    const s = tileState(id, b.dataset[TILE[id][0]], now);
+    const key = JSON.stringify([s.font, s.w, s.color, s.grad, s.outline, s.outlineW, s.outer, s.outerW, s.shadow, s.glow, s.box, s.hl, s.marker, s.markerHalf]);
+    if (b.dataset.k === key) return;
+    b.dataset.k = key;
+    const pv = b.querySelector('.pv'), c = render(s, 0.8);
+    c.style.width = Math.round(c.width * TILE[id][2]) + 'px';
+    if (id === 'box') c.style.maxWidth = 'calc(100% - 4px)';
+    pv.className = ('pv ' + tileTone(id, s)).trim();
+    pv.replaceChildren(c);
+  }));
+}
+function fillRange(el){ el.style.setProperty('--p', (el.value - el.min) / (el.max - el.min) * 100 + '%'); }
+function showFont(id){
+  const el = $('fcur'), f = byId.get(id);
+  if (LOCK || !f || el.dataset.f === String(id)) return;
+  el.dataset.f = id; el.textContent = f[1]; el.style.fontFamily = '';
+  ensurePreview(id).then(k => { if (k && el.dataset.f === String(id)) el.style.fontFamily = "'" + k + "', var(--ui)"; });
+}
+
 function syncControls(st){
   press($('align'), 'a', st.align || 'center');
   $('ls').value = st.ls || 0; $('lsv').textContent = st.ls || 0;
@@ -1022,16 +1122,21 @@ function syncControls(st){
   const mode = st.marker ? (st.markerHalf ? 'half' : 'marker') : st.hl ? 'text' : 'none';
   press($('hlmode'), 'm', mode);
   press($('hcol'), 'v', st.marker || st.hl || '');
+  $('hcol').hidden = mode === 'none';
   const w = st.outerW ? 'two' : !st.outlineW ? 0 : st.outlineW <= 7 ? 6 : st.outlineW <= 12 ? 10 : 16;
   press($('ow'), 'w', w);
   press($('ocol'), 'v', st.outlineW ? st.outline : '');
+  $('ocol').hidden = !st.outlineW;
   press($('sh'), 'v', st.shadow);
   $('gcol').hidden = st.shadow !== 'glow';
   press($('gcol'), 'v', st.shadow === 'glow' ? glowColorOf(st) : '');
   press($('box'), 'b', st.box ? st.box.shape : 'none');
   press($('bcol'), 'v', st.box ? st.box.color : '');
+  $('bcol').hidden = !st.box || st.box.shape === 'none';
   press($('curve'), 'c', st.curve);
-  $('amt').hidden = st.curve === 'none'; $('amt').value = st.amt;
+  $('amtRow').hidden = st.curve === 'none'; $('amt').value = st.amt; $('amtv').textContent = st.amt;
+  [$('ls'), $('lh'), $('amt')].forEach(fillRange);
+  showFont(st.font);
   press($('fmore'), 'f', st.font);
   press($('bg'), 'b', st.bg || '');
 }
@@ -1043,37 +1148,23 @@ function wire(){
   $('txt').addEventListener('input', e => { S.text = e.target.value; S.touched = true; fit(); drawSoon(); });
   swatches($('col'), COLORS, cl => setOver({ color: cl, grad: null }));
   swatches($('hcol'), HCOLORS, cl => { const st = current(); setOver(st.marker ? { marker: cl } : { hl: cl, marker: null }); });
-  $('hlmode').onclick = e => {
-    const m = e.target.dataset.m; if (!m) return;
-    const st = current(), cl = st.marker || st.hl || '#FFE400';
-    if (m === 'none') setOver({ hl: null, marker: null });
-    if (m === 'text') setOver({ hl: cl === '#FFF27A' ? '#FFE400' : cl, marker: null });
-    if (m === 'marker' || m === 'half') setOver({ marker: cl === '#FFE400' ? '#FFF27A' : cl, hl: null, markerHalf: m === 'half' });
-  };
-  $('ow').onclick = e => {
-    const w = e.target.dataset.w; if (w === undefined) return;
-    const st = current();
-    /* 두 겹 — 고른 테두리 색은 안쪽에 그대로 두고, 바깥에 대비되는 색(어두우면 흰색, 밝으면 검정)을 하나 더 두른다.
-       10/21 사용자님 "두 겹을 한 번 선택하면 컬러가 흰색으로 지정되고, 다른 테두리를 선택해도 계속 두 겹으로 나와" —
-       전에는 안쪽 색을 흰색으로 바꿔 버려서, 한 겹으로 돌아가도 흰 테가 남아 그림자와 겹쳐 두 겹처럼 보였다. */
-    const inner = st.outlineW ? st.outline : '#111111';
-    if (w === 'two') setOver({ outline: inner, outlineW: Math.max(st.outlineW || 0, 10), outer: lum(inner) > 0.5 ? '#111111' : '#FFFFFF', outerW: 26 });
-    else setOver({ outlineW: +w, outline: inner, outer: null, outerW: 0 });
-  };
+  const pick = (id, attr, fn) => { $(id).onclick = e => {
+    const b = e.target.closest('button');
+    if (b && b.parentNode === $(id) && b.dataset[attr] !== undefined) fn(b.dataset[attr]);
+  }; };
+  pick('hlmode', 'm', m => setOver(PATCH.hlmode(m, current())));
+  pick('ow', 'w', w => setOver(PATCH.ow(w, current())));
   swatches($('ocol'), OCOLORS, cl => { const st = current(); setOver({ outline: cl, outlineW: st.outlineW || 10 }); });
-  $('sh').onclick = e => { const v = e.target.dataset.v; if (v) setOver({ shadow: v }); };
+  pick('sh', 'v', v => setOver(PATCH.sh(v)));
   swatches($('gcol'), GCOLORS, cl => setOver({ shadow: 'glow', glow: cl }));
-  $('box').onclick = e => {
-    const b = e.target.dataset.b; if (!b) return;
-    const st = current();
-    setOver({ box: b === 'none' ? null : Object.assign({ color: '#FFE14D', alpha: 1 }, st.box, { shape: b }) });
-  };
+  pick('box', 'b', b => setOver(PATCH.box(b, current())));
   swatches($('bcol'), BCOLORS, cl => { const st = current(); setOver({ box: Object.assign({ shape: 'line', alpha: 1 }, st.box, { color: cl }) }); });
-  $('curve').onclick = e => { const c = e.target.dataset.c; if (c) setOver({ curve: c }); };
-  $('amt').oninput = e => { S.over.amt = +e.target.value; drawSoon(); };
-  $('align').onclick = e => { const a = e.target.dataset.a; if (a) setOver({ align: a }); };
-  $('ls').oninput = e => { S.over.ls = +e.target.value; $('lsv').textContent = e.target.value; drawSoon(); };
-  $('lh').oninput = e => { S.over.lh = +e.target.value; $('lhv').textContent = e.target.value + '%'; drawSoon(); };
+  pick('curve', 'c', c => setOver({ curve: c }));
+  $('amt').oninput = e => { S.over.amt = +e.target.value; $('amtv').textContent = e.target.value; fillRange(e.target); drawSoon(); };
+  pick('align', 'a', a => setOver({ align: a }));
+  $('ls').oninput = e => { S.over.ls = +e.target.value; $('lsv').textContent = e.target.value; fillRange(e.target); drawSoon(); };
+  $('lh').oninput = e => { S.over.lh = +e.target.value; $('lhv').textContent = e.target.value + '%'; fillRange(e.target); drawSoon(); };
+  $('ed').addEventListener('ed:pane', paintTiles);
   $('bg').onclick = e => { const b = e.target.dataset.b; if (b !== undefined) setOver({ bg: b }); };
   $('reset').onclick = () => { S.over = {}; draw(); };
   $('fmoreBtn').onclick = () => {
