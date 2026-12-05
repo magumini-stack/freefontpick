@@ -74,6 +74,11 @@ nav a.active{color:var(--accent);background:var(--accent-light);font-weight:700}
 :root[data-theme="dark"] .tm-tdesign .tm-ico{background:#3A1726;color:#FF7FA8}
 :root[data-theme="dark"] .tm-convert .tm-ico{background:#0F2A18;color:#5FCB85}
 :root[data-theme="dark"] .tm-gif .tm-ico{background:#2A1538;color:#C77DFF}
+@media (prefers-color-scheme:dark){   /* 고른 적 없이 기기가 어두운 화면일 때 — 위 세 줄과 같은 값 */
+  :root:where(:not([data-theme])) .tm-tdesign .tm-ico{background:#3A1726;color:#FF7FA8}
+  :root:where(:not([data-theme])) .tm-convert .tm-ico{background:#0F2A18;color:#5FCB85}
+  :root:where(:not([data-theme])) .tm-gif .tm-ico{background:#2A1538;color:#C77DFF}
+}
 .tm-txt{min-width:0}
 .tm-t{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:700;letter-spacing:-.2px}
 .tm-d{display:block;font-size:12px;color:var(--text-secondary);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -134,6 +139,10 @@ nav a.nav-gif:hover{filter:saturate(1.25) brightness(1.05)}
 .theme-toggle .ti-sun{display:none}
 :root[data-theme="dark"] .theme-toggle .ti-moon{display:none}
 :root[data-theme="dark"] .theme-toggle .ti-sun{display:block}
+@media (prefers-color-scheme:dark){   /* 고른 적 없이 기기가 어두운 화면이면 해 모양 */
+  :root:where(:not([data-theme])) .theme-toggle .ti-moon{display:none}
+  :root:where(:not([data-theme])) .theme-toggle .ti-sun{display:block}
+}
 
 /* ── 오른쪽 ☰ 더보기 — About 묶음(소개·공지사항·자주 묻는 질문·매거진), 2026-10-16 ──
    사용자님 "About 메뉴를 야간모드 달 모양 옆에 햄버거 메뉴로". 누르면(초점) 또는 마우스를 올리면 펼친다 —

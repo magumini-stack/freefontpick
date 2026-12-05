@@ -30,6 +30,21 @@
   --d-glass:rgba(22,22,23,.72);
   --d-inset:#2C2C2E;
 }
+/* 고른 적 없이(<html> 에 data-theme 이 없이) 기기가 야간 화면일 때 — 위와 같은 값(12/5).
+   선택자는 페이지들의 야간 토큰과 같은 무게(:not 둘)여야 이긴다. :not 하나면 --bg·--accent 가 페이지의 옛 야간색에 진다.
+   아래의 [data-theme="dark"] 규칙들도 바로 뒤에 한 번씩 더 적었다(:where 라 무게가 같다) — 한쪽을 고치면 다른 쪽도 고칠 것. */
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]):not([data-theme="dark"]){
+    --bg:#000;--bg-card:#1C1C1E;--bg-secondary:#2C2C2E;
+    --text-primary:#F5F5F7;--text-secondary:#A1A1A6;--text-muted:#86868B;
+    --border:rgba(255,255,255,.1);--border-hover:rgba(255,255,255,.18);
+    --accent:#7C97F0;--accent-light:rgba(124,151,240,.16);--accent-hover:#96ACF4;--on-accent:#0B1640;--focus-ring:rgba(124,151,240,.35);
+    --shadow-card:0 0 0 1px rgba(255,255,255,.06);
+    --shadow-hover:0 0 0 1px rgba(255,255,255,.12),0 18px 40px rgba(0,0,0,.6);
+    --d-glass:rgba(22,22,23,.72);
+    --d-inset:#2C2C2E;
+  }
+}
 body{font-family:var(--ui);background:var(--bg);color:var(--text-primary);-webkit-font-smoothing:antialiased;letter-spacing:-.005em}
 
 /* ① 머리글 — 유리판. 테두리는 없애고, 스크롤하면(.d-edge) 가장자리 그림자만 */
@@ -40,6 +55,7 @@ html.d-edge .header{box-shadow:0 1px 0 var(--border),0 8px 24px -12px rgba(0,0,0
 .header nav a:hover{opacity:1}
 .header nav a.active{opacity:1;font-weight:600;background:rgba(0,0,0,.05)!important}
 [data-theme="dark"] .header nav a.active{background:rgba(255,255,255,.1)!important}
+@media (prefers-color-scheme:dark){:root:where(:not([data-theme])) .header nav a.active{background:rgba(255,255,255,.1)!important}}
 .search-wrap input{border-radius:999px;background:rgba(118,118,128,.12);border-color:transparent;font-size:13px}
 .search-wrap input:focus{background:var(--bg-card);box-shadow:0 0 0 4px var(--focus-ring);border-color:var(--accent)}
 
@@ -121,6 +137,7 @@ html.d-edge .use-bar{box-shadow:0 1px 0 var(--border)}
 .tools-btn:hover,.tools-dd:hover .tools-btn{opacity:1}
 .tools-btn.active{opacity:1;font-weight:600;color:var(--text-primary);background:rgba(0,0,0,.05)}
 [data-theme="dark"] .tools-btn.active{background:rgba(255,255,255,.1)}
+@media (prefers-color-scheme:dark){:root:where(:not([data-theme])) .tools-btn.active{background:rgba(255,255,255,.1)}}
 /* 펼침 메뉴는 불투명 흰 판 — 유리판이면 뒤 글자가 비쳐 메뉴가 안 읽힌다(11/3 사용자님) */
 .tools-menu{background:var(--bg-card);border:0!important;border-radius:16px;box-shadow:0 0 0 1px var(--border),0 20px 50px rgba(0,0,0,.16)}
 /* 메뉴 글자 15px(11/3 키움). 1025~1280px 는 사이트 header.css 단계대로 14px — 줄이지 않으면 한 줄에 안 들어간다 */
@@ -149,6 +166,7 @@ html.d-edge .use-bar{box-shadow:0 1px 0 var(--border)}
 .ff-drop,body:has(.g-drop) .drop{border:1.5px dashed rgba(0,0,0,.14)!important;background:var(--bg)!important;border-radius:18px;
   transition:background-color .3s var(--ease-out),border-color .3s var(--ease-out)}
 [data-theme="dark"] .ff-drop,[data-theme="dark"] body:has(.g-drop) .drop{border-color:rgba(255,255,255,.18)!important}
+@media (prefers-color-scheme:dark){:root:where(:not([data-theme])) .ff-drop,:root:where(:not([data-theme])) body:has(.g-drop) .drop{border-color:rgba(255,255,255,.18)!important}}
 .ff-drop:hover,.ff-drop.is-over,body:has(.g-drop) .drop:hover,body:has(.g-drop) .drop.over{background:var(--accent-light)!important;border-color:var(--accent)!important}
 .ff-drop{padding:44px 16px;font-size:15px}
 .ff-drop i{display:block!important;margin:0 auto 14px;font-size:40px}   /* 아이콘은 마스크라 배경을 깔면 아이콘이 그 색이 된다 — 원판 없이 크게만 */
@@ -168,6 +186,7 @@ body:has(.g-drop) .fmts em{border:0;background:var(--bg-card);border-radius:999p
 .fp-chip{border:0!important;background:transparent;color:var(--text-primary);font-size:13px;font-weight:500;opacity:.78;padding:7px 13px}
 .fp-chip:hover{background:rgba(0,0,0,.05);opacity:1}
 [data-theme="dark"] .fp-chip:hover{background:rgba(255,255,255,.1)}
+@media (prefers-color-scheme:dark){:root:where(:not([data-theme])) .fp-chip:hover{background:rgba(255,255,255,.1)}}
 .fp-chip.on{background:var(--text-primary)!important;color:var(--bg-card)!important;opacity:1;font-weight:600}
 .fp-seg{background:rgba(118,118,128,.12)}
 .fp-seg button.on{box-shadow:0 3px 8px rgba(0,0,0,.12),0 3px 1px rgba(0,0,0,.04)}
@@ -214,6 +233,7 @@ body:has(.txtbox) .seg button{border:0!important;border-radius:7px;background:tr
 body:has(.txtbox) .seg button[aria-pressed="true"]{background:var(--bg-card);font-weight:600;
   box-shadow:0 3px 8px rgba(0,0,0,.12),0 3px 1px rgba(0,0,0,.04)}
 [data-theme="dark"] body:has(.txtbox) .seg button[aria-pressed="true"]{background:#636366}
+@media (prefers-color-scheme:dark){:root:where(:not([data-theme])) body:has(.txtbox) .seg button[aria-pressed="true"]{background:#636366}}
 body:has(.txtbox) input[type=range]{accent-color:var(--accent)}
 body:has(.txtbox) .sw button,body:has(.txtbox) .sw .pal{border-color:rgba(0,0,0,.1)}
 body:has(.txtbox) .morebtn,body:has(.txtbox) .fmore{border:0;background:rgba(118,118,128,.12);border-radius:12px}
@@ -278,6 +298,11 @@ body:has(.g-drop) .btn:active,body:has(.g-drop) .opt label:active{
 [data-theme="dark"] :is(.btn-primary,.fp-btn.primary,.btn-dl,.cta .btn,.tool-new,.pull,.qlabel b,.opt .t em,
   .pair-teaser-go,.font-tag.rank,.btn.primary){color:var(--on-accent)!important}
 [data-theme="dark"] body:has(.g-drop) .btn:not(.ghost){color:var(--on-accent)!important}
+@media (prefers-color-scheme:dark){
+  :root:where(:not([data-theme])) :is(.btn-primary,.fp-btn.primary,.btn-dl,.cta .btn,.tool-new,.pull,.qlabel b,.opt .t em,
+    .pair-teaser-go,.font-tag.rank,.btn.primary){color:var(--on-accent)!important}
+  :root:where(:not([data-theme])) body:has(.g-drop) .btn:not(.ghost){color:var(--on-accent)!important}
+}
 @media (prefers-reduced-motion:reduce){
   .pair-card:hover,.rel-card:hover,.btn-dl:active,.btn-design:active,.pair-card:active,.rel-card:active{transform:none!important}
 }
