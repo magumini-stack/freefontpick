@@ -1074,15 +1074,19 @@ function tileState(id, v, st){
   const s = Object.assign({}, st, { text: TILE[id][1], wrap: 0, bg: '', curve: 'none', align: 'center', ls: 0, lh: 100 });
   if (id !== 'hlmode') { s.hl = null; s.marker = null; }
   if (id !== 'box') s.box = null;
-  if (id === 'sh') { s.outlineW = 0; s.outerW = 0; }                              // 두꺼운 테두리 뒤에서는 그림자 차이가 안 보인다
+  if (id === 'sh') {   // 검은 그림자는 밝은 칸이라야 차이가 보인다. 두꺼운 테두리는 빼고, 밝은 글씨만 가는 테를 남긴다
+    const light = lum(s.grad ? s.grad[0] : s.color) > 0.65;
+    s.outline = '#111111'; s.outlineW = light ? 4 : 0; s.outer = null; s.outerW = 0;
+  }
   if (id === 'hlmode') { s.outlineW = Math.min(s.outlineW, 10); s.outerW = 0; s.shadow = 'none'; }   // 두꺼운 테두리는 밑줄 형광펜을 덮는다
   return Object.assign(s, PATCH[id](v, s));
 }
 // 칸 바탕 — 밝은 글씨는 어두운 칸, 검은 그림자가 보여야 하는 칸·흰 테두리 칸은 중간 회색
 function tileTone(id, s){
   if (s.shadow === 'glow') return 'dark';
+  if (id === 'sh') return '';
   if (id === 'hlmode' && lum(s.grad ? s.grad[0] : s.color) > 0.65) return 'mid';   // 옅은 형광펜·노랑 강조는 회색 칸이라야 보인다
-  if (needsDark(s) || (s.marker && lum(s.grad ? s.grad[0] : s.color) > 0.65 && !s.outlineW)) return id === 'sh' ? 'mid' : 'dark';
+  if (needsDark(s) || (s.marker && lum(s.grad ? s.grad[0] : s.color) > 0.65 && !s.outlineW)) return 'dark';
   const edge = s.outerW ? s.outer : s.outlineW ? s.outline : null;
   return edge && lum(edge) > 0.8 && !s.box ? 'mid' : '';
 }
