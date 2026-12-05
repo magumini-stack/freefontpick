@@ -156,20 +156,21 @@
   .td-ico svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
   :root[data-theme="dark"] .td-ico{background:#3A1726;color:#FF7FA8}
 
-  /* 텍스트 디자인 모달(2026-10-21) — 안은 /text-design?font=ID&embed (글씨는 이 폰트로 고정) */
-  .tdm{position:fixed;inset:0;z-index:1000;background:rgba(15,18,25,.55);display:flex;align-items:center;justify-content:center;padding:20px}
+  /* 텍스트 디자인 모달(2026-10-21) — 안은 /text-design?font=ID&embed (글씨는 이 폰트로 고정).
+     12/5 화면을 거의 꽉 채우는 편집기로 — 위 막대(제목·복사·저장·닫기)는 안쪽 페이지 것 하나뿐이다. */
+  .tdm{position:fixed;inset:0;z-index:1000;background:rgba(15,18,25,.55);display:flex;align-items:center;justify-content:center;padding:14px}
   .tdm[hidden]{display:none}
   /* 미리 불러오는 동안: 화면엔 안 보이지만 크기는 갖는다 — display:none 안에서 불러오면 안쪽 페이지가 폭 0 으로 읽어 '더 꾸미기'가 접힌다(11/24) */
   .tdm.pre{visibility:hidden;pointer-events:none}
-  .tdm-box{width:min(1240px,96vw);height:min(90vh,920px);   /* 11/13: 860 → 1240 — 텍스트 디자인이 세 칸(추천 꾸밈 | 미리보기 | 더 꾸미기)으로 열리게(1,180px 넘으면) */
-    background:var(--bg);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;
+  .tdm-box{position:relative;width:100%;height:100%;
+    background:var(--bg);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;
     box-shadow:0 24px 60px rgba(0,0,0,.3)}
-  .tdm-head{display:flex;align-items:center;gap:12px;padding:12px 14px 12px 20px;border-bottom:1px solid var(--border)}
-  .tdm-head b{font-family:var(--ui);font-size:16px;font-weight:800;letter-spacing:-.3px;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .tdm-full{font-family:var(--ui);font-size:13px;color:var(--text-secondary);text-decoration:none;white-space:nowrap}
-  .tdm-full:hover{color:var(--accent)}
-  .tdm-x{width:36px;height:36px;border:0;background:transparent;font-size:26px;line-height:1;color:var(--text-primary);cursor:pointer;border-radius:8px}
+  /* 안쪽 위 막대가 뜨기 전(불러오는 중·불러오기 실패)에만 쓰는 닫기 — 안쪽이 준비됐다고 알리면(.ready) 숨는다 */
+  .tdm-x{position:absolute;top:8px;right:10px;z-index:2;width:40px;height:40px;border:0;background:transparent;font-size:26px;line-height:1;color:var(--text-primary);cursor:pointer;border-radius:8px}
   .tdm-x:hover{background:var(--bg-secondary)}
+  .tdm.ready .tdm-x{display:none}
+  /* 모달이 열린 동안 'AI 추천폰트' 알약이 편집기를 덮지 않게 */
+  html.td-open .ffc{display:none!important}
   .tdm-frame{flex:1;width:100%;border:0;background:var(--bg)}
   /* 안쪽 페이지가 아직 오는 동안 빈 흰 칸 대신 '불러오는 중' (11/24 — 모달이 늦게 열린다는 지적) */
   .tdm-body{position:relative;flex:1;min-height:0;display:flex}
@@ -181,8 +182,8 @@
   @media(prefers-reduced-motion:reduce){.tdm-load i{animation-duration:2.4s}}
   @media(max-width:768px){
     .tdm{padding:0}
-    .tdm-box{width:100vw;height:100%;border-radius:0}
-    .tdm-full{display:none}
+    .tdm-box{width:100vw;border-radius:0}
+    .tdm-x{top:4px;right:4px}
   }
 
   /* ── LAYOUT: 본문(좌) + 사이드바(우) ── */
@@ -1234,6 +1235,7 @@
 window.addEventListener('pageshow', function(e){
   if(!e.persisted) return;
   var m = document.getElementById('tdModal'); if (m) m.hidden = true;
+  document.documentElement.classList.remove('td-open');
   document.body.style.overflow='';
   document.documentElement.style.overflow='';
   document.body.style.position='';
@@ -1241,13 +1243,9 @@ window.addEventListener('pageshow', function(e){
 </script>
 
 <!-- 텍스트 디자인 모달 — 제목 줄 단추와 /font/{id}/design 이 연다(tdOpen), 안은 /text-design?font=ID&embed. 처음 열 때 불러온다. -->
-<div class="tdm" id="tdModal" hidden role="dialog" aria-modal="true" aria-labelledby="tdmTitle">
+<div class="tdm" id="tdModal" hidden role="dialog" aria-modal="true" aria-label="이 폰트로 텍스트 디자인">
   <div class="tdm-box">
-    <div class="tdm-head">
-      <b id="tdmTitle">이 폰트로 텍스트 디자인</b>
-      <a class="tdm-full" href="/text-design" target="_blank" rel="noopener">다른 폰트로도 만들기 ↗</a>
-      <button type="button" class="tdm-x" id="tdmClose" aria-label="닫기">×</button>
-    </div>
+    <button type="button" class="tdm-x" id="tdmClose" aria-label="닫기">×</button>
     <div class="tdm-body">
       <iframe class="tdm-frame" id="tdmFrame" title="텍스트 디자인"></iframe>
       <div class="tdm-load" aria-live="polite"><i aria-hidden="true"></i><span>불러오는 중…</span></div>
@@ -1272,14 +1270,19 @@ window.addEventListener('pageshow', function(e){
     var id = fontId();
     if (!id) return;
     prime();
-    var n = ((document.getElementById('fontName') || {}).textContent || '').trim();
-    if (n) {   // 받침이 있으면 '으로', 없거나 ㄹ 받침이면 '로'
-      var c = n.charCodeAt(n.length - 1) - 0xAC00, jong = (c >= 0 && c < 11172) ? c % 28 : 0;
-      document.getElementById('tdmTitle').textContent = n + (jong && jong !== 8 ? '으로' : '로') + ' 텍스트 디자인';
-    }
-    m.classList.remove('pre'); m.hidden = false; document.documentElement.style.overflow = 'hidden';
+    m.classList.remove('pre'); m.hidden = false;
+    document.documentElement.style.overflow = 'hidden'; document.documentElement.classList.add('td-open');
   };
-  function close(){ m.hidden = true; m.classList.remove('pre'); document.documentElement.style.overflow = ''; }
+  function close(){
+    m.hidden = true; m.classList.remove('pre');
+    document.documentElement.style.overflow = ''; document.documentElement.classList.remove('td-open');
+  }
+  /* 안쪽 편집기가 보내는 알림 — 위 막대가 떴다(ready) · 닫아 달라(그 막대의 × 와 편집기 안에서 누른 Esc) */
+  window.addEventListener('message', function(e){
+    if (e.origin !== location.origin || e.source !== f.contentWindow || !e.data) return;
+    if (e.data.type === 'ffp-td-ready') m.classList.add('ready');
+    else if (e.data.type === 'ffp-td-close' && !m.hidden) close();
+  });
   var b = document.getElementById('tdesignBtn');
   if (b) {
     b.addEventListener('click', window.tdOpen);

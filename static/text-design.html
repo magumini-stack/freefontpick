@@ -334,8 +334,20 @@ html.ed-td .ed .ad ins.adsbygoogle{width:100%;max-width:728px;height:90px;margin
   html.ed-td .ed .ctl{padding:14px 14px 18px}
   html.ed-td .ed .ctl>.bgrow label{display:block}
 }
-html.ed-td.embed .ed .ed-h1,html.ed-td.embed .ed .ed-lead{display:none}
-@media (max-width:860px){ html.ed-td.embed .ed .toast{top:56px} }
+/* 상세페이지 '디자인하기' 모달(?embed) — 이 막대가 모달의 하나뿐인 위 막대: 제목 · 알림 · 다른 폰트로도 만들기 · 복사 · 저장 · 닫기 */
+html.ed-td.embed .ed .ed-lead{display:none}
+html.ed-td.embed .ed .ed-h1{flex:0 1 auto;min-width:0;font-size:16px;overflow:hidden;text-overflow:ellipsis}
+html.ed-td.embed .ed .ed-more{align-self:center;margin-right:6px;font-size:13px;color:var(--text-secondary);text-decoration:none;white-space:nowrap}
+html.ed-td.embed .ed .ed-more:hover{color:var(--accent)}
+html.ed-td.embed .ed .ed-x{flex:none;align-self:center;width:40px;height:40px;padding:0;border:0;border-radius:10px;background:transparent;
+  color:var(--text-primary);font-size:26px;line-height:1;cursor:pointer}
+html.ed-td.embed .ed .ed-x:hover{background:var(--bg-secondary)}
+@media (max-width:860px){
+  html.ed-td.embed .ed .ed-h1{font-size:15px}
+  html.ed-td.embed .ed .toast{top:56px}
+  html.ed-td.embed .ed .ed-x{width:34px}
+}
+@media (max-width:600px){ html.ed-td.embed .ed .ed-h1 .tail,html.ed-td.embed .ed .ed-more{display:none} }
 </style>
 </head>
 <body>
@@ -1098,10 +1110,32 @@ function lateFont(h0){
     const u = shape ? SHAPE_USE[shape] : 0;
     const f = [d.id, d.name, d.file_version || 0, u];
     FONTS.push(f); byId.set(d.id, f);
+    if (EMBED) embedTitle(d.name);
     if (!S.usePicked && isNaN(parseInt(h0, 10)) && u !== S.use) pickUse(u); else draw();
   }).catch(() => {});
 }
 
+// 상세페이지 모달(?embed): 편집기 위 막대에 제목(이 폰트로 텍스트 디자인)·다른 폰트로도 만들기·닫기를 단다(12/5 — 모달 머리 줄과 두 겹이던 것을 하나로).
+// 닫기는 바깥 페이지(font.html)에 알려서 한다. 편집기 안에서 누른 Esc 도 같다.
+function embedTitle(n){
+  const c = n.charCodeAt(n.length - 1) - 0xAC00, jong = (c >= 0 && c < 11172) ? c % 28 : 0;   // 받침이 있으면 '으로', 없거나 ㄹ 받침이면 '로'
+  document.querySelector('.ed-h1').innerHTML = esc(n) + '<span class="tail">' + (jong && jong !== 8 ? '으로' : '로') + ' 텍스트 디자인</span>';
+}
+function embedBar(){
+  const btns = document.querySelector('.ed-top .btns');
+  const more = Object.assign(document.createElement('a'), { className: 'ed-more', href: '/text-design', target: '_blank', rel: 'noopener', textContent: '다른 폰트로도 만들기 ↗' });
+  btns.prepend(more);
+  if (LOCK && byId.get(LOCK)) embedTitle(byId.get(LOCK)[1]);
+  if (window.parent === window) return;
+  const tell = type => window.parent.postMessage({ type }, location.origin);
+  const x = Object.assign(document.createElement('button'), { type: 'button', className: 'ed-x', textContent: '×', onclick: () => tell('ffp-td-close') });
+  x.setAttribute('aria-label', '닫기');
+  btns.appendChild(x);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !e.isComposing && !e.defaultPrevented) tell('ffp-td-close'); });
+  tell('ffp-td-ready');
+}
+
+if (EMBED) embedBar();
 wire();
 buildUses();
 // 주소 끝 #0~#4 로 쓸 곳을 골라 열 수 있다(예: /text-design#3 → 스티커·굿즈). 없으면 firstUse 가 폰트 모양으로 고른다. PC 에서는 더 꾸미기를 펼쳐 둔다
