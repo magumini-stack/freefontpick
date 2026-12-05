@@ -462,26 +462,22 @@ _ANCHOR_JS = r"""<script>
     if(window.ResizeObserver) new ResizeObserver(update).observe(el);
     update();
   }
-  function start(){
-    new MutationObserver(function(list){
-      for(var i = 0; i < list.length; i++){
-        var nodes = list[i].addedNodes;
-        for(var j = 0; j < nodes.length; j++){
-          var n = nodes[j];
-          if(n.nodeType === 1 && n.tagName === 'INS' && n.classList.contains('adsbygoogle-noablate')) track(n);
-        }
-      }
-    }).observe(document.body, {childList: true, subtree: true});
-    window.addEventListener('resize', update, {passive: true});
-  }
-  if(document.body) start();
-  else document.addEventListener('DOMContentLoaded', start);
+  function isAd(n){ return n.nodeType === 1 && n.tagName === 'INS' && n.classList.contains('adsbygoogle-noablate'); }
+  /* 구글은 앵커를 <body> 가 아니라 <html> 바로 아래에 붙인다(2026-12-05 운영 확인) — 문서 전체를 지켜본다 */
+  new MutationObserver(function(list){
+    for(var i = 0; i < list.length; i++){
+      var nodes = list[i].addedNodes;
+      for(var j = 0; j < nodes.length; j++) if(isAd(nodes[j])) track(nodes[j]);
+    }
+  }).observe(root, {childList: true, subtree: true});
+  Array.prototype.forEach.call(document.querySelectorAll('ins.adsbygoogle-noablate'), track);
+  window.addEventListener('resize', update, {passive: true});
 })();
 </script>
 """
 
 
-def _adsense(anchor: bool = False) -> str:
+def _adsense(anchor: bool = False, watch: bool = False) -> str:
     """애드센스 공통 스크립트. inject_header 가 <head> 끝에 끼워 넣는다.
 
     자동 광고는 이것만으로 붙고, 광고 단위(<ins class="adsbygoogle">)를 둘 때도
@@ -518,7 +514,7 @@ window.FFP_ADS = {cfg};
   else {{ window.addEventListener('load', load, {{once: true}}); setTimeout(load, 3000); }}
 }})();
 </script>
-''' + _ADS_JS + (_ANCHOR_JS if anchor else "")
+''' + _ADS_JS + (_ANCHOR_JS if (anchor or watch) else "")
 
 
 def render_header(active: str = "") -> str:
@@ -595,7 +591,7 @@ def render_footer() -> str:
 
 
 def inject_header(html: str, active: str = "", ads: bool = True,
-                  anchor: bool = False) -> str:
+                  anchor: bool = False, anchor_watch: bool = False) -> str:
     """html 안의 <!--FFP_HEADER--> / <!--FFP_FOOTER--> 마커를 실제 마크업으로
     치환한다.
 
@@ -620,6 +616,8 @@ def inject_header(html: str, active: str = "", ads: bool = True,
     ads=False 로 부르면 광고만 뺀다 — 404 같은 오류 화면에 광고를 두는 것은
     애드센스 정책 위반이라 not_found_page 가 그렇게 부른다.
     anchor=True 는 하단 앵커 광고를 켠다 — 홈과 상세페이지만 (_adsense 참고).
+    anchor_watch=True 는 앵커를 켜지 않고 높이만 잰다 — 편집기 페이지(GIF·텍스트 디자인)는 애드센스 설정 때문에
+    앵커가 뜨면 그 높이만큼 줄어들어야 한다(static/ed-shell.css).
     """
     html = html.replace(ORIGIN_MARKER, SITE_URL)
     if "<!--FFP_HEADER-->" in html:
@@ -627,7 +625,7 @@ def inject_header(html: str, active: str = "", ads: bool = True,
         if "googletagmanager.com/gtag/js" not in html:
             head += _analytics()
         if ads and "google-adsense-account" not in html:
-            head += _adsense(anchor)
+            head += _adsense(anchor, anchor_watch)
         if ads:   # 우측 하단 폰트 추천 챗봇(11/24) — 오류 화면(ads=False)엔 넣지 않는다. 파일 설명은 static/chatbot.js 맨 위
             head += '<script defer src="/static/chatbot.js?v=5"></script>'
         i = html.lower().find("</head>")

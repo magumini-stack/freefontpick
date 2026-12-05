@@ -54,4 +54,5 @@ def text_design_page(request: Request, db: Session = Depends(get_db)):
         record_page(request, "text_design", "", db)   # 텍스트 디자인 열람 (page_views 에 쌓인다)
     except Exception:
         pass
-    return HTMLResponse(inject_header(html, "tdesign"))
+    # anchor_watch: 앵커 광고가 뜨면 높이를 재어 편집기가 그만큼 줄어든다(static/ed-shell.css)
+    return HTMLResponse(inject_header(html, "tdesign", anchor_watch=True))

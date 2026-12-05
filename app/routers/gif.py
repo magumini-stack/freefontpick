@@ -79,7 +79,8 @@ def _tpl_ssr() -> str:
 
 def _page(filename: str, active: str = "gif") -> HTMLResponse:
     html = (STATIC_DIR / filename).read_text(encoding="utf-8")
-    return HTMLResponse(inject_header(html, active))
+    # 편집기 — 앵커 광고가 뜨면 높이를 재어 그만큼 줄어든다(static/ed-shell.css)
+    return HTMLResponse(inject_header(html, active, anchor_watch=True))
 
 
 @router.get("/gif", response_class=HTMLResponse)

@@ -287,7 +287,7 @@ html.ed-td .ed[data-pane="color"] .ctl>:not([data-g="color"]){display:none}
 html.ed-td .ed[data-pane="fx"] .ctl>:not([data-g="fx"]){display:none}
 
 html.ed-td .ed .pane{position:static;flex:1;min-width:0;min-height:0;display:flex;flex-direction:column;gap:10px;padding:14px 24px 10px;background:var(--bg)}
-html.ed-td .ed .top{flex:none;width:100%;max-width:1000px;margin:0 auto}
+html.ed-td .ed .top{flex:none;width:100%;max-width:none;margin:0}   /* 쓸 곳·문구는 캔버스와 같은 왼쪽·오른쪽 끝 */
 html.ed-td .ed .uses{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 0 10px;padding:1px}
 html.ed-td .ed .uses::-webkit-scrollbar{display:none}
 html.ed-td .ed .use{flex:none;font-size:14px;padding:8px 14px}
@@ -331,10 +331,57 @@ html.ed-td .ed .ad ins.adsbygoogle{width:100%;max-width:728px;height:90px;margin
   html.ed-td .ed .rec .cap span{display:none}
   html.ed-td .ed .recs>.ad{margin:12px 0 6px}
   html.ed-td .ed .recs>.ad ins.adsbygoogle{height:100px;max-width:320px}
-  html.ed-td .ed .ctl{padding:14px 14px 18px}
-  html.ed-td .ed .ctl>.bgrow label{display:block}
+  /* 글자·색·효과를 고를 때는 패널을 더 높게 */
+  html.ed-td .ed:not([data-pane="recs"]) .ed-side{flex-basis:clamp(190px,calc((100dvh - var(--ffp-anchor-h,0px)) * .44),460px)}
 }
 /* 상세페이지 '디자인하기' 모달(?embed) — 이 막대가 모달의 하나뿐인 위 막대: 제목 · 알림 · 다른 폰트로도 만들기 · 복사 · 저장 · 닫기 */
+/* 글자·색·효과 패널 — 크게(12/5 사용자님 "세부 메뉴가 너무 작고 불편해, 크게 크게") */
+@media (min-width:861px){ html.ed-td .ed .ed-side{width:420px} }
+@media (max-width:1500px) and (min-width:861px){ html.ed-td .ed .ed-side{width:380px} }
+@media (max-width:1240px) and (min-width:861px){ html.ed-td .ed .ed-side{width:336px} }
+@media (min-width:861px){ html.ed-td .ed[data-pane="color"] .ctl>.row:has(#hlmode){border-bottom:0} }
+html.ed-td .ed[data-pane="fx"] .ctl>.row:has(#box){border-bottom:0}
+html.ed-td .ed .ctl{padding:22px 22px 32px;gap:0}
+html.ed-td .ed .ctl>.row{padding:0 0 24px;margin:0 0 22px;border-bottom:1px solid var(--border)}
+html.ed-td .ed .ctl>.row:last-child{border-bottom:0;margin-bottom:0}
+html.ed-td .ed[data-pane="text"] .ctl>.row[data-g="text"]:last-of-type{border-bottom:0}
+html.ed-td .ed .ctl>.row>label{display:block;margin:0 0 12px;font-size:15.5px;font-weight:800;letter-spacing:-.3px;color:var(--text-primary)}
+html.ed-td .ed .ctl .seg{display:grid;grid-auto-flow:row;grid-template-columns:repeat(auto-fit,minmax(72px,1fr));gap:8px;padding:0;border:0;background:transparent}
+html.ed-td .ed .ctl #ow,html.ed-td .ed .ctl #sh{grid-template-columns:repeat(6,minmax(0,1fr))}   /* 다섯 칸은 3 + 2 */
+html.ed-td .ed .ctl #ow>button,html.ed-td .ed .ctl #sh>button{grid-column:span 2}
+html.ed-td .ed .ctl #ow>button:nth-child(n+4),html.ed-td .ed .ctl #sh>button:nth-child(n+4){grid-column:span 3}
+html.ed-td .ed .ctl .seg button{min-height:52px;padding:8px 6px;border:1.5px solid var(--border);border-radius:12px;background:var(--bg-secondary);
+  box-shadow:none;color:var(--text-primary);font-size:15px;font-weight:700;letter-spacing:-.3px;white-space:nowrap}
+html.ed-td .ed .ctl .seg button:hover{border-color:var(--accent)}
+html.ed-td .ed .ctl .seg button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent);color:var(--on-accent,#fff)}
+html.ed-td .ed .ctl .sw{grid-template-columns:repeat(6,minmax(0,1fr));gap:14px 10px;justify-items:center;padding:2px}
+html.ed-td .ed .ctl .sw button,html.ed-td .ed .ctl .sw .pal{width:100%;max-width:48px;height:auto;aspect-ratio:1}
+html.ed-td .ed .ctl .seg+.sw{margin-top:16px!important}
+html.ed-td .ed .ctl .sl{grid-template-columns:58px minmax(0,1fr) 48px;gap:12px;margin-top:16px;font-size:14.5px;font-weight:700;color:var(--text-primary)}
+html.ed-td .ed .ctl .sl output{font-size:14px}
+html.ed-td .ed .ctl input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:36px;margin:0;background:transparent;cursor:pointer}
+html.ed-td .ed .ctl #amt{margin-top:14px}
+html.ed-td .ed .ctl input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:999px;background:var(--border-hover)}
+html.ed-td .ed .ctl input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-10px;border-radius:50%;
+  border:4px solid var(--accent);background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+html.ed-td .ed .ctl input[type=range]::-moz-range-track{height:8px;border-radius:999px;background:var(--border-hover)}
+html.ed-td .ed .ctl input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;border:4px solid var(--accent);background:#fff}
+html.ed-td .ed .ctl .morebtn{min-height:54px;margin:0;padding:14px 16px;border-radius:12px;border-width:1.5px;font-size:15.5px;align-items:center}
+html.ed-td .ed .ctl .fmore{max-height:min(480px,52vh);margin-top:10px;padding:6px;border-radius:12px;gap:2px}
+html.ed-td .ed .ctl .fmore button{flex:none;min-height:56px;padding:12px 14px;font-size:23px}
+html.ed-td .ed .ctl .reset{min-height:44px;font-size:14.5px}
+
+@media (max-width:860px){
+  html.ed-td .ed .ctl{padding:16px 14px 24px}
+  html.ed-td .ed .ctl>.row{padding-bottom:18px;margin-bottom:16px}
+  html.ed-td .ed .ctl>.row>label{font-size:14.5px;margin-bottom:10px}
+  html.ed-td .ed .ctl .seg{grid-template-columns:repeat(auto-fit,minmax(68px,1fr));gap:7px}
+  html.ed-td .ed .ctl #ow,html.ed-td .ed .ctl #sh{grid-template-columns:repeat(6,minmax(0,1fr))}
+  html.ed-td .ed .ctl .seg button{min-height:48px;font-size:14.5px;padding:6px 4px}
+  html.ed-td .ed .ctl .sw button,html.ed-td .ed .ctl .sw .pal{max-width:44px}
+  html.ed-td .ed .ctl .fmore button{font-size:21px;min-height:52px}
+}
+
 html.ed-td.embed .ed .ed-lead{display:none}
 html.ed-td.embed .ed .ed-h1{flex:0 1 auto;min-width:0;font-size:16px;overflow:hidden;text-overflow:ellipsis}
 html.ed-td.embed .ed .ed-more{align-self:center;margin-right:6px;font-size:13px;color:var(--text-secondary);text-decoration:none;white-space:nowrap}
@@ -370,7 +417,6 @@ html.ed-td.embed .ed .ed-x:hover{background:var(--bg-secondary)}
       <button type="button" data-pane="text" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8V5h14v3M12 5v14M9 19h6"/></svg><span>글자</span></button>
       <button type="button" data-pane="color" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c5 0 9 3.600 9 8 0 2.500-2 4-4.500 4H14c-1.500 0-2 1.600-1 2.600.900 1.100.300 3.400-1.600 3.400A9 9 0 0 1 12 3zM7.500 11h.01M10 7.500h.01M15 7.500h.01"/></svg><span>색</span></button>
       <button type="button" data-pane="fx" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20L15 9M13 7l4 4M19 3v4M17 5h4M6 4v4M4 6h4"/></svg><span>효과</span></button>
-      <button type="button" class="ed-ai" aria-label="AI 추천폰트 열기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11h-8l-4 4v-4H4zM9 10.5h.01M12 10.5h.01M15 10.5h.01"/></svg><span>AI 추천</span></button>
       <div class="ed-foot"><a href="/privacy.html" target="_blank" rel="noopener">개인정보</a><a href="/policy.html" target="_blank" rel="noopener">이용약관</a></div>
     </nav>
     <div class="ed-side">

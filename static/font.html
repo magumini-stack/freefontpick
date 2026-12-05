@@ -159,7 +159,8 @@
 
   /* 텍스트 디자인 모달(2026-10-21) — 안은 /text-design?font=ID&embed (글씨는 이 폰트로 고정).
      12/5 화면을 거의 꽉 채우는 편집기로 — 위 막대(제목·복사·저장·닫기)는 안쪽 페이지 것 하나뿐이다. */
-  .tdm{position:fixed;inset:0;z-index:1000;background:rgba(15,18,25,.55);display:flex;align-items:center;justify-content:center;padding:14px}
+  .tdm{position:fixed;inset:0;z-index:1000;background:rgba(15,18,25,.55);display:flex;align-items:center;justify-content:center;padding:14px;
+    padding-bottom:calc(14px + var(--ffp-anchor-h,0px))}   /* 상세페이지 하단 앵커 광고가 편집기를 덮지 않게 */
   .tdm[hidden]{display:none}
   /* 미리 불러오는 동안: 화면엔 안 보이지만 크기는 갖는다 — display:none 안에서 불러오면 안쪽 페이지가 폭 0 으로 읽어 '더 꾸미기'가 접힌다(11/24) */
   .tdm.pre{visibility:hidden;pointer-events:none}
@@ -182,7 +183,7 @@
   @keyframes tdmSpin{to{transform:rotate(360deg)}}
   @media(prefers-reduced-motion:reduce){.tdm-load i{animation-duration:2.4s}}
   @media(max-width:768px){
-    .tdm{padding:0}
+    .tdm{padding:0 0 var(--ffp-anchor-h,0px)}
     .tdm-box{width:100vw;border-radius:0}
     .tdm-x{top:4px;right:4px}
   }

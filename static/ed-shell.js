@@ -23,11 +23,6 @@
   rail.addEventListener('click', function (e) {
     var b = e.target.closest('button');
     if (!b) return;
-    if (b.classList.contains('ed-ai')) {            // AI 추천폰트 — 챗봇의 (감춰 둔) 단추를 대신 누른다
-      var c = document.querySelector('.ffc-btn');
-      if (c) c.click();
-      return;
-    }
     select(b.getAttribute('data-pane'));
   });
 
