@@ -1081,6 +1081,7 @@ function tileState(id, v, st){
 // 칸 바탕 — 밝은 글씨는 어두운 칸, 검은 그림자가 보여야 하는 칸·흰 테두리 칸은 중간 회색
 function tileTone(id, s){
   if (s.shadow === 'glow') return 'dark';
+  if (id === 'hlmode' && lum(s.grad ? s.grad[0] : s.color) > 0.65) return 'mid';   // 옅은 형광펜·노랑 강조는 회색 칸이라야 보인다
   if (needsDark(s) || (s.marker && lum(s.grad ? s.grad[0] : s.color) > 0.65 && !s.outlineW)) return id === 'sh' ? 'mid' : 'dark';
   const edge = s.outerW ? s.outer : s.outlineW ? s.outline : null;
   return edge && lum(edge) > 0.8 && !s.box ? 'mid' : '';
