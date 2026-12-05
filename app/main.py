@@ -29,7 +29,7 @@ from .header import inject_header, not_found_page
 from . import renew
 from .seed import init_db
 from .site import SITE_URL
-from .routers import auth, fonts, tags, notices, files as files_router, likes, seo, submissions, design, pairings, og_image, piece_image, preview_phrases, wisefont, use_cases, use_cases_admin, use_case_route, magazine, magazine_links, sample_image, db_migrate, gif_templates, gif, font_pair, stats, find, track, popular, convert, vending, text_design, banners
+from .routers import auth, fonts, tags, notices, files as files_router, likes, seo, submissions, design, pairings, og_image, piece_image, preview_phrases, wisefont, use_cases, use_cases_admin, use_case_route, magazine, magazine_links, sample_image, db_migrate, gif_templates, gif, font_pair, stats, find, track, popular, convert, vending, text_design, banners, fontpicksans
 
 STATIC_DIR = Path(__file__).resolve().parent.parent / "static"
 
@@ -522,6 +522,7 @@ app.include_router(banners.router)   # 타닥타닥 배너 관리·그림(/media
 # wisefont / design / use 라우터는 catch-all(/{full_path:path})보다 반드시 먼저 등록해야
 # /wisefont/{slug}, /design/{id}, /use/{slug}, /find-font 요청이 catch-all에 가로채이지 않는다.
 app.include_router(wisefont.router)
+app.include_router(fontpicksans.router)  # 폰트픽산스 전용 페이지 — /fontpicksans (2026-12-05)
 app.include_router(use_case_route.router)
 app.include_router(popular.router)   # 인기 무료폰트 TOP 100 — /popular (2026-10-05)
 app.include_router(convert.router)   # 폰트 변환 — /font-convert, 변환은 브라우저에서 (2026-10-06)

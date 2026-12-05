@@ -1099,8 +1099,10 @@
       syncTryPlaceholder();
       renderPreviewRows();
 
-      /* 우리 서버의 배포용 ZIP 이 있으면 그것이 이긴다(같은 탭에서 바로 다운로드). */
-      var dl = f.has_zip ? ('/api/fonts/' + f.id + '/download')
+      /* 전용 소개 페이지가 있는 폰트는 그 페이지로 간다 — 파일은 거기 단추로만 받는다(app/landing.py).
+         그다음은 우리 서버의 배포용 ZIP(같은 탭에서 바로 다운로드). */
+      var dl = f.download_page ? f.download_page
+             : f.has_zip ? ('/api/fonts/' + f.id + '/download')
              : (f.url || ('https://noonnu.cc/index?keyword=' + encodeURIComponent(f.name)));
       document.getElementById('downloadBtn').addEventListener('click', function(){
         /* 외부 배포처는 새 탭, 폰트픽 안 페이지는 같은 탭. */

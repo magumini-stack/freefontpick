@@ -47,6 +47,7 @@ from sqlalchemy.orm import Session
 from ..database import get_db
 from ..models import Font, FontWeight
 from ..redistribution import NO_REDISTRIBUTE
+from .. import landing
 from ..font_subset import KEEP_LAYOUT_IDS, LAYOUT_EPOCH
 from ..auth import require_password_changed
 from ..schemas import FileUploadResponse, FontWeightOut
@@ -1119,8 +1120,11 @@ def delete_font_zip(
 
 
 @router.get("/{font_id}/download")
-def download_font_zip(font_id: int, db: Session = Depends(get_db)):
+def download_font_zip(font_id: int, request: Request, k: str = "",
+                      db: Session = Depends(get_db)):
     """상세페이지 다운로드 버튼이 여는 주소. 누르면 바로 파일이 내려간다.
+
+    전용 소개 페이지가 있는 폰트(app/landing.py)는 그 페이지의 단추가 붙여 준 표(k)가 있어야 내려간다.
 
     FileResponse 는 파일을 통째로 메모리에 올리지 않고 흘려보내므로, 큰
     파일이어도 워커 메모리를 붙잡지 않는다.
@@ -1136,6 +1140,12 @@ def download_font_zip(font_id: int, db: Session = Depends(get_db)):
     if official:
         return RedirectResponse(official, status_code=302)
 
+    # 301 이 아니라 302 + no-store: 브라우저가 이 돌려보내기를 기억하면 단추를 눌러도 파일이 안 온다.
+    page = landing.page_of(font_id)
+    if page and not landing.key_allows(font_id, k, request.headers.get("sec-fetch-site", "")):
+        return RedirectResponse(f"{page}?again=1#download", status_code=302,
+                                headers={"Cache-Control": "no-store"})
+
     p = resolve_zip(font_id)
     if p is None:
         raise HTTPException(status_code=404, detail="이 폰트에는 올려둔 파일이 없습니다")
@@ -1149,4 +1159,6 @@ def download_font_zip(font_id: int, db: Session = Depends(get_db)):
         p,
         media_type="application/zip",
         filename=f"{name}.zip",
+        # 표가 붙은 주소는 검색에 올릴 것이 아니다.
+        headers={"X-Robots-Tag": "noindex"} if page else None,
     )

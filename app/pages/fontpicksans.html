@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<title>폰트픽산스 무료 다운로드: 폰트만 써도 디자인이 되는 폰트 | 폰트픽</title>
+<meta name="description" content="발표 자료와 디지털 화면에 맞춰 다듬은 아홉 굵기 무료 고딕 폰트픽산스. 상업적으로 써도 되는 SIL OFL 1.1, TTF와 OTF를 이 페이지에서 내려받으세요.">
+<link rel="canonical" href="{{FFP_ORIGIN}}/fontpicksans">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="폰트픽">
+<meta property="og:title" content="폰트픽산스 무료 다운로드: 폰트만 써도 디자인이 되는 폰트 | 폰트픽">
+<meta property="og:description" content="발표 자료와 디지털 화면에 맞춰 다듬은 아홉 굵기 무료 고딕 폰트픽산스. 상업적으로 써도 되는 SIL OFL 1.1, TTF와 OTF를 이 페이지에서 내려받으세요.">
+<meta property="og:url" content="{{FFP_ORIGIN}}/fontpicksans">
+<meta property="og:image" content="{{FFP_ORIGIN}}/og-fontpicksans.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+@font-face{font-family:'FPS';font-weight:100;font-display:swap;src:url('/api/fonts/1026/file/100{{FFPS_V}}.woff2') format('woff2')}
+@font-face{font-family:'FPS';font-weight:200;font-display:swap;src:url('/api/fonts/1026/file/200{{FFPS_V}}.woff2') format('woff2')}
+@font-face{font-family:'FPS';font-weight:300;font-display:swap;src:url('/api/fonts/1026/file/300{{FFPS_V}}.woff2') format('woff2')}
+@font-face{font-family:'FPS';font-weight:400;font-display:swap;src:url('/api/fonts/1026/file/400{{FFPS_V}}.woff2') format('woff2')}
+@font-face{font-family:'FPS';font-weight:500;font-display:swap;src:url('/api/fonts/1026/file/500{{FFPS_V}}.woff2') format('woff2')}
+@font-face{font-family:'FPS';font-weight:600;font-display:swap;src:url('/api/fonts/1026/file/600{{FFPS_V}}.woff2') format('woff2')}
+@font-face{font-family:'FPS';font-weight:700;font-display:swap;src:url('/api/fonts/1026/file/700{{FFPS_V}}.woff2') format('woff2')}
+@font-face{font-family:'FPS';font-weight:800;font-display:swap;src:url('/api/fonts/1026/file/800{{FFPS_V}}.woff2') format('woff2')}
+@font-face{font-family:'FPS';font-weight:900;font-display:swap;src:url('/api/fonts/1026/file/900{{FFPS_V}}.woff2') format('woff2')}
+
+:root{
+  --ink:#000;
+  --navy:#12318B;
+  --peri:#6D8BEA;
+  --pale:#B7C6F8;
+  --field:#F5F5F6;
+  --soft:#4A505E;
+  --rule:#D5D8DE;
+  --edge:clamp(20px,4vw,60px);
+  --head:76px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:var(--head)}
+body{font-family:'FPS',sans-serif;font-synthesis:none;font-weight:400;color:var(--ink);background:#fff;word-break:keep-all;overflow-wrap:anywhere;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:clip;accent-color:var(--navy)}
+a{color:inherit;text-decoration:none}
+ul,ol{list-style:none}
+svg{display:block;max-width:100%}
+h1,h2,h3{text-wrap:balance}
+::selection{background:var(--peri);color:#000}
+:focus-visible{outline:3px solid var(--navy);outline-offset:4px}
+.use :focus-visible,.foot :focus-visible{outline-color:var(--pale)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.nb{white-space:nowrap}
+.s16{width:100%;height:auto;aspect-ratio:16/9;font-family:'FPS',sans-serif}
+
+/* 머리줄 */
+.top{position:fixed;z-index:30;inset:0 0 auto;height:var(--head);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 var(--edge);background:#fff;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.home{font-size:20px;font-weight:900;letter-spacing:-.02em;justify-self:start;padding:8px 0}
+.top ul{display:flex;gap:clamp(18px,3vw,44px)}
+.top ul a{display:block;font-size:16px;font-weight:700;padding:10px 2px;transition:color .2s}
+.top ul a:hover{color:var(--navy)}
+.get{justify-self:end;display:flex;align-items:center;gap:8px;font-size:15px;font-weight:700;padding:10px 2px;border-bottom:2px solid var(--ink);transition:color .2s,border-color .2s}
+.get:hover{color:var(--navy);border-color:var(--navy)}
+.get svg{width:16px;height:16px}
+
+/* 첫 화면: 번갈아 바뀌는 한 장, 엇갈린 글줄, 폭을 채운 이름 */
+.hero{min-height:max(100svh,600px);display:flex;flex-direction:column;justify-content:space-between;gap:36px;padding:var(--head) 0 2vw}
+.stage{flex:1;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px;align-items:center;padding:24px var(--edge) 0}
+.intro{align-self:end}
+.intro h1{font-size:min(2.8vw,4.6vh,42px);font-weight:300;line-height:1.32;letter-spacing:-.025em}
+.intro h1 span{display:block}
+.intro h1 .in{padding-left:2.6em}
+.intro h1 b{font-weight:900}
+.intro p{margin-top:22px;font-size:min(1.3vw,2.2vh,19px);min-height:0;line-height:1.7}
+.thing{justify-self:center;width:min(100%,86vh,680px);display:grid;rotate:-4deg;translate:0 -1vh}
+.thing .s16{grid-area:1/1;opacity:0;scale:.96;transition:opacity .5s,scale .8s cubic-bezier(.16,1,.3,1);box-shadow:0 30px 60px -28px rgba(10,20,60,.42),0 4px 14px -6px rgba(10,20,60,.2)}
+.thing .s16.on{opacity:1;scale:1}
+.mark svg{width:100%;height:auto;margin:0 auto}
+.hero .mark{margin:0 1.4vw}
+
+/* 엇갈린 큰 제목 */
+.big{font-weight:300;letter-spacing:-.035em;line-height:1.16}
+.big span{display:block}
+.big b{font-weight:900}
+
+/* 무엇을 섞었나 */
+.mix{padding:clamp(120px,22vh,220px) var(--edge) 0;scroll-margin-top:0}
+.mix .big{font-size:clamp(34px,7.2vw,112px)}
+.mix .big .in{padding-left:1.7em}
+.lead{width:min(100%,520px);margin:56px 0 0 auto;font-size:clamp(16px,1.3vw,19px);line-height:1.75}
+.lead b{display:block;font-weight:900;font-size:1.25em;margin-bottom:10px}
+.rows3{margin-top:clamp(80px,14vh,140px);border-top:1px solid var(--ink)}
+.rows3 li{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,6fr) auto;gap:24px;align-items:center;padding:22px 0;border-bottom:1px solid var(--rule)}
+.rows3 small{font-size:16px;font-weight:600;color:var(--soft)}
+.rows3 b{font-size:clamp(30px,5.2vw,80px);font-weight:800;letter-spacing:-.03em;line-height:1.15}
+.rows3 i{font-style:normal;width:clamp(64px,9vw,128px);aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;background:var(--field);font-size:clamp(28px,3.6vw,52px);font-weight:900;line-height:1}
+.rows3 li:last-child i{background:var(--navy);color:#fff}
+
+/* 아홉 굵기 표 */
+.nine{background:var(--field);margin-top:clamp(120px,20vh,200px);padding:clamp(88px,14vh,150px) var(--edge) clamp(80px,12vh,130px)}
+.nine .head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:end;margin-bottom:64px}
+.nine .big{font-size:clamp(40px,6.4vw,96px)}
+.nine .head p{justify-self:end;font-size:clamp(17px,1.5vw,22px);font-weight:300;line-height:1.7}
+.list{border-top:1px solid var(--ink)}
+.list li{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,7fr) auto;gap:24px;align-items:baseline;padding:14px 0 16px;border-bottom:1px solid var(--rule)}
+.list small{font-size:15px;font-weight:600;color:var(--soft)}
+.list b{font-size:clamp(28px,4.4vw,66px);letter-spacing:-.025em;line-height:1.2;white-space:nowrap}
+.list em{font-style:normal;font-size:clamp(17px,1.6vw,24px);font-weight:500;min-width:2.2em;text-align:right}
+
+/* 획 끝 */
+.flat{padding:clamp(120px,20vh,200px) var(--edge) 0;text-align:center}
+.flat .big{font-size:clamp(30px,5.4vw,84px);font-weight:200}
+.flat .big b{font-size:1.5em;line-height:1.14;letter-spacing:-.04em}
+.flat br.m{display:none}
+.ends{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:1000px;margin:72px auto 0}
+.ends figure{display:flex;flex-direction:column;background:var(--field);color:var(--ink);padding:28px 28px 20px}
+.ends figure+figure{background:var(--navy);color:#fff}
+.ends figcaption{order:2;margin-top:12px;font-size:17px;font-weight:300;text-align:left}
+.ends figcaption b{font-weight:800}
+.ends figure:first-child figcaption b{margin-left:6px}
+.ends .box{aspect-ratio:1/1}
+.ends svg{width:100%;height:100%}
+.flat .after-note{max-width:34em;margin:28px auto 0;font-size:clamp(16px,1.3vw,19px);line-height:1.75}
+
+/* 큰 문장 둘레로 문서가 지나간다. 자리는 문장 상자 기준: 위(f1), 왼쪽 빈 곳(f2), 아래(f3, f4) */
+.say{min-height:max(120svh,760px);display:flex;align-items:center;padding:calc(15vw + 96px) var(--edge) calc(15vw + 110px);overflow:hidden;view-timeline:--say block}
+.around{position:relative;width:100%}
+.say .big{font-size:clamp(44px,10.2vw,160px);font-weight:100;line-height:1.2;letter-spacing:-.04em}
+.say .big b{display:block;text-align:right}
+.fly{position:absolute;box-shadow:0 34px 60px -30px rgba(10,20,60,.45),0 5px 16px -8px rgba(10,20,60,.22);pointer-events:none}
+.f1{width:23%;right:6%;bottom:calc(100% - .5vw);rotate:6deg;--from:0px;--to:-6vw}
+.f2{width:22%;left:6%;top:45%;rotate:-7deg;--from:1.5vw;--to:-1.5vw}
+.f3{width:22%;left:30%;top:calc(100% + 2vw);rotate:5deg;--from:4vw;--to:0px}
+.f4{width:17%;right:3%;top:calc(100% + 1vw);rotate:-6deg;--from:5vw;--to:0px}
+@supports (animation-timeline:view()){
+  @media (prefers-reduced-motion:no-preference){
+    .fly{animation:drift linear both;animation-timeline:--say}
+  }
+}
+@keyframes drift{from{translate:0 var(--from)}to{translate:0 var(--to)}}
+
+/* 활용 사례: 검정 바탕의 발표 문서 */
+.use{background:#000;color:#fff;padding:clamp(100px,16vh,170px) var(--edge) clamp(72px,10vh,110px);scroll-margin-top:0}
+.use .head{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:32px;align-items:end}
+.use .big{font-size:clamp(38px,6vw,92px)}
+.use .big .in{padding-left:1.4em}
+.use .head p{justify-self:end;max-width:26em;font-size:clamp(16px,1.35vw,20px);font-weight:300;line-height:1.75}
+.deck{margin-top:clamp(80px,12vh,128px)}
+.deck header{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:32px;align-items:end;border-top:1px solid #3A3F4B;padding-top:22px;margin-bottom:28px}
+.deck h3{font-size:clamp(26px,2.9vw,44px);font-weight:800;letter-spacing:-.025em;line-height:1.25}
+.deck header p{grid-column:1;font-size:16px;color:#C3C8D4;margin-top:4px}
+.deck header .used{grid-column:2;grid-row:1/3;text-align:right;font-size:15px;max-width:34em}
+.pages{display:grid;grid-template-columns:1fr 1fr;gap:clamp(10px,1.4vw,20px)}
+.pages li{box-shadow:0 0 0 1px #2C303A;line-height:0}
+.example{margin-top:40px;font-size:15px;color:#C3C8D4}
+
+/* 굵기 목록과 미리 써 보기 */
+.family{padding:clamp(100px,16vh,160px) var(--edge) clamp(40px,8vh,80px);scroll-margin-top:0}
+.try{margin-bottom:56px}
+.try label{display:block;font-weight:900;font-size:clamp(28px,3.4vw,50px);letter-spacing:-.025em;margin-bottom:8px}
+.try input{width:100%;font:300 clamp(28px,5.4vw,80px)/1.35 'FPS',sans-serif;letter-spacing:-.025em;color:var(--ink);border:0;border-bottom:3px solid var(--navy);border-radius:0;padding:8px 0 14px;background:transparent;caret-color:var(--navy)}
+.try input:focus-visible{outline:0;border-bottom-color:var(--peri);box-shadow:0 3px 0 var(--peri)}
+.try p{margin-top:14px;font-size:15px;color:var(--soft);min-height:1.55em}
+.specs li{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,8fr);gap:24px;padding:26px 0 30px;border-bottom:1px solid var(--rule)}
+.specs h3{font-size:16px;font-weight:600;padding-top:12px}
+.specs .s{font-size:clamp(26px,3.4vw,50px);line-height:1.34;letter-spacing:-.022em;min-width:0}
+
+/* 특징 */
+.features{padding:clamp(72px,12vh,130px) var(--edge) 0;scroll-margin-top:0}
+.feat{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,4vw,72px);padding:clamp(56px,9vh,96px) 0;border-top:1px solid var(--ink)}
+.what h3{font-weight:900;font-size:clamp(28px,3.7vw,56px);line-height:1.24;letter-spacing:-.03em}
+.what>p{margin-top:22px;font-size:clamp(17px,1.35vw,20px);line-height:1.75;max-width:28em}
+.what .note,.note{margin-top:18px;font-size:16px;color:var(--soft);line-height:1.65}
+.stagebox{background:var(--field);min-height:clamp(260px,30vw,420px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:clamp(20px,3.4vw,52px)}
+.stagebox>*{width:100%;max-width:560px}
+
+.dialog{background:#fff;border:1px solid var(--rule);border-radius:10px;padding:22px 24px;font-size:17px;max-width:480px}
+.dialog .t{font-weight:800;margin-bottom:12px}
+.dialog li{display:flex;gap:12px;align-items:center;padding:6px 0}
+.dialog li.sub{padding-left:32px;font-size:16px}
+.chk,.rad{flex:none;width:20px;height:20px;border:2px solid var(--soft);display:flex;align-items:center;justify-content:center}
+.chk{border-radius:5px}
+.chk.on{background:var(--navy);border-color:var(--navy)}
+.chk svg{width:14px;height:14px}
+.rad{border-radius:50%}
+.rad.on{border-color:var(--navy);border-width:6px}
+.warn{max-width:480px;background:#E4EAFB;color:var(--navy);border-radius:10px;padding:18px 22px;font-weight:600;font-size:16px;line-height:1.65}
+
+.shapes{display:flex;flex-direction:column;gap:16px}
+.shapes div{display:flex;align-items:center;justify-content:center;height:clamp(92px,9vw,132px);color:#fff;background:#000;font-weight:800;font-size:clamp(26px,3.4vw,48px);line-height:1;white-space:nowrap}
+.shapes div+div{background:var(--navy)}
+
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.pair figure{background:#fff;padding:24px 20px 18px}
+.pair svg{width:100%;height:auto}
+.pair figcaption{margin-top:16px;font-size:16px;font-weight:600}
+.pair figure.after figcaption{color:var(--navy);font-weight:900}
+
+.rows{display:flex;flex-direction:column;gap:14px}
+.rows figure{background:#fff;padding:20px 24px 24px;display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;align-items:center}
+.rows figcaption{font-size:16px;font-weight:600;grid-row:1;grid-column:1}
+.rows figure.after figcaption{color:var(--navy);font-weight:900}
+.rows svg{grid-column:2;grid-row:1;width:100%;height:auto}
+
+.won{display:flex;align-items:center;justify-content:center;gap:clamp(18px,3vw,44px);flex-wrap:wrap}
+.key{width:120px;height:120px;background:#fff;border:3px solid var(--ink);border-bottom-width:10px;border-radius:22px;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:60px;line-height:1}
+.price{font-weight:900;font-size:clamp(44px,5.6vw,84px);color:var(--navy);letter-spacing:-.025em;line-height:1.1;white-space:nowrap}
+
+.slide{aspect-ratio:16/9;container-type:inline-size;background:#fff;display:flex;flex-direction:column;justify-content:center;padding:24px 9%;box-shadow:0 24px 44px -28px rgba(10,20,60,.36)}
+.slide b{font-weight:800;font-size:10cqw;line-height:1.2;letter-spacing:-.03em;white-space:nowrap}
+.slide span{font-weight:300;font-size:max(14px,4.2cqw);line-height:1.7;margin-top:4cqw}
+
+.sizes{display:flex;flex-wrap:wrap;justify-content:center;gap:20px 64px}
+.sizes div{font-weight:600;font-size:20px}
+.sizes small{font-size:.46em;font-weight:600;margin-right:.18em}
+.sizes b{display:block;font-weight:900;font-size:clamp(52px,6.2vw,96px);line-height:1.15;letter-spacing:-.035em;white-space:nowrap}
+.sizes div:first-child{color:var(--navy)}
+
+/* 구역 오른쪽 아래 표시 */
+.tag{display:block;text-align:right;font-size:16px;font-weight:600;margin-top:36px}
+
+/* 라이선스 */
+.license{background:var(--field);padding:clamp(100px,16vh,170px) var(--edge) clamp(72px,10vh,110px);margin-top:clamp(40px,8vh,80px);scroll-margin-top:0}
+.license .big{font-size:clamp(32px,5.6vw,86px);font-weight:200}
+.license .big .in{padding-left:1.3em}
+.license .lead{margin-top:44px;font-weight:400}
+.rights{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,64px);margin-top:72px}
+.rights div{border-top:1px solid var(--ink);padding-top:22px}
+.rights h3{font-size:clamp(22px,2vw,30px);font-weight:900;margin-bottom:12px}
+.rights li{padding:12px 0;border-bottom:1px solid var(--rule);font-size:17px;line-height:1.6}
+.license a.more{display:inline-block;margin-top:28px;padding:10px 0;font-size:16px;font-weight:700;text-decoration:underline;text-underline-offset:5px}
+
+/* 정보 */
+.info{padding:clamp(100px,16vh,170px) var(--edge) 0;scroll-margin-top:0}
+.why{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:clamp(28px,4vw,72px);align-items:start}
+.why .big{font-size:clamp(34px,5vw,76px)}
+.why .big b{color:var(--navy)}
+.why .words p{font-size:clamp(17px,1.35vw,20px);line-height:1.85;font-weight:300}
+.why .words p+p{margin-top:20px}
+table{width:100%;border-collapse:collapse;margin-top:clamp(72px,11vh,120px);border-top:1px solid var(--ink)}
+th,td{text-align:left;vertical-align:top;padding:20px 24px 20px 0;border-bottom:1px solid var(--rule);font-size:17px}
+th{width:34%;font-weight:900}
+td{font-weight:400;padding-right:0}
+td .k{display:block;font-size:14px;color:var(--soft)}
+td .k:not(:first-child){margin-top:12px}
+.ver b{display:block;font-weight:900;color:var(--navy)}
+.ver p+p{margin-top:14px}
+
+/* 알아 둘 점 */
+.notes{padding:clamp(100px,16vh,170px) var(--edge) clamp(90px,14vh,150px)}
+.notes h2{font-weight:200;font-size:clamp(32px,4.4vw,68px);line-height:1.3;letter-spacing:-.025em}
+.notes ul{margin-top:48px;display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(24px,4vw,64px);border-top:1px solid var(--ink)}
+.notes li{padding:24px 0;border-bottom:1px solid var(--rule);font-size:17px;line-height:1.7}
+.notes li b{display:block;font-weight:900;font-size:20px}
+
+/* 바닥: 검정 안내 뒤에 흰 바탕의 큰 이름 */
+.foot{background:#000;color:#fff;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:48px;align-items:start;padding:clamp(80px,12vh,130px) var(--edge) clamp(56px,8vh,90px)}
+.acts li+li{margin-top:34px}
+.acts a{display:grid;grid-template-columns:44px minmax(0,1fr);gap:18px;align-items:start;transition:color .2s}
+.acts a:hover{color:var(--pale)}
+.acts svg{width:44px;height:44px;margin-top:6px}
+.acts b{display:block;font-weight:900;font-size:clamp(30px,4vw,60px);line-height:1.2;letter-spacing:-.025em}
+.acts span{display:block;font-size:15px;font-weight:300;margin-top:4px}
+.links{justify-self:end}
+.links a{display:inline-block;padding:9px 0;font-size:18px;font-weight:600}
+.links a:hover{color:var(--pale)}
+.copy{margin-top:40px;font-size:15px;color:#C3C8D4}
+.end{padding:2.4vw 1.4vw 2vw}
+
+@media (max-width:900px){
+  :root{--head:104px;--edge:20px}
+  html{scroll-padding-top:0}
+  .top{grid-template-columns:1fr auto;grid-template-rows:56px 48px;align-content:start}
+  .top nav{grid-column:1/3;grid-row:2;justify-self:stretch}
+  .top ul{justify-content:space-between;gap:8px;border-top:1px solid var(--rule)}
+  .top ul a{font-size:15px;padding:12px 2px}
+  .get{grid-column:2;grid-row:1;font-size:14px;padding:6px 1px}
+  .top.away:not(:focus-within){transform:translateY(-100%)}
+  .hero{min-height:100svh;gap:24px;padding-bottom:20px}
+  .stage{grid-template-columns:minmax(0,1fr);align-content:center;gap:min(6vh,52px);padding-top:12px}
+  .thing{width:min(90%,42vh);translate:0 0;order:-1}
+  .intro{align-self:auto}
+  .intro h1{font-size:min(7.2vw,3.9vh,36px)}
+  .intro h1 .in{padding-left:1.8em}
+  .intro p{margin-top:14px;font-size:16px}
+  .mix{padding-top:132px}
+  .mix .big{font-size:min(9.4vw,56px)}
+  .mix .big .in{padding-left:.9em}
+  .lead{margin-top:36px;width:min(100%,19em);font-size:16px}
+  .rows3{margin-top:64px}
+  .rows3 li{grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:18px 0}
+  .rows3 small{grid-column:1;grid-row:1;align-self:end;font-size:14px}
+  .rows3 b{grid-column:1;grid-row:2;align-self:start}
+  .rows3 i{grid-column:2;grid-row:1/3}
+  .nine{margin-top:96px;padding-top:80px;padding-bottom:72px}
+  .nine .head,.use .head,.why,.foot{grid-template-columns:minmax(0,1fr)}
+  .nine .head{margin-bottom:40px}
+  .nine .head p,.use .head p,.links{justify-self:start}
+  .list li{grid-template-columns:minmax(0,1fr) auto;gap:12px}
+  .list small{display:none}
+  .list b{font-size:min(7.4vw,44px)}
+  .flat{padding-top:96px}
+  .flat .big{font-size:min(7.6vw,52px)}
+  .flat .big b{display:block;font-size:1.3em}
+  .flat br.m{display:inline}
+  .ends{gap:8px;margin-top:44px}
+  .ends figure{padding:12px 12px 12px}
+  .ends figcaption{font-size:14px}
+  .ends figcaption b{display:block}
+  .ends figure:first-child figcaption b{margin:0}
+  .say{min-height:max(108svh,640px);padding:calc(40vw + 40px) var(--edge) calc(40vw + 60px)}
+  .say .big{font-size:min(13.4vw,92px);line-height:1.26}
+  .say .big b{font-size:.9em}
+  .f1{width:52%;right:0}
+  .f2{width:40%;left:0;top:44%}
+  .f3{width:50%;left:2%;top:calc(100% + 6vw)}
+  .f4{width:38%;right:0;top:calc(100% + 13vw)}
+  .deck{margin-top:72px}
+  .deck header{grid-template-columns:minmax(0,1fr)}
+  .deck header .used{grid-column:1;grid-row:auto;text-align:left;margin-top:10px}
+  .pages{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(var(--edge) * -1);padding:1px var(--edge) 14px;scroll-padding-inline:var(--edge);scrollbar-width:thin;scrollbar-color:#5A6070 #000}
+  .pages li{flex:0 0 96%;scroll-snap-align:start}
+  .try{margin-bottom:40px}
+  .specs li{grid-template-columns:minmax(0,1fr);gap:6px;padding:20px 0 22px}
+  .specs h3{padding-top:0;font-size:15px}
+  .feat{grid-template-columns:minmax(0,1fr);padding:56px 0}
+  .stagebox{margin:0 calc(var(--edge) * -1);padding:28px var(--edge);min-height:240px}
+  .rows figure{grid-template-columns:minmax(0,1fr);gap:10px;padding:18px 18px 20px}
+  .rows svg{grid-column:1;grid-row:2}
+  .license .big .in{padding-left:.8em}
+  .rights,.notes ul{grid-template-columns:minmax(0,1fr)}
+  th{width:32%;padding-right:12px}
+  .foot{padding-top:132px}
+  .use,.license{padding-top:max(132px,16vh)}
+  .acts svg{width:34px;height:34px}
+  .acts a{grid-template-columns:34px minmax(0,1fr);gap:14px}
+}
+@media (min-width:901px) and (max-height:700px){
+  .hero{gap:12px;padding-bottom:1vw}
+  .stage{padding-top:0}
+  .intro h1{font-size:min(2.8vw,3.7vh)}
+  .intro{padding-bottom:14px}
+  .intro p{margin-top:10px;font-size:16px;line-height:1.6}
+  .thing{width:min(100%,56vh);translate:0 0}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .top,.thing .s16{transition:none}
+}
+.acts li.again{font-size:17px;font-weight:600;line-height:1.6;color:var(--pale)}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <a class="home" href="/">폰트픽</a>
+  <nav aria-label="목차"><ul>
+    <li><a href="#about">소개</a></li>
+    <li><a href="#use">활용 사례</a></li>
+    <li><a href="#features">특징</a></li>
+    <li><a href="#license">라이선스</a></li>
+    <li><a href="#download">내려받기</a></li>
+  </ul></nav>
+  <a class="get" href="{{FFPS_DOWNLOAD}}" rel="nofollow">무료 내려받기
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11M7 10l5 5 5-5M4 16v4h16v-4"/></svg>
+  </a>
+</header>
+
+<main>
+<div class="hero">
+  <div class="stage">
+    <div class="intro">
+      <h1><span>폰트만 써도</span><span class="in">디자인이 되는 폰트,</span><span><b>폰트픽산스</b>를</span><span class="in">소개합니다.</span></h1>
+      <p>발표 자료와 디지털 화면에 맞춰 다듬은<br>아홉 굵기의 무료 고딕입니다.</p>
+    </div>
+    <div class="thing"><svg class="s16 on" viewBox="0 0 1920 1080" aria-hidden="true"><rect width="1920" height="1080" fill="#FFFFFF"/><text x="120" y="172" font-size="58" font-weight="600" fill="#000000" letter-spacing="-1.2">경영지원팀</text><text x="1800" y="172" font-size="58" font-weight="300" fill="#000000" letter-spacing="-1.2" text-anchor="end">2026년 7월</text><line x1="120" y1="222" x2="1800" y2="222" stroke="#000000" stroke-width="3"/><text x="102" y="640" font-size="460" font-weight="100" fill="#12318B" letter-spacing="-16.1">2026</text><text x="120" y="862" font-size="176" font-weight="900" fill="#000000" letter-spacing="-6.2">상반기 업무 보고</text><text x="122" y="970" font-size="58" font-weight="300" fill="#555B66" letter-spacing="-1.2">숫자와 다음 계획을 한 번에 정리했습니다.</text></svg><svg class="s16" viewBox="0 0 1920 1080" aria-hidden="true"><rect width="1920" height="1080" fill="#000000"/><text x="120" y="360" font-size="270" font-weight="100" fill="#FFFFFF" letter-spacing="-9.5">처음</text><text x="660" y="635" font-size="270" font-weight="100" fill="#FFFFFF" letter-spacing="-9.5">배우는</text><text x="110" y="945" font-size="330" font-weight="900" fill="#FFFFFF" letter-spacing="-13.2">글쓰기</text><text x="1800" y="170" font-size="58" font-weight="600" fill="#6D8BEA" letter-spacing="-1.2" text-anchor="end">첫 번째 시간</text><text x="1800" y="940" font-size="58" font-weight="300" fill="#B7C6F8" letter-spacing="-1.2" text-anchor="end">평생학습 교실</text></svg><svg class="s16" viewBox="0 0 1920 1080" aria-hidden="true"><rect width="1920" height="1080" fill="#CF3319"/><text x="116" y="270" font-size="160" font-weight="200" fill="#FFFFFF" letter-spacing="-3.2">가을 작은</text><text x="84" y="800" font-size="600" font-weight="800" fill="#FFFFFF" letter-spacing="-27.0">장터</text><text x="1806" y="270" font-size="170" font-weight="800" fill="#FFFFFF" letter-spacing="-3.4" text-anchor="end">10.18</text><text x="1800" y="370" font-size="58" font-weight="400" fill="#FFFFFF" letter-spacing="-1.2" text-anchor="end">일요일 낮 12시</text><line x1="120" y1="880" x2="1800" y2="880" stroke="#FFFFFF" stroke-width="3"/><text x="120" y="980" font-size="58" font-weight="700" fill="#FFFFFF" letter-spacing="-1.2">동네 공원 느티나무 아래</text></svg><svg class="s16" viewBox="0 0 1920 1080" aria-hidden="true"><rect width="1920" height="1080" fill="#0E3B2E"/><text x="120" y="190" font-size="60" font-weight="500" fill="#BFF0D4" letter-spacing="-1.2">서비스 제안서</text><line x1="120" y1="250" x2="1800" y2="250" stroke="#2F6350" stroke-width="3"/><text x="108" y="640" font-size="250" font-weight="300" fill="#FFFFFF" letter-spacing="-8.8">점심시간의</text><text x="108" y="920" font-size="250" font-weight="700" fill="#BFF0D4" letter-spacing="-8.8">전화 예약</text></svg></div>
+  </div>
+  <div class="mark"><svg viewBox="26 -744 3999 795" preserveAspectRatio="xMidYMax meet" role="img" aria-label="폰트픽산스" fill="currentColor"><path transform="translate(0,0) scale(1,-1)" d="M782 204H26V345H321V386H63V521H171V607H71V742H738V607H637V521H745V386H487V345H782ZM749 100V-42H67V179H236V100ZM472 521V607H337V521Z"/><path transform="translate(809,0) scale(1,-1)" d="M65 197V724H744V573H230V532H731V390H230V349H751V197ZM782 -15H26V143H782Z"/><path transform="translate(1618,0) scale(1,-1)" d="M35 288V429H98V592H42V733H539V592H482V429H561V288ZM754 241V-51H585V96H75L76 241ZM754 264H588V739H754ZM325 429V592H255V429Z"/><path transform="translate(2427,0) scale(1,-1)" d="M741 113V-42H65V239H233V113ZM25 266V427Q80 432 123 474Q165 516 189 585Q214 653 215 737L381 727Q381 637 356 557L560 399L461 278L289 420Q238 349 171 308Q104 267 25 266ZM816 433H733V164H568V739H733V601H816Z"/><path transform="translate(3236,0) scale(1,-1)" d="M41 241V405Q114 406 179 448Q244 490 288 567Q332 644 343 744L512 718Q501 631 475 568L789 376L701 236L401 432Q335 342 242 292Q149 242 41 241ZM782 147V-15H26V147Z"/></svg></div>
+</div>
+
+<div id="about">
+  <section class="mix">
+    <h2 class="big"><span><b>Paperlogy</b>의 한글과</span><span class="in"><b>Rubik</b>의 영문을</span><span>다듬어 한 벌로</span><span class="in">만들었습니다.</span></h2>
+    <p class="lead"><b>폰트픽산스</b>장식을 더하지 않아도 화면이 정돈돼 보이도록,<br>한글과 영문의 키와 굵기까지 맞췄습니다.</p>
+    <ul class="rows3">
+      <li><small>한글의 바탕</small><b>Paperlogy</b><i aria-hidden="true">한</i></li>
+      <li><small>영문과 숫자의 바탕</small><b>Rubik</b><i aria-hidden="true">Ag</i></li>
+      <li><small>획 끝, ㅇ·ㅎ, W, ₩ 손질</small><b>와이즈폰트</b><i aria-hidden="true">ㅎ</i></li>
+    </ul>
+  </section>
+
+  <section class="nine">
+    <div class="head">
+      <h2 class="big"><span>아홉 가지</span><span><b>굵기</b></span></h2>
+      <p>색을 쓰지 않아도<br>굵기 차이만으로<br>제목과 본문이 나뉩니다.</p>
+    </div>
+    <ul class="list"><li><small>Thin</small><b style="font-weight:100">폰트픽산스 Thin</b><em>100</em></li><li><small>ExtraLight</small><b style="font-weight:200">폰트픽산스 ExtraLight</b><em>200</em></li><li><small>Light</small><b style="font-weight:300">폰트픽산스 Light</b><em>300</em></li><li><small>Regular</small><b style="font-weight:400">폰트픽산스 Regular</b><em>400</em></li><li><small>Medium</small><b style="font-weight:500">폰트픽산스 Medium</b><em>500</em></li><li><small>SemiBold</small><b style="font-weight:600">폰트픽산스 SemiBold</b><em>600</em></li><li><small>Bold</small><b style="font-weight:700">폰트픽산스 Bold</b><em>700</em></li><li><small>ExtraBold</small><b style="font-weight:800">폰트픽산스 ExtraBold</b><em>800</em></li><li><small>Black</small><b style="font-weight:900">폰트픽산스 Black</b><em>900</em></li></ul>
+  </section>
+
+  <section class="flat">
+    <h2 class="big">말려 올라간 획 끝을<br class="m"> <b>반듯하게</b> 폈습니다.</h2>
+    <div class="ends"><figure><figcaption>원본<b>Paperlogy</b></figcaption><div class="box"><svg viewBox="40 -500 540 540" role="img" aria-label="원본의 라: ㄹ 아랫획 끝이 밑선에서 위로 들려 있다" fill="currentColor"><path transform="translate(0,0) scale(1,-1)" d="M700 325V-34H592V734H700V435H796V325ZM541 147V45Q508 28 455.0 18.0Q402 8 348 8H60V414H360V607H58V710H468V312H167V110H352Q404 110 456.0 120.0Q508 130 541 147Z"/><line x1="40" x2="580" y1="-8" y2="-8" stroke="#6D8BEA" stroke-width="5" stroke-dasharray="18 12"/></svg></div></figure><figure><figcaption><b>폰트픽산스</b></figcaption><div class="box"><svg viewBox="40 -500 540 540" role="img" aria-label="폰트픽산스의 라: ㄹ 아랫획 끝이 밑선을 따라 반듯하다" fill="currentColor"><path transform="translate(0,0) scale(1,-1)" d="M552 107V4H62V415H368V610H60V715H478V312H171V107ZM715 325V-39H604V739H715V436H813V325Z"/><line x1="40" x2="580" y1="-4" y2="-4" stroke="#6D8BEA" stroke-width="5" stroke-dasharray="18 12"/></svg></div></figure></div>
+    <p class="after-note">ㄴ·ㄷ·ㄸ·ㄹ·ㅌ·ㅍ과 ㅗ·ㅜ·ㅡ의 가로획입니다. 보기는 <span class="nb">‘라’의 ㄹ을</span> 크게 본 것이고, 점선은 아랫획의 밑선입니다.</p>
+  </section>
+
+  <section class="say">
+    <div class="around">
+      <h2 class="big"><span>폰트만 써도,</span><b>디자인이</b><b>됩니다.</b></h2>
+      <div class="fly f1" aria-hidden="true"><svg class="s16" viewBox="0 0 1920 1080" aria-hidden="true"><rect width="1920" height="1080" fill="#12318B"/><text x="120" y="190" font-size="60" font-weight="600" fill="#B7C6F8" letter-spacing="-1.2">상반기 결과</text><text x="92" y="720" font-size="610" font-weight="900" fill="#FFFFFF" letter-spacing="-24.4">128%</text><line x1="120" y1="800" x2="1800" y2="800" stroke="#6D8BEA" stroke-width="3"/><text x="120" y="940" font-size="84" font-weight="300" fill="#FFFFFF" letter-spacing="-1.7">목표 대비 달성률</text><text x="1800" y="896" font-size="58" font-weight="300" fill="#B7C6F8" letter-spacing="-1.2" text-anchor="end">신규 거래처 1,204곳</text><text x="1800" y="966" font-size="58" font-weight="300" fill="#B7C6F8" letter-spacing="-1.2" text-anchor="end">재구매 비율 63%</text></svg></div><div class="fly f2" aria-hidden="true"><svg class="s16" viewBox="0 0 1920 1080" aria-hidden="true"><rect width="1920" height="1080" fill="#CF3319"/><text x="116" y="270" font-size="160" font-weight="200" fill="#FFFFFF" letter-spacing="-3.2">가을 작은</text><text x="84" y="800" font-size="600" font-weight="800" fill="#FFFFFF" letter-spacing="-27.0">장터</text><text x="1806" y="270" font-size="170" font-weight="800" fill="#FFFFFF" letter-spacing="-3.4" text-anchor="end">10.18</text><text x="1800" y="370" font-size="58" font-weight="400" fill="#FFFFFF" letter-spacing="-1.2" text-anchor="end">일요일 낮 12시</text><line x1="120" y1="880" x2="1800" y2="880" stroke="#FFFFFF" stroke-width="3"/><text x="120" y="980" font-size="58" font-weight="700" fill="#FFFFFF" letter-spacing="-1.2">동네 공원 느티나무 아래</text></svg></div><div class="fly f3" aria-hidden="true"><svg class="s16" viewBox="0 0 1920 1080" aria-hidden="true"><rect width="1920" height="1080" fill="#BFF0D4"/><text x="116" y="215" font-size="100" font-weight="700" fill="#0E3B2E" letter-spacing="-3.0">예약 전화는 점심에 몰립니다</text><text x="330" y="760" font-size="104" font-weight="300" fill="#0E3B2E" letter-spacing="-4.2" text-anchor="middle">8</text><text x="330" y="870" font-size="60" font-weight="300" fill="#0E3B2E" letter-spacing="-1.2" text-anchor="middle">11시</text><text x="750" y="760" font-size="273" font-weight="700" fill="#0E3B2E" letter-spacing="-10.9" text-anchor="middle">21</text><text x="750" y="870" font-size="60" font-weight="500" fill="#0E3B2E" letter-spacing="-1.2" text-anchor="middle">12시</text><text x="1170" y="760" font-size="247" font-weight="700" fill="#0E3B2E" letter-spacing="-9.9" text-anchor="middle">19</text><text x="1170" y="870" font-size="60" font-weight="500" fill="#0E3B2E" letter-spacing="-1.2" text-anchor="middle">1시</text><text x="1590" y="760" font-size="91" font-weight="300" fill="#0E3B2E" letter-spacing="-3.6" text-anchor="middle">7</text><text x="1590" y="870" font-size="60" font-weight="300" fill="#0E3B2E" letter-spacing="-1.2" text-anchor="middle">2시</text><line x1="120" y1="915" x2="1800" y2="915" stroke="#0E3B2E" stroke-width="3"/><text x="120" y="1010" font-size="58" font-weight="400" fill="#0E3B2E" letter-spacing="-1.2">글자가 클수록 전화가 많습니다. 80통 가운데 40통이 점심에 옵니다.</text></svg></div><div class="fly f4" aria-hidden="true"><svg class="s16" viewBox="0 0 1920 1080" aria-hidden="true"><rect width="1920" height="1080" fill="#6D8BEA"/><text x="116" y="340" font-size="200" font-weight="300" fill="#000000" letter-spacing="-7.0">좋은 글은</text><text x="116" y="590" font-size="200" font-weight="900" fill="#000000" letter-spacing="-7.0">짧은 문장에서</text><text x="116" y="840" font-size="200" font-weight="300" fill="#000000" letter-spacing="-7.0">시작합니다.</text><text x="1800" y="990" font-size="58" font-weight="600" fill="#000000" letter-spacing="-1.2" text-anchor="end">오늘의 한 줄</text></svg></div>
+    </div>
+  </section>
+</div>
+
+<section class="use" id="use">
+  <div class="head">
+    <h2 class="big"><span><b>글자만으로</b></span><span class="in">만든 발표 문서</span></h2>
+    <p>사진도 아이콘도 넣지 않았습니다. 글자 크기와 굵기, 바탕색과 줄 몇 개로 만든 네 벌의 문서입니다.</p>
+  </div>
+  <article class="deck"><header><h3>상반기 업무 보고</h3><p>팀 보고, 분기 결산처럼 숫자가 주인공인 자료</p><p class="used">쓴 굵기: Thin, Light, SemiBold, Black</p></header><ol class="pages" tabindex="0" aria-label="상반기 업무 보고 4장"><li><svg class="s16" viewBox="0 0 1920 1080" role="img" aria-label="업무 보고 표지. 경영지원팀 2026년 7월 2026 상반기 업무 보고 숫자와 다음 계획을 한 번에 정리했습니다."><rect width="1920" height="1080" fill="#FFFFFF"/><text x="120" y="172" font-size="58" font-weight="600" fill="#000000" letter-spacing="-1.2">경영지원팀</text><text x="1800" y="172" font-size="58" font-weight="300" fill="#000000" letter-spacing="-1.2" text-anchor="end">2026년 7월</text><line x1="120" y1="222" x2="1800" y2="222" stroke="#000000" stroke-width="3"/><text x="102" y="640" font-size="460" font-weight="100" fill="#12318B" letter-spacing="-16.1">2026</text><text x="120" y="862" font-size="176" font-weight="900" fill="#000000" letter-spacing="-6.2">상반기 업무 보고</text><text x="122" y="970" font-size="58" font-weight="300" fill="#555B66" letter-spacing="-1.2">숫자와 다음 계획을 한 번에 정리했습니다.</text></svg></li><li><svg class="s16" viewBox="0 0 1920 1080" role="img" aria-label="업무 보고 차례. 차례 지난 목표 무엇을 하기로 했는지 03 상반기 결과 숫자로 본 여섯 달 07 남은 과제 아직 풀지 못한 것 12 하반기 계획 다음 여섯 달의 순서 15"><rect width="1920" height="1080" fill="#FFFFFF"/><text x="114" y="250" font-size="160" font-weight="900" fill="#000000" letter-spacing="-5.6">차례</text><line x1="120" y1="360" x2="1800" y2="360" stroke="#D5D8DE" stroke-width="2"/><text x="120" y="472" font-size="76" font-weight="900" fill="#000000" letter-spacing="-1.5">지난 목표</text><text x="760" y="468" font-size="58" font-weight="300" fill="#555B66" letter-spacing="-1.2">무엇을 하기로 했는지</text><text x="1800" y="476" font-size="92" font-weight="100" fill="#12318B" letter-spacing="-1.8" text-anchor="end">03</text><line x1="120" y1="525" x2="1800" y2="525" stroke="#D5D8DE" stroke-width="2"/><text x="120" y="637" font-size="76" font-weight="900" fill="#000000" letter-spacing="-1.5">상반기 결과</text><text x="760" y="633" font-size="58" font-weight="300" fill="#555B66" letter-spacing="-1.2">숫자로 본 여섯 달</text><text x="1800" y="641" font-size="92" font-weight="100" fill="#12318B" letter-spacing="-1.8" text-anchor="end">07</text><line x1="120" y1="690" x2="1800" y2="690" stroke="#D5D8DE" stroke-width="2"/><text x="120" y="802" font-size="76" font-weight="900" fill="#000000" letter-spacing="-1.5">남은 과제</text><text x="760" y="798" font-size="58" font-weight="300" fill="#555B66" letter-spacing="-1.2">아직 풀지 못한 것</text><text x="1800" y="806" font-size="92" font-weight="100" fill="#12318B" letter-spacing="-1.8" text-anchor="end">12</text><line x1="120" y1="855" x2="1800" y2="855" stroke="#D5D8DE" stroke-width="2"/><text x="120" y="967" font-size="76" font-weight="900" fill="#000000" letter-spacing="-1.5">하반기 계획</text><text x="760" y="963" font-size="58" font-weight="300" fill="#555B66" letter-spacing="-1.2">다음 여섯 달의 순서</text><text x="1800" y="971" font-size="92" font-weight="100" fill="#12318B" letter-spacing="-1.8" text-anchor="end">15</text></svg></li><li><svg class="s16" viewBox="0 0 1920 1080" role="img" aria-label="상반기 결과. 상반기 결과 128% 목표 대비 달성률 신규 거래처 1,204곳 재구매 비율 63%"><rect width="1920" height="1080" fill="#12318B"/><text x="120" y="190" font-size="60" font-weight="600" fill="#B7C6F8" letter-spacing="-1.2">상반기 결과</text><text x="92" y="720" font-size="610" font-weight="900" fill="#FFFFFF" letter-spacing="-24.4">128%</text><line x1="120" y1="800" x2="1800" y2="800" stroke="#6D8BEA" stroke-width="3"/><text x="120" y="940" font-size="84" font-weight="300" fill="#FFFFFF" letter-spacing="-1.7">목표 대비 달성률</text><text x="1800" y="896" font-size="58" font-weight="300" fill="#B7C6F8" letter-spacing="-1.2" text-anchor="end">신규 거래처 1,204곳</text><text x="1800" y="966" font-size="58" font-weight="300" fill="#B7C6F8" letter-spacing="-1.2" text-anchor="end">재구매 비율 63%</text></svg></li><li><svg class="s16" viewBox="0 0 1920 1080" role="img" aria-label="분기별 매출. 분기별 매출 1분기 4.2억 상담 892건 2분기 5.9억 상담 1,317건 2분기에 가장 많이 늘어난 것은 재구매였습니다."><rect width="1920" height="1080" fill="#FFFFFF"/><text x="116" y="225" font-size="124" font-weight="900" fill="#000000" letter-spacing="-4.3">분기별 매출</text><line x1="960" y1="340" x2="960" y2="850" stroke="#D5D8DE" stroke-width="2"/><text x="120" y="420" font-size="60" font-weight="600" fill="#555B66" letter-spacing="-1.2">1분기</text><text x="110" y="690" font-size="270" font-weight="100" fill="#000000" letter-spacing="-9.5">4.2억</text><text x="120" y="820" font-size="58" font-weight="300" fill="#555B66" letter-spacing="-1.2">상담 892건</text><text x="1050" y="420" font-size="60" font-weight="900" fill="#12318B" letter-spacing="-1.2">2분기</text><text x="1040" y="690" font-size="270" font-weight="900" fill="#12318B" letter-spacing="-9.5">5.9억</text><text x="1050" y="820" font-size="58" font-weight="300" fill="#555B66" letter-spacing="-1.2">상담 1,317건</text><line x1="120" y1="900" x2="1800" y2="900" stroke="#000000" stroke-width="3"/><text x="120" y="995" font-size="58" font-weight="600" fill="#000000" letter-spacing="-1.2">2분기에 가장 많이 늘어난 것은 재구매였습니다.</text></svg></li></ol></article><article class="deck"><header><h3>처음 배우는 글쓰기</h3><p>강의, 수업처럼 한 화면에 한 생각을 띄우는 자료</p><p class="used">쓴 굵기: Thin, Light, SemiBold, Black</p></header><ol class="pages" tabindex="0" aria-label="처음 배우는 글쓰기 4장"><li><svg class="s16" viewBox="0 0 1920 1080" role="img" aria-label="글쓰기 수업 표지. 처음 배우는 글쓰기 첫 번째 시간 평생학습 교실"><rect width="1920" height="1080" fill="#000000"/><text x="120" y="360" font-size="270" font-weight="100" fill="#FFFFFF" letter-spacing="-9.5">처음</text><text x="660" y="635" font-size="270" font-weight="100" fill="#FFFFFF" letter-spacing="-9.5">배우는</text><text x="110" y="945" font-size="330" font-weight="900" fill="#FFFFFF" letter-spacing="-13.2">글쓰기</text><text x="1800" y="170" font-size="58" font-weight="600" fill="#6D8BEA" letter-spacing="-1.2" text-anchor="end">첫 번째 시간</text><text x="1800" y="940" font-size="58" font-weight="300" fill="#B7C6F8" letter-spacing="-1.2" text-anchor="end">평생학습 교실</text></svg></li><li><svg class="s16" viewBox="0 0 1920 1080" role="img" aria-label="오늘 배울 것. 오늘 배울 것 1 한 문장 한 문장에는 하나만 담습니다. 2 순서 읽는 사람이 궁금한 것부터 씁니다. 3 덜어 내기 없어도 뜻이 같으면 지웁니다."><rect width="1920" height="1080" fill="#000000"/><text x="116" y="230" font-size="110" font-weight="900" fill="#FFFFFF" letter-spacing="-2.2">오늘 배울 것</text><line x1="120" y1="330" x2="620" y2="330" stroke="#3A3F4B" stroke-width="3"/><text x="114" y="620" font-size="270" font-weight="100" fill="#6D8BEA" letter-spacing="-5.4">1</text><text x="120" y="780" font-size="78" font-weight="900" fill="#FFFFFF" letter-spacing="-1.6">한 문장</text><text x="120" y="878" font-size="58" font-weight="300" fill="#D9DEEA" letter-spacing="-1.2">한 문장에는</text><text x="120" y="946" font-size="58" font-weight="300" fill="#D9DEEA" letter-spacing="-1.2">하나만 담습니다.</text><line x1="710" y1="330" x2="1210" y2="330" stroke="#3A3F4B" stroke-width="3"/><text x="704" y="620" font-size="270" font-weight="100" fill="#6D8BEA" letter-spacing="-5.4">2</text><text x="710" y="780" font-size="78" font-weight="900" fill="#FFFFFF" letter-spacing="-1.6">순서</text><text x="710" y="878" font-size="58" font-weight="300" fill="#D9DEEA" letter-spacing="-1.2">읽는 사람이 궁금한</text><text x="710" y="946" font-size="58" font-weight="300" fill="#D9DEEA" letter-spacing="-1.2">것부터 씁니다.</text><line x1="1300" y1="330" x2="1800" y2="330" stroke="#3A3F4B" stroke-width="3"/><text x="1294" y="620" font-size="270" font-weight="100" fill="#6D8BEA" letter-spacing="-5.4">3</text><text x="1300" y="780" font-size="78" font-weight="900" fill="#FFFFFF" letter-spacing="-1.6">덜어 내기</text><text x="1300" y="878" font-size="58" font-weight="300" fill="#D9DEEA" letter-spacing="-1.2">없어도 뜻이 같으면</text><text x="1300" y="946" font-size="58" font-weight="300" fill="#D9DEEA" letter-spacing="-1.2">지웁니다.</text></svg></li><li><svg class="s16" viewBox="0 0 1920 1080" role="img" aria-label="오늘의 한 줄. 좋은 글은 짧은 문장에서 시작합니다. 오늘의 한 줄"><rect width="1920" height="1080" fill="#6D8BEA"/><text x="116" y="340" font-size="200" font-weight="300" fill="#000000" letter-spacing="-7.0">좋은 글은</text><text x="116" y="590" font-size="200" font-weight="900" fill="#000000" letter-spacing="-7.0">짧은 문장에서</text><text x="116" y="840" font-size="200" font-weight="300" fill="#000000" letter-spacing="-7.0">시작합니다.</text><text x="1800" y="990" font-size="58" font-weight="600" fill="#000000" letter-spacing="-1.2" text-anchor="end">오늘의 한 줄</text></svg></li><li><svg class="s16" viewBox="0 0 1920 1080" role="img" aria-label="5분 연습. 5 분 연습 오늘 있었던 일을 세 문장으로 적어 보세요. 다 쓰면 옆 사람과 바꿔 읽습니다."><rect width="1920" height="1080" fill="#000000"/><text x="96" y="660" font-size="700" font-weight="100" fill="#6D8BEA" letter-spacing="-14.0">5</text><text x="590" y="660" font-size="250" font-weight="900" fill="#FFFFFF" letter-spacing="-8.8">분 연습</text><line x1="120" y1="745" x2="1800" y2="745" stroke="#3A3F4B" stroke-width="3"/><text x="120" y="870" font-size="68" font-weight="300" fill="#FFFFFF" letter-spacing="-1.4">오늘 있었던 일을 세 문장으로 적어 보세요.</text><text x="120" y="980" font-size="58" font-weight="600" fill="#B7C6F8" letter-spacing="-1.2">다 쓰면 옆 사람과 바꿔 읽습니다.</text></svg></li></ol></article><article class="deck"><header><h3>가을 작은 장터</h3><p>행사 안내, 메뉴판처럼 한눈에 찾아야 하는 자료</p><p class="used">쓴 굵기: ExtraLight, Regular, Bold, ExtraBold</p></header><ol class="pages" tabindex="0" aria-label="가을 작은 장터 4장"><li><svg class="s16" viewBox="0 0 1920 1080" role="img" aria-label="장터 표지. 가을 작은 장터 10.18 일요일 낮 12시 동네 공원 느티나무 아래"><rect width="1920" height="1080" fill="#CF3319"/><text x="116" y="270" font-size="160" font-weight="200" fill="#FFFFFF" letter-spacing="-3.2">가을 작은</text><text x="84" y="800" font-size="600" font-weight="800" fill="#FFFFFF" letter-spacing="-27.0">장터</text><text x="1806" y="270" font-size="170" font-weight="800" fill="#FFFFFF" letter-spacing="-3.4" text-anchor="end">10.18</text><text x="1800" y="370" font-size="58" font-weight="400" fill="#FFFFFF" letter-spacing="-1.2" text-anchor="end">일요일 낮 12시</text><line x1="120" y1="880" x2="1800" y2="880" stroke="#FFFFFF" stroke-width="3"/><text x="120" y="980" font-size="58" font-weight="700" fill="#FFFFFF" letter-spacing="-1.2">동네 공원 느티나무 아래</text></svg></li><li><svg class="s16" viewBox="0 0 1920 1080" role="img" aria-label="시간표. 시간표 12:00 문 열기 자리를 둘러보세요 14:00 손으로 만들기 체험 자리 다섯 곳 16:00 작은 공연 통기타와 노래 18:00 문 닫기 정리를 도와주세요"><rect width="1920" height="1080" fill="#FFFFFF"/><text x="116" y="235" font-size="130" font-weight="800" fill="#CF3319" letter-spacing="-2.6">시간표</text><line x1="120" y1="330" x2="1800" y2="330" stroke="#000000" stroke-width="3"/><text x="116" y="452" font-size="106" font-weight="200" fill="#000000" letter-spacing="-2.1">12:00</text><text x="590" y="444" font-size="76" font-weight="800" fill="#000000" letter-spacing="-1.5">문 열기</text><text x="1800" y="442" font-size="58" font-weight="400" fill="#555B66" letter-spacing="-1.2" text-anchor="end">자리를 둘러보세요</text><line x1="120" y1="502" x2="1800" y2="502" stroke="#D5D8DE" stroke-width="2"/><text x="116" y="624" font-size="106" font-weight="200" fill="#000000" letter-spacing="-2.1">14:00</text><text x="590" y="616" font-size="76" font-weight="800" fill="#000000" letter-spacing="-1.5">손으로 만들기</text><text x="1800" y="614" font-size="58" font-weight="400" fill="#555B66" letter-spacing="-1.2" text-anchor="end">체험 자리 다섯 곳</text><line x1="120" y1="674" x2="1800" y2="674" stroke="#D5D8DE" stroke-width="2"/><text x="116" y="796" font-size="106" font-weight="200" fill="#000000" letter-spacing="-2.1">16:00</text><text x="590" y="788" font-size="76" font-weight="800" fill="#000000" letter-spacing="-1.5">작은 공연</text><text x="1800" y="786" font-size="58" font-weight="400" fill="#555B66" letter-spacing="-1.2" text-anchor="end">통기타와 노래</text><line x1="120" y1="846" x2="1800" y2="846" stroke="#D5D8DE" stroke-width="2"/><text x="116" y="968" font-size="106" font-weight="200" fill="#000000" letter-spacing="-2.1">18:00</text><text x="590" y="960" font-size="76" font-weight="800" fill="#000000" letter-spacing="-1.5">문 닫기</text><text x="1800" y="958" font-size="58" font-weight="400" fill="#555B66" letter-spacing="-1.2" text-anchor="end">정리를 도와주세요</text></svg></li><li><svg class="s16" viewBox="0 0 1920 1080" role="img" aria-label="먹을거리 가격. 먹을거리 따뜻한 유자차 ₩3,000 단호박 스콘 ₩3,500 밤 라떼 ₩5,500 붕어빵 세 개 ₩2,000"><rect width="1920" height="1080" fill="#FFFFFF"/><text x="116" y="235" font-size="130" font-weight="800" fill="#000000" letter-spacing="-2.6">먹을거리</text><line x1="120" y1="320" x2="1800" y2="320" stroke="#000000" stroke-width="3"/><line x1="120" y1="690" x2="1800" y2="690" stroke="#D5D8DE" stroke-width="2"/><line x1="960" y1="360" x2="960" y2="1030" stroke="#D5D8DE" stroke-width="2"/><text x="120" y="440" font-size="68" font-weight="400" fill="#000000" letter-spacing="-1.4">따뜻한 유자차</text><text x="114" y="630" font-size="190" font-weight="800" fill="#CF3319" letter-spacing="-6.7">₩3,000</text><text x="1020" y="440" font-size="68" font-weight="400" fill="#000000" letter-spacing="-1.4">단호박 스콘</text><text x="1014" y="630" font-size="190" font-weight="800" fill="#CF3319" letter-spacing="-6.7">₩3,500</text><text x="120" y="810" font-size="68" font-weight="400" fill="#000000" letter-spacing="-1.4">밤 라떼</text><text x="114" y="1000" font-size="190" font-weight="800" fill="#CF3319" letter-spacing="-6.7">₩5,500</text><text x="1020" y="810" font-size="68" font-weight="400" fill="#000000" letter-spacing="-1.4">붕어빵 세 개</text><text x="1014" y="1000" font-size="190" font-weight="800" fill="#CF3319" letter-spacing="-6.7">₩2,000</text></svg></li><li><svg class="s16" viewBox="0 0 1920 1080" role="img" aria-label="마지막 인사. 또 만나요 다음 장터는 11월 15일에 열립니다. 함께 정리해 주셔서 고맙습니다."><rect width="1920" height="1080" fill="#CF3319"/><text x="960" y="590" font-size="340" font-weight="800" fill="#FFFFFF" letter-spacing="-13.6" text-anchor="middle">또 만나요</text><text x="960" y="770" font-size="66" font-weight="200" fill="#FFFFFF" letter-spacing="-1.3" text-anchor="middle">다음 장터는 11월 15일에 열립니다.</text><text x="960" y="980" font-size="58" font-weight="700" fill="#FFFFFF" letter-spacing="-1.2" text-anchor="middle">함께 정리해 주셔서 고맙습니다.</text></svg></li></ol></article><article class="deck"><header><h3>점심시간의 전화 예약</h3><p>제안서, 소개서처럼 설득의 순서가 보여야 하는 자료</p><p class="used">쓴 굵기: Light, Regular, Medium, Bold</p></header><ol class="pages" tabindex="0" aria-label="점심시간의 전화 예약 4장"><li><svg class="s16" viewBox="0 0 1920 1080" role="img" aria-label="제안서 표지. 서비스 제안서 점심시간의 전화 예약"><rect width="1920" height="1080" fill="#0E3B2E"/><text x="120" y="190" font-size="60" font-weight="500" fill="#BFF0D4" letter-spacing="-1.2">서비스 제안서</text><line x1="120" y1="250" x2="1800" y2="250" stroke="#2F6350" stroke-width="3"/><text x="108" y="640" font-size="250" font-weight="300" fill="#FFFFFF" letter-spacing="-8.8">점심시간의</text><text x="108" y="920" font-size="250" font-weight="700" fill="#BFF0D4" letter-spacing="-8.8">전화 예약</text></svg></li><li><svg class="s16" viewBox="0 0 1920 1080" role="img" aria-label="시간대별 예약 전화. 예약 전화는 점심에 몰립니다 8 11시 21 12시 19 1시 7 2시 글자가 클수록 전화가 많습니다. 80통 가운데 40통이 점심에 옵니다."><rect width="1920" height="1080" fill="#BFF0D4"/><text x="116" y="215" font-size="100" font-weight="700" fill="#0E3B2E" letter-spacing="-3.0">예약 전화는 점심에 몰립니다</text><text x="330" y="760" font-size="104" font-weight="300" fill="#0E3B2E" letter-spacing="-4.2" text-anchor="middle">8</text><text x="330" y="870" font-size="60" font-weight="300" fill="#0E3B2E" letter-spacing="-1.2" text-anchor="middle">11시</text><text x="750" y="760" font-size="273" font-weight="700" fill="#0E3B2E" letter-spacing="-10.9" text-anchor="middle">21</text><text x="750" y="870" font-size="60" font-weight="500" fill="#0E3B2E" letter-spacing="-1.2" text-anchor="middle">12시</text><text x="1170" y="760" font-size="247" font-weight="700" fill="#0E3B2E" letter-spacing="-9.9" text-anchor="middle">19</text><text x="1170" y="870" font-size="60" font-weight="500" fill="#0E3B2E" letter-spacing="-1.2" text-anchor="middle">1시</text><text x="1590" y="760" font-size="91" font-weight="300" fill="#0E3B2E" letter-spacing="-3.6" text-anchor="middle">7</text><text x="1590" y="870" font-size="60" font-weight="300" fill="#0E3B2E" letter-spacing="-1.2" text-anchor="middle">2시</text><line x1="120" y1="915" x2="1800" y2="915" stroke="#0E3B2E" stroke-width="3"/><text x="120" y="1010" font-size="58" font-weight="400" fill="#0E3B2E" letter-spacing="-1.2">글자가 클수록 전화가 많습니다. 80통 가운데 40통이 점심에 옵니다.</text></svg></li><li><svg class="s16" viewBox="0 0 1920 1080" role="img" aria-label="지금과 바꾼 뒤. 이렇게 바꿉니다 지금 바꾼 뒤 예약 받기 일하다 말고 전화를 받습니다 온라인에서 대신 받습니다 손님 알림 생각날 때 직접 겁니다 하루 전에 알림이 갑니다 기록 수첩 여러 권에 나눠 적습니다 표 한 장에 모입니다"><rect width="1920" height="1080" fill="#FFFFFF"/><text x="118" y="210" font-size="100" font-weight="700" fill="#0E3B2E" letter-spacing="-3.0">이렇게 바꿉니다</text><text x="620" y="350" font-size="60" font-weight="300" fill="#555B66" letter-spacing="-1.2">지금</text><text x="1210" y="350" font-size="60" font-weight="700" fill="#0E3B2E" letter-spacing="-1.2">바꾼 뒤</text><line x1="120" y1="400" x2="1800" y2="400" stroke="#0E3B2E" stroke-width="3"/><text x="120" y="528" font-size="72" font-weight="500" fill="#000000" letter-spacing="-1.4">예약 받기</text><text x="620" y="492" font-size="58" font-weight="300" fill="#555B66" letter-spacing="-1.2">일하다 말고</text><text x="620" y="568" font-size="58" font-weight="300" fill="#555B66" letter-spacing="-1.2">전화를 받습니다</text><text x="1210" y="492" font-size="58" font-weight="700" fill="#0E3B2E" letter-spacing="-1.2">온라인에서</text><text x="1210" y="568" font-size="58" font-weight="700" fill="#0E3B2E" letter-spacing="-1.2">대신 받습니다</text><line x1="120" y1="615" x2="1800" y2="615" stroke="#D5D8DE" stroke-width="2"/><text x="120" y="743" font-size="72" font-weight="500" fill="#000000" letter-spacing="-1.4">손님 알림</text><text x="620" y="707" font-size="58" font-weight="300" fill="#555B66" letter-spacing="-1.2">생각날 때</text><text x="620" y="783" font-size="58" font-weight="300" fill="#555B66" letter-spacing="-1.2">직접 겁니다</text><text x="1210" y="707" font-size="58" font-weight="700" fill="#0E3B2E" letter-spacing="-1.2">하루 전에</text><text x="1210" y="783" font-size="58" font-weight="700" fill="#0E3B2E" letter-spacing="-1.2">알림이 갑니다</text><line x1="120" y1="830" x2="1800" y2="830" stroke="#D5D8DE" stroke-width="2"/><text x="120" y="958" font-size="72" font-weight="500" fill="#000000" letter-spacing="-1.4">기록</text><text x="620" y="922" font-size="58" font-weight="300" fill="#555B66" letter-spacing="-1.2">수첩 여러 권에</text><text x="620" y="998" font-size="58" font-weight="300" fill="#555B66" letter-spacing="-1.2">나눠 적습니다</text><text x="1210" y="922" font-size="58" font-weight="700" fill="#0E3B2E" letter-spacing="-1.2">표 한 장에</text><text x="1210" y="998" font-size="58" font-weight="700" fill="#0E3B2E" letter-spacing="-1.2">모입니다</text></svg></li><li><svg class="s16" viewBox="0 0 1920 1080" role="img" aria-label="마무리. 한 달만 함께해 보시겠어요? 설치비 없이 시작합니다. hello@example.com"><rect width="1920" height="1080" fill="#0E3B2E"/><text x="112" y="420" font-size="230" font-weight="300" fill="#FFFFFF" letter-spacing="-8.1">한 달만</text><text x="116" y="665" font-size="170" font-weight="700" fill="#FFFFFF" letter-spacing="-6.0">함께해 보시겠어요?</text><line x1="120" y1="800" x2="1800" y2="800" stroke="#BFF0D4" stroke-width="3"/><text x="120" y="940" font-size="60" font-weight="300" fill="#BFF0D4" letter-spacing="-1.2">설치비 없이 시작합니다.</text><text x="1800" y="940" font-size="58" font-weight="500" fill="#BFF0D4" letter-spacing="-1.2" text-anchor="end">hello@example.com</text></svg></li></ol></article>
+  <p class="example">문서에 나오는 이름과 수치, 가격, 연락처는 모두 예시입니다.</p>
+</section>
+
+<section class="family" id="family">
+  <h2 class="sr">아홉 굵기 견본</h2>
+  <div class="try">
+    <label for="say">미리 써 보기</label>
+    <input id="say" type="text" value="폰트만 써도 디자인이 됩니다" maxlength="40" autocomplete="off" spellcheck="false">
+    <p id="miss" aria-live="polite">여기에 적으면 아홉 굵기가 함께 바뀝니다.</p>
+  </div>
+  <ul class="specs"><li><h3>폰트픽산스 Thin 100</h3><div class="s" style="font-weight:100"><div class="typed">폰트만 써도 디자인이 됩니다</div><div>FontPickSans 2026</div></div></li><li><h3>폰트픽산스 ExtraLight 200</h3><div class="s" style="font-weight:200"><div class="typed">폰트만 써도 디자인이 됩니다</div><div>FontPickSans 2026</div></div></li><li><h3>폰트픽산스 Light 300</h3><div class="s" style="font-weight:300"><div class="typed">폰트만 써도 디자인이 됩니다</div><div>FontPickSans 2026</div></div></li><li><h3>폰트픽산스 Regular 400</h3><div class="s" style="font-weight:400"><div class="typed">폰트만 써도 디자인이 됩니다</div><div>FontPickSans 2026</div></div></li><li><h3>폰트픽산스 Medium 500</h3><div class="s" style="font-weight:500"><div class="typed">폰트만 써도 디자인이 됩니다</div><div>FontPickSans 2026</div></div></li><li><h3>폰트픽산스 SemiBold 600</h3><div class="s" style="font-weight:600"><div class="typed">폰트만 써도 디자인이 됩니다</div><div>FontPickSans 2026</div></div></li><li><h3>폰트픽산스 Bold 700</h3><div class="s" style="font-weight:700"><div class="typed">폰트만 써도 디자인이 됩니다</div><div>FontPickSans 2026</div></div></li><li><h3>폰트픽산스 ExtraBold 800</h3><div class="s" style="font-weight:800"><div class="typed">폰트만 써도 디자인이 됩니다</div><div>FontPickSans 2026</div></div></li><li><h3>폰트픽산스 Black 900</h3><div class="s" style="font-weight:900"><div class="typed">폰트만 써도 디자인이 됩니다</div><div>FontPickSans 2026</div></div></li></ul>
+  <span class="tag">(굵기)</span>
+</section>
+
+<section class="features" id="features">
+  <h2 class="sr">특징</h2>
+
+  <article class="feat">
+    <div class="what">
+      <h3>글꼴을 파일에 담아<br>그대로 보냅니다</h3>
+      <p>글꼴 포함 저장을 막지 않는 설정입니다. TTF를 설치해 쓰고, 받는 사람이 고칠 파일이면 ‘모든 문자 포함’을 고르세요.</p>
+    </div>
+    <div class="stagebox">
+      <div class="dialog" role="img" aria-label="파워포인트 저장 옵션에서 파일의 글꼴 포함과 모든 문자 포함을 고른 모습">
+        <div class="t">파워포인트 → 옵션 → 저장</div>
+        <ul>
+          <li><span class="chk on"><svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3.2L13 4.6"/></svg></span>파일의 글꼴 포함</li>
+          <li class="sub"><span class="rad"></span>사용되는 문자만 포함</li>
+          <li class="sub"><span class="rad on"></span>모든 문자 포함</li>
+        </ul>
+      </div>
+      <div class="warn">보내기 전에, 폰트가 없는 PC에서 한 번 열어 확인하세요.</div>
+    </div>
+  </article>
+
+  <article class="feat">
+    <div class="what">
+      <h3>글자가 도형<br>한가운데에 옵니다</h3>
+      <p>한글의 세로 가운데가 글줄의 가운데와 맞습니다. 도형에 넣고 가운데 정렬하면 위아래가 고르게 남습니다.</p>
+      <p class="note">위아래 여백을 따로 밀지 않고 가운데 정렬만 했습니다.</p>
+    </div>
+    <div class="stagebox"><div class="shapes"><div>다음 분기 핵심 과제</div><div>폰트픽산스</div></div></div>
+  </article>
+
+  <article class="feat">
+    <div class="what">
+      <h3>ㅇ·ㅎ이 세로획과<br>나란히 섭니다</h3>
+      <p>타원이던 동그라미를 옆선이 곧은 꼴로 다시 그렸습니다. 네모난 글자 틀이 고르게 보입니다.</p>
+    </div>
+    <div class="stagebox"><div class="pair"><figure class="before"><svg viewBox="13 -762 1611 821" role="img" aria-label="원본의 아하" fill="#000"><path transform="translate(0,0) scale(1,-1)" d="M700 325V-34H592V734H700V435H796V325ZM491 359Q491 179 432.0 88.5Q373 -2 270 -2Q168 -2 108.5 88.5Q49 179 49 359Q49 539 108.5 629.5Q168 720 270 720Q373 720 432.0 629.5Q491 539 491 359ZM383 359Q383 492 352.5 553.5Q322 615 270 615Q218 615 187.0 553.5Q156 492 156 359Q156 227 187.0 165.0Q218 103 270 103Q322 103 352.5 164.5Q383 226 383 359Z"/><path transform="translate(792,0) scale(1,-1)" d="M519 626V521H46V626H227V737H338V626ZM700 325V-34H592V734H700V435H796V325ZM489 235Q489 167 463.0 113.0Q437 59 390.0 29.0Q343 -1 282 -1Q221 -1 174.0 29.0Q127 59 101.0 113.0Q75 167 75 235Q75 303 101.0 357.0Q127 411 174.0 441.5Q221 472 282 472Q343 472 390.0 441.5Q437 411 463.0 357.0Q489 303 489 235ZM385 235Q385 298 356.5 335.5Q328 373 282 373Q236 373 207.5 335.5Q179 298 179 235Q179 173 208.0 135.0Q237 97 282 97Q327 97 356.0 135.0Q385 173 385 235Z"/></svg><figcaption>원본 Paperlogy</figcaption></figure><figure class="after"><svg viewBox="31 -762 1611 821" role="img" aria-label="폰트픽산스의 아하" fill="#12318B"><path transform="translate(0,0) scale(1,-1)" d="M253 -24Q165 -22 109 47Q52 116 51 223V495Q52 603 109 671Q165 740 253 742H268Q357 740 413 671Q469 603 471 495V223Q469 116 413 47Q357 -22 268 -24ZM253 83H268Q309 84 335 123Q360 162 361 223V495Q360 556 335 595Q309 634 268 636H253Q212 634 187 595Q161 556 160 495V223Q161 162 187 123Q212 84 253 83ZM715 325V-39H604V739H715V436H813V325Z"/><path transform="translate(809,0) scale(1,-1)" d="M280 -6Q192 -3 135 63Q79 129 77 234Q79 339 135 405Q192 471 280 474H296Q385 471 441 405Q498 339 499 234Q498 129 441 63Q385 -3 296 -6ZM715 325V-39H604V739H715V436H813V325ZM530 630V523H48V630H232V742H345V630ZM280 94H296Q339 95 366 134Q392 173 393 234Q392 295 366 334Q339 373 296 374H280Q238 373 211 334Q184 295 183 234Q184 173 211 134Q238 95 280 94Z"/></svg><figcaption>폰트픽산스</figcaption></figure></div></div>
+  </article>
+
+  <article class="feat">
+    <div class="what">
+      <h3>W의 가운데도<br>끝까지 올라옵니다</h3>
+      <p>대문자 W의 가운데 꼭짓점을 대문자 높이까지 올렸습니다. 영문 제목의 윗줄이 한 줄로 맞습니다.</p>
+      <p class="note">원본 Rubik을 같은 대문자 높이로 맞춰 비교했습니다.</p>
+    </div>
+    <div class="stagebox"><div class="rows"><figure class="before"><figcaption>원본 Rubik</figcaption><svg viewBox="27 -754 2243 799" role="img" aria-label="원본 Rubik 의 WOW: W 가운데가 낮다"><g fill="#000" transform="scale(1.01286)"><path transform="translate(0,0) scale(1,-1)" d="M212.11773681640625 0Q199.68267822265625 0 192.88357543945312 5.88067626953125Q186.08447265625 11.7613525390625 183.13885498046875 24.7613525390625L48.5860595703125 668.3806762695312Q47.64044189453125 672.217529296875 47.167633056640625 675.5543823242188Q46.69482421875 678.8912353515625 46.69482421875 679.8912353515625Q46.69482421875 687.9456176757812 52.722015380859375 693.9728088378906Q58.74920654296875 700 66.8035888671875 700H96.77667236328125Q116.53802490234375 700 119.53802490234375 684.347412109375L232.0242919921875 130.009521484375L351.51055908203125 521.6737060546875Q354.4561767578125 530.56494140625 361.9289855957031 537.782470703125Q369.40179443359375 545 382.6737060546875 545H409.0242919921875Q423.2418212890625 545 430.2418212890625 537.782470703125Q437.2418212890625 530.56494140625 440.18743896484375 521.6737060546875L559.6737060546875 130.06390380859375L672.1599731445312 684.347412109375Q675.1599731445312 700 694.9213256835938 700H724.8944091796875Q732.9487915039062 700 738.9759826660156 693.9728088378906Q745.003173828125 687.9456176757812 745.003173828125 679.8912353515625Q745.003173828125 678.8912353515625 744.5303649902344 675.5543823242188Q744.0575561523438 672.217529296875 743.1119384765625 668.3806762695312L608.5591430664062 24.7613525390625Q605.6679077148438 11.7613525390625 598.8416137695312 5.88067626953125Q592.0153198242188 0 579.5802612304688 0H557.6193237304688Q545.1842651367188 0 537.5755004882812 6.244720458984375Q529.9667358398438 12.48944091796875 526.0755004882812 24.16314697265625L395.8489990234375 434.3621826171875L265.62249755859375 24.16314697265625Q261.73126220703125 12.48944091796875 254.12249755859375 6.244720458984375Q246.51373291015625 0 234.07867431640625 0Z"/><path transform="translate(792,0) scale(1,-1)" d="M333.17529296875 -10Q249.35955810546875 -10 190.51663208007812 19.527191162109375Q131.6737060546875 49.05438232421875 100.04830932617188 110.5Q68.42291259765625 171.94561767578125 65.3685302734375 265.6737060546875Q64.3685302734375 310.4561767578125 64.3685302734375 349.83685302734375Q64.3685302734375 389.217529296875 65.3685302734375 434.1087646484375Q68.42291259765625 526.8368530273438 101.912353515625 588.3096618652344Q135.40179443359375 649.782470703125 194.74472045898438 679.8912353515625Q254.087646484375 710 333.17529296875 710Q412.262939453125 710 471.6058654785156 679.8912353515625Q530.9487915039062 649.782470703125 564.938232421875 588.3096618652344Q598.9276733398438 526.8368530273438 600.9820556640625 434.1087646484375Q602.9820556640625 389.217529296875 602.9820556640625 349.83685302734375Q602.9820556640625 310.4561767578125 600.9820556640625 265.6737060546875Q598.873291015625 171.94561767578125 566.7750854492188 110.5Q534.6768798828125 49.05438232421875 475.8339538574219 19.527191162109375Q416.99102783203125 -10 333.17529296875 -10ZM333.17529296875 57.34161376953125Q416.29302978515625 57.34161376953125 469.8624572753906 107.57418823242188Q523.431884765625 157.8067626953125 527.2687377929688 270.72808837890625Q529.2687377929688 315.61932373046875 529.2687377929688 350.05438232421875Q529.2687377929688 384.48944091796875 527.2687377929688 429.27191162109375Q525.3231201171875 504.55279541015625 499.74761962890625 551.866943359375Q474.172119140625 599.1810913085938 431.2220153808594 620.9197387695312Q388.27191162109375 642.6583862304688 333.17529296875 642.6583862304688Q279.07867431640625 642.6583862304688 236.10137939453125 620.9197387695312Q193.12408447265625 599.1810913085938 167.548583984375 551.866943359375Q141.97308349609375 504.55279541015625 139.08184814453125 429.27191162109375Q138.08184814453125 384.48944091796875 138.08184814453125 350.05438232421875Q138.08184814453125 315.61932373046875 139.08184814453125 270.72808837890625Q142.97308349609375 157.8067626953125 196.98812866210938 107.57418823242188Q251.003173828125 57.34161376953125 333.17529296875 57.34161376953125Z"/><path transform="translate(1458,0) scale(1,-1)" d="M212.11773681640625 0Q199.68267822265625 0 192.88357543945312 5.88067626953125Q186.08447265625 11.7613525390625 183.13885498046875 24.7613525390625L48.5860595703125 668.3806762695312Q47.64044189453125 672.217529296875 47.167633056640625 675.5543823242188Q46.69482421875 678.8912353515625 46.69482421875 679.8912353515625Q46.69482421875 687.9456176757812 52.722015380859375 693.9728088378906Q58.74920654296875 700 66.8035888671875 700H96.77667236328125Q116.53802490234375 700 119.53802490234375 684.347412109375L232.0242919921875 130.009521484375L351.51055908203125 521.6737060546875Q354.4561767578125 530.56494140625 361.9289855957031 537.782470703125Q369.40179443359375 545 382.6737060546875 545H409.0242919921875Q423.2418212890625 545 430.2418212890625 537.782470703125Q437.2418212890625 530.56494140625 440.18743896484375 521.6737060546875L559.6737060546875 130.06390380859375L672.1599731445312 684.347412109375Q675.1599731445312 700 694.9213256835938 700H724.8944091796875Q732.9487915039062 700 738.9759826660156 693.9728088378906Q745.003173828125 687.9456176757812 745.003173828125 679.8912353515625Q745.003173828125 678.8912353515625 744.5303649902344 675.5543823242188Q744.0575561523438 672.217529296875 743.1119384765625 668.3806762695312L608.5591430664062 24.7613525390625Q605.6679077148438 11.7613525390625 598.8416137695312 5.88067626953125Q592.0153198242188 0 579.5802612304688 0H557.6193237304688Q545.1842651367188 0 537.5755004882812 6.244720458984375Q529.9667358398438 12.48944091796875 526.0755004882812 24.16314697265625L395.8489990234375 434.3621826171875L265.62249755859375 24.16314697265625Q261.73126220703125 12.48944091796875 254.12249755859375 6.244720458984375Q246.51373291015625 0 234.07867431640625 0Z"/></g><line x1="27" x2="2270" y1="-709" y2="-709" stroke="#6D8BEA" stroke-width="7" stroke-dasharray="24 18"/></svg></figure><figure class="after"><figcaption>폰트픽산스</figcaption><svg viewBox="18 -754 2243 799" role="img" aria-label="폰트픽산스의 WOW: W 가운데가 끝까지 올라온다"><g fill="#12318B" transform="scale(1.00000)"><path transform="translate(0,0) scale(1,-1)" d="M192 0Q184 0 178 1Q174 3 171 6Q164 12 162 25L40 677Q39 681 39 684Q38 688 38 689Q38 697 44 703Q47 706 50 708Q54 710 60 710H88Q95 710 99 708Q103 707 106 705Q111 701 112 693L211 149L357 685Q360 695 366 702Q370 706 375 707Q380 710 389 710H413Q422 710 428 707Q433 706 436 702Q442 695 445 685L591 149L690 693Q691 701 696 705Q699 707 703 708Q707 710 714 710H742Q748 710 752 708Q755 706 758 703Q764 697 764 689Q764 688 763 684Q763 681 762 677L640 25Q638 12 631 6Q628 3 624 1Q618 0 610 0H590Q582 0 576 1Q572 3 568 6Q561 13 558 24L401 577L244 24Q241 13 234 6Q230 3 226 1Q220 0 212 0Z"/><path transform="translate(802,0) scale(1,-1)" d="M338 -10Q253 -10 193 20Q133 50 101 112Q69 174 66 269Q65 314 65 354Q65 394 66 440Q69 534 103 596Q137 658 197 689Q257 719 338 719Q418 719 478 689Q538 658 572 596Q607 534 609 440Q611 394 611 354Q611 314 609 269Q607 174 574 112Q542 50 482 20Q422 -10 338 -10ZM338 58Q422 58 476 109Q530 160 534 274Q536 320 536 355Q536 389 534 435Q532 511 506 559Q480 607 437 629Q393 651 338 651Q283 651 239 629Q196 607 170 559Q144 511 141 435Q140 389 140 355Q140 320 141 274Q145 160 200 109Q254 58 338 58Z"/><path transform="translate(1477,0) scale(1,-1)" d="M192 0Q184 0 178 1Q174 3 171 6Q164 12 162 25L40 677Q39 681 39 684Q38 688 38 689Q38 697 44 703Q47 706 50 708Q54 710 60 710H88Q95 710 99 708Q103 707 106 705Q111 701 112 693L211 149L357 685Q360 695 366 702Q370 706 375 707Q380 710 389 710H413Q422 710 428 707Q433 706 436 702Q442 695 445 685L591 149L690 693Q691 701 696 705Q699 707 703 708Q707 710 714 710H742Q748 710 752 708Q755 706 758 703Q764 697 764 689Q764 688 763 684Q763 681 762 677L640 25Q638 12 631 6Q628 3 624 1Q618 0 610 0H590Q582 0 576 1Q572 3 568 6Q561 13 558 24L401 577L244 24Q241 13 234 6Q230 3 226 1Q220 0 212 0Z"/></g><line x1="18" x2="2261" y1="-709" y2="-709" stroke="#6D8BEA" stroke-width="7" stroke-dasharray="24 18"/></svg></figure></div></div>
+  </article>
+
+  <article class="feat">
+    <div class="what">
+      <h3>원화는<br>₩ 키 하나면 됩니다</h3>
+      <p>키보드의 ₩ 키를 누르면 바로 원화 기호가 나옵니다. 가격이 자주 나오는 자료와 안내문에 편합니다.</p>
+      <p class="note">대신 역슬래시 자리도 ₩로 보입니다.</p>
+    </div>
+    <div class="stagebox"><div class="won"><div class="key" aria-label="원화 키">₩</div><div class="price">₩42,000</div></div></div>
+  </article>
+
+  <article class="feat">
+    <div class="what">
+      <h3>굵기 두 개면<br>한 장이 됩니다</h3>
+      <p>제목은 ExtraBold, 본문은 Light. 도형도 효과도 없이 읽는 순서가 정해집니다.</p>
+      <p class="note">메뉴와 가격은 예시입니다.</p>
+    </div>
+    <div class="stagebox"><div class="slide"><b>겨울 신메뉴 안내</b><span>고소한 밤 라떼와 단호박 스콘을<br>이번 주말부터 만나 보세요.<br>12월 12일까지 라떼 한 잔 ₩5,500</span></div></div>
+  </article>
+
+  <article class="feat">
+    <div class="what">
+      <h3>굵기 하나가<br>1MB가 안 됩니다</h3>
+      <p>자주 쓰는 한글 2,780자를 담았습니다. 글꼴을 담아 보내거나 웹에 올릴 때 부담이 적습니다.</p>
+    </div>
+    <div class="stagebox"><div class="sizes"><div>TTF 하나<b><small>약</small>0.6MB</b></div><div>OTF 하나<b><small>약</small>0.43MB</b></div></div></div>
+  </article>
+  <span class="tag">(특징)</span>
+</section>
+
+<section class="license" id="license">
+  <h2 class="big"><span><b>폰트픽산스</b>는</span><span class="in">상업용으로 써도 되는</span><span><b>무료 폰트</b>입니다.</span></h2>
+  <p class="lead">SIL 오픈 폰트 라이선스(OFL) 1.1로 배포합니다. 개인과 회사 누구나 쓰고, 고치고, 다시 나눌 수 있습니다.</p>
+  <div class="rights">
+    <div>
+      <h3>할 수 있는 것</h3>
+      <ul>
+        <li>인쇄물, 포스터, 책, 포장지와 상품</li>
+        <li>웹사이트, 앱, 영상, 발표 자료, 로고</li>
+        <li>문서·프로그램에 담아 배포</li>
+        <li>고쳐서 다시 배포 (같은 OFL, 저작권 고지와 OFL.txt 함께)</li>
+      </ul>
+    </div>
+    <div>
+      <h3>할 수 없는 것</h3>
+      <ul>
+        <li>폰트 파일만 따로 돈을 받고 팔기</li>
+        <li>다른 라이선스로 바꿔 배포하기</li>
+      </ul>
+    </div>
+  </div>
+  <a class="more" href="https://openfontlicense.org/" target="_blank" rel="noopener">라이선스 원문 보기</a>
+  <span class="tag">(라이선스)</span>
+</section>
+
+<section class="info" id="info">
+  <div class="why">
+    <h2 class="big"><span>안녕하세요.</span><span><b>와이즈폰트</b>입니다.</span></h2>
+    <div class="words">
+      <p>디자인을 배우지 않은 사람도 발표 자료를 만들고, 안내문을 쓰고, 화면을 채웁니다. 그때마다 무언가를 더 얹어야 할 것 같은 마음이 듭니다.</p>
+      <p>저희는 글자를 놓는 것만으로 ‘다 됐다’는 느낌이 드는 폰트를 만들고 싶었습니다. 그래서 눈에 걸리는 획을 반듯하게 펴고, 한글과 영문의 키와 굵기를 맞추고, 아홉 굵기를 갖췄습니다.</p>
+      <p>잘 만들어 공개해 준 두 오픈 폰트가 있어서 할 수 있었습니다. 편하게 써 주세요.</p>
+    </div>
+  </div>
+  <table>
+    <tbody>
+      <tr><th scope="row">한글 폰트명</th><td>폰트픽산스</td></tr>
+      <tr><th scope="row">영문 폰트명</th><td>FontPickSans</td></tr>
+      <tr><th scope="row">형식</th><td>TTF, OTF</td></tr>
+      <tr><th scope="row">굵기</th><td>9종, Thin 100부터 Black 900까지</td></tr>
+      <tr><th scope="row">글자</th><td>3,332자 (한글 2,780자와 낱자, 영문, 숫자, 문장부호, 특수문자)</td></tr>
+      <tr><th scope="row">라이선스</th><td>SIL Open Font License 1.1</td></tr>
+      <tr><th scope="row">처음 배포</th><td>2026년 12월 3일</td></tr>
+      <tr><th scope="row">크레딧</th><td>
+        <span class="k">손질</span>와이즈폰트 (WISEFONT)
+        <span class="k">한글 바탕</span>Paperlogy 1.000. Copyright 2024 The PAPERLOGY Authors, Copyright (c) 2024 PT&amp;, redesigned by Lee Juim
+        <span class="k">영문 바탕</span>Rubik. Copyright 2015 The Rubik Project Authors
+      </td></tr>
+      <tr><th scope="row">최신 버전</th><td>1.002</td></tr>
+      <tr><th scope="row">업데이트 내역</th><td class="ver">
+        <p><b>1.002, 2026년 12월 4일</b>굵은 굵기의 드문 글자 33자에 남아 있던 ㅇ·ㅎ을 곧은 꼴로 고쳤습니다.</p>
+        <p><b>1.001, 2026년 12월 3일</b>굵은 굵기에 타원이나 반쯤 바뀐 모양으로 남은 ㅇ·ㅎ을 고쳤습니다.</p>
+        <p><b>1.000, 2026년 12월 3일</b>처음 내놓았습니다.</p>
+      </td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="notes">
+  <h2>쓰기 전에 알아 두세요</h2>
+  <ul>
+    <li><b>역슬래시도 ₩로 보입니다</b>파일 경로나 코드를 적는 자리에서는 다른 폰트를 쓰세요.</li>
+    <li><b>드문 한글은 다른 폰트로 바뀝니다</b>2,780자에 들지 않는 글자(예: 펲)가 그렇습니다. 한자는 들어 있지 않습니다.</li>
+    <li><b>화면용 힌팅이 없습니다</b>아주 작은 크기에서는 흐리게 보일 수 있습니다.</li>
+    <li><b>숫자 폭이 서로 다릅니다</b>표에서 자릿수가 세로로 딱 맞지는 않습니다.</li>
+    <li><b>아래로 긴 글자는 줄을 조금 넘습니다</b>g, j, y나 괄호가 있는 글 상자가 빠듯하면 줄 간격을 넓혀 주세요.</li>
+    <li><b>설치는 TTF와 OTF 중 하나만</b>글자 모양과 폰트 이름이 같습니다.</li>
+  </ul>
+  <span class="tag">(알아 둘 점)</span>
+</section>
+</main>
+
+<footer id="download">
+  <div class="foot">
+    <ul class="acts">
+      <!--FFPS_AGAIN-->
+      <li><a href="{{FFPS_DOWNLOAD}}" rel="nofollow">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11M7 10l5 5 5-5M4 16v4h16v-4"/></svg>
+        <div><b>무료 내려받기</b><span>v1.002, TTF와 OTF 아홉 굵기, ZIP 약 5MB</span></div></a></li>
+      <li><a href="/font/1026">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+        <div><b>폰트픽에서 보기</b><span>굵기별 미리보기와 어울리는 폰트 조합</span></div></a></li>
+    </ul>
+    <div class="links">
+      <ul>
+        <li><a href="/">폰트픽 홈</a></li>
+        <li><a href="/text-design">폰트픽 텍스트 디자인</a></li>
+        <li><a href="/use/original">폰트픽 오리지널</a></li>
+        <li><a href="/privacy.html">개인정보처리방침</a></li>
+      </ul>
+      <p class="copy">© 2026 WISEFONT</p>
+    </div>
+  </div>
+  <div class="end"><div class="mark"><svg viewBox="26 -744 3999 795" preserveAspectRatio="xMidYMax meet" role="img" aria-label="폰트픽산스" fill="currentColor"><path transform="translate(0,0) scale(1,-1)" d="M782 204H26V345H321V386H63V521H171V607H71V742H738V607H637V521H745V386H487V345H782ZM749 100V-42H67V179H236V100ZM472 521V607H337V521Z"/><path transform="translate(809,0) scale(1,-1)" d="M65 197V724H744V573H230V532H731V390H230V349H751V197ZM782 -15H26V143H782Z"/><path transform="translate(1618,0) scale(1,-1)" d="M35 288V429H98V592H42V733H539V592H482V429H561V288ZM754 241V-51H585V96H75L76 241ZM754 264H588V739H754ZM325 429V592H255V429Z"/><path transform="translate(2427,0) scale(1,-1)" d="M741 113V-42H65V239H233V113ZM25 266V427Q80 432 123 474Q165 516 189 585Q214 653 215 737L381 727Q381 637 356 557L560 399L461 278L289 420Q238 349 171 308Q104 267 25 266ZM816 433H733V164H568V739H733V601H816Z"/><path transform="translate(3236,0) scale(1,-1)" d="M41 241V405Q114 406 179 448Q244 490 288 567Q332 644 343 744L512 718Q501 631 475 568L789 376L701 236L401 432Q335 342 242 292Q149 242 41 241ZM782 147V-15H26V147Z"/></svg></div></div>
+</footer>
+
+<script>
+(function(){
+  var have=new Set(Array.from(" !\"#$%&'()*+,-./0123456789:;\u003c=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~ ¡¢£¤¥¦§©«¬­®°±µ¶·»¼½¾¿ÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÐÑÒÓÔÕÖ×ØÙÚÛÜÝÞßàáâãäåæçèéêëìíîïðñòóôõö÷øùúûüýþÿĲĳŒœŴŵŶŷŸƒȷ̧̀́̂̃̇̈̊ẀẁẂẃẄẅẞỲỳ‐‒–—―‘’‚“”„†‡•‥…‰′″‹›※⁄⁒₡₣₤₦₧₩₫€₭₮₱₲₴₵₸₹₺₼₽ℓ№™ΩKÅ℮⅓⅔⅛⅜⅝⅞ⅠⅡⅢⅣⅤⅥⅦⅧⅨⅩⅪⅫⅰⅱⅲⅳⅴⅵⅶⅷⅸⅹⅺⅻ←↑→↓↔↕↖↗↘↙∂∅∆∏∑−∕∙√∞∫≈≠≤≥①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳⓪⓫⓬⓭⓮⓯⓰⓱⓲⓳⓴⓿■□▲△▶▷▼▽◀◁◆◇◊○●❶❷❸❹❺❻❼❽❾❿➀➁➂➃➄➅➆➇➈➉➊➋➌➍➎➏➐➑➒➓⟨⟩〈〉《》「」『』【】〔〕ㄱㄲㄳㄴㄵㄶㄷㄸㄹㄺㄻㄼㄽㄾㄿㅀㅁㅂㅃㅄㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣㆍ㉮㉯㉰㉱㉲㉳㉴㉵㉶㉷㉸㉹㉺㉻㎀㎁㎂㎃㎄㎈㎉㎊㎋㎌㎍㎎㎏㎐㎑㎒㎓㎔㎕㎖㎗㎘㎙㎚㎛㎜㎝㎞㎟㎠㎡㎢㎣㎤㎥㎦㎧㎨㎩㎪㎫㎬㎭㎮㎯㎰㎱㎲㎳㎴㎵㎶㎷㎸㎹㎺㎻㎼㎽㎾㎿㏀㏁㏃㏄㏅㏆㏈㏉㏊㏏㏐㏓㏖㏛㏜㏝가각간갇갈갉갊갋감갑값갓갔강갖갗같갚갛개객갠갣갤갬갭갯갰갱갸갹갼걀걋걍걔걘걜걥거걱건걷걸걺검겁겂것겄겅겆겉겊겋게겍겐겔겜겝겟겠겡겨격겪견겯결겷겸겹겻겼경겿곁계곈곌곕곗곘고곡곤곧골곪곬곯곰곱곳공곶곹과곽관괄괆괌괍괏괐광괒괘괜괠괢괩괬괭괴괵괸괼굄굅굇굉교굔굘굠굡굣굥구국군굳굴굵굶굻굼굽굿궁궂궃궈궉권궐궜궝궤궷궸귀귁귄귈귐귑귓귕규균귤귬귭그극근귿글긁긂긇금급긋긍긏긑긓긔긘긩기긱긴긷길긺김깁깃깄깅깆깊까깍깎깐깔깖깜깝깟깠깡깥깨깩깬깯깰깸깹깻깼깽꺄꺅꺆꺌꺍꺠꺤꺼꺽꺾껀껄껌껍껏껐껑껓껕께껙껜껨껫껭껴껸껼꼇꼈꼉꼍꼐꼬꼭꼰꼲꼳꼴꼼꼽꼿꽁꽂꽃꽅꽈꽉꽌꽐꽜꽝꽤꽥꽨꽸꽹꾀꾄꾈꾐꾑꾕꾜꾸꾹꾼꿀꿇꿈꿉꿋꿍꿎꿏꿔꿘꿜꿨꿩꿰꿱꿴꿸뀀뀁뀄뀌뀐뀔뀜뀝뀨뀰뀼끄끅끈끊끌끎끓끔끕끗끙끝끠끤끼끽낀낄낌낍낏낐낑나낙낚난낟날낡낢남납낫났낭낮낯낱낳내낵낸낻낼냄냅냇냈냉냐냑냔냗냘냠냡냣냥냬너넉넋넌넏널넑넒넓넘넙넛넜넝넢넣네넥넨넫넬넴넵넷넸넹넾녀녁년녇녈념녑녔녕녘녜녠녱노녹논놀놁놂놈놉놋농놑높놓놔놘놜놥놨놰뇄뇌뇍뇐뇔뇜뇝뇟뇡뇨뇩뇬뇰뇸뇹뇻뇽누눅눈눋눌눍눔눕눗눙눝눠눴눼뉘뉜뉠뉨뉩뉴뉵뉻뉼늄늅늉느늑는늗늘늙늚늠늡늣능늦늧늪늫늬늰늴늼늿닁니닉닌닏닐닒님닙닛닝닞닠닢다닥닦단닫달닭닮닯닳담답닷닸당닺닻닽닿대댁댄댈댐댑댓댔댕댖댜댠댱더덕덖던덛덜덞덟덤덥덧덩덫덮덯데덱덴델뎀뎁뎃뎄뎅뎌뎐뎔뎠뎡뎨뎬도독돈돋돌돎돐돔돕돗동돛돝돠돤돨돼됏됐되된될됨됩됫됬됭됴두둑둔둗둘둚둠둡둣둥둬뒀뒈뒙뒝뒤뒨뒬뒵뒷뒸뒹듀듄듈듐듕드득든듣들듥듦듧듬듭듯등듸듼딀디딕딘딛딜딤딥딧딨딩딪딫딮따딱딲딴딷딸땀땁땃땄땅땋때땍땐땔땜땝땟땠땡떄떈떔떙떠떡떤떨떪떫떰떱떳떴떵떻떼떽뗀뗄뗌뗍뗏뗐뗑뗘뗬또똑똔똘똠똡똣똥똬똭똰똴뙇뙈뙜뙤뙨뚜뚝뚠뚤뚧뚫뚬뚯뚱뚸뛔뛰뛴뛸뜀뜁뜄뜅뜌뜨뜩뜬뜯뜰뜳뜸뜹뜻뜽뜾띃띄띈띌띔띕띠띡띤띨띰띱띳띵라락란랃랄람랍랏랐랑랒랖랗래랙랜랟랠램랩랫랬랭랰랲랴략랸럅럇량럐럔러럭런럲럳럴럼럽럿렀렁렇레렉렌렐렘렙렛렜렝려력련렫렬렴렵렷렸령례롄롑롓로록론롣롤롬롭롯롱롸롹롼뢍뢔뢨뢰뢴뢸룀룁룃룅료룐룔룝룟룡루룩룬룰룸룹룻룽뤄뤈뤘뤠뤤뤼뤽륀륄륌륏륑류륙륜률륨륩륫륭르륵른를름릅릇릉릊릍릎릏릐릔리릭린릴림립릿맀링맆마막만많맏말맑맒맔맘맙맛맜망맞맟맡맢맣매맥맨맫맬맴맵맷맸맹맺맻맽먀먁먄먈먐먕머먹먼멀멂멈멉멋멌멍멎멓메멕멘멛멜멤멥멧멨멩멫며멱면멷멸몃몄명몇몌몐모목몫몬몯몰몱몲몸몹못몽뫄뫈뫘뫙뫠뫴뫼묀묄묌묍묏묑묘묜묠묩묫무묵묶문묻물묽묾뭄뭅뭇뭉뭍뭏뭐뭔뭘뭡뭣뭤뭥뭬뮈뮊뮌뮐뮙뮛뮤뮨뮬뮴뮷뮹므믁믄믈믐믑믓믕믜믠믭믱미믹민믿밀밂밈밉밋밌밍및밑바박밖밗반받발밝밞밟밣밤밥밧밨방밫밭배백밲밴밷밸뱀뱁뱃뱄뱅뱉뱌뱍뱐뱜뱝뱟뱡버벅번벋벌벎범법벗벘벙벚벝벟베벡벤벧벨벰벱벳벴벵벼벽변별볌볍볏볐병볓볕볘볜보복볶본볻볼볽볾볿봄봅봇봉봐봔봣봤봥봬뵀뵈뵉뵌뵐뵘뵙뵜뵤뵨뵴부북분붇불붉붊붐붑붓붔붕붙붚붜붝붠붤붭붰붴붸뷁뷔뷕뷘뷜뷥뷩뷰뷴뷸븀븁븃븅브븍븐블븕븜븝븟븡븨븩븰븽비빅빈빋빌빎빔빕빗빘빙빚빛빠빡빤빧빨빩빪빰빱빳빴빵빻빼빽빾뺀뺄뺌뺍뺏뺐뺑뺘뺙뺜뺨뻐뻑뻔뻗뻘뻙뻠뻣뻤뻥뻬뻰뼁뼈뼉뼌뼘뼙뼛뼜뼝뽀뽁뽄뽈뽐뽑뽓뽕뾔뾰뾱뿅뿌뿍뿐뿔뿕뿜뿝뿟뿡쀠쀼쁑쁘쁜쁠쁨쁩쁭삐삑삔삘삠삡삣삥사삭삯산삳살삵삶삼삽삿샀상샅샆새색샌샏샐샘샙샛샜생샤샥샨샬샴샵샷샹샾섀섁섄섈섐섕서석섞섟선섣설섦섧섬섭섯섰성섶세섹센섿셀셈셉셋셌셍셑셔셕션셜셤셥셧셨셩셰셱셴셸솀솁솅소속솎손솓솔솖솜솝솟송솥솨솩솬솰솽쇄쇈쇌쇔쇗쇘쇠쇤쇨쇰쇱쇳쇴쇵쇼쇽숀숄숌숍숏숑숖수숙순숟술숨숩숫숭숯숱숲숴쉈쉐쉑쉔쉘쉠쉥쉬쉭쉰쉴쉼쉽쉿슁슈슉슌슐슘슛슝스슥슨슫슬슭슲슴습슷승싀싁시식신싣실싥싫심십싯싰싱싳싶싸싹싻싼싿쌀쌈쌉쌌쌍쌓쌔쌕쌘쌜쌤쌥쌨쌩쌰쌱썅써썩썬썰썲썸썹썼썽쎂쎄쎅쎈쎌쎔쎠쎤쎵쎼쏀쏘쏙쏚쏜쏟쏠쏢쏨쏩쏭쏴쏵쏸쏼쐈쐋쐐쐤쐬쐰쐴쐼쐽쑀쑈쑝쑤쑥쑨쑬쑴쑵쑹쒀쒐쒔쒜쒠쒬쒸쒼쓔쓩쓰쓱쓴쓸쓺쓿씀씁씃씌씐씔씜씨씩씫씬씰씸씹씻씼씽씿아악안앉않앋알앍앎앏앓암압앗았앙앜앝앞애액앤앨앰앱앳앴앵야약얀얄얇얌얍얏얐양얕얗얘얜얠얩얬얭어억언얹얺얻얼얽얾엄업없엇었엉엊엌엎엏에엑엔엘엠엡엣엤엥여역엮연열엶엷염엽엾엿였영옅옆옇예옌옏옐옘옙옛옜옝오옥옦온옫올옭옮옯옰옳옴옵옷옹옻와왁완왈왎왐왑왓왔왕왘왜왝왠왬왭왯왰왱외왹왼욀욈욉욋욌욍요욕욘욜욤욥욧용우욱운욷울욹욺움웁웂웃웅웇워웍원월웜웝웟웠웡웨웩웬웰웸웹웻웽위윅윈윌윔윕윗윘윙유육윤율윰윱윳융윷으윽윾은읃을읇읊음읍읎읏응읒읓읔읕읖읗의읜읠읨읩읫읬읭이익인읻일읽읾잃임입잇있잉잊잌잍잎자작잔잖잗잘잚잠잡잣잤장잦재잭잰잴잼잽잿쟀쟁쟈쟉쟌쟎쟐쟘쟝쟤쟨쟬쟵저적젂전젇절젉젊젋점접젓젔정젖제젝젠젤젬젭젯젱져젹젼졀졂졈졉졋졌졍졔조족존졸졺좀좁좃종좆좇좋좌좍좐좔좝좟좡좦좨좬좼좽죄죅죈죌죔죕죗죙죠죡죤죵주죽준줄줅줆줌줍줏중줘줬줴쥐쥑쥔쥘쥠쥡쥣쥬쥭쥰쥴쥼즁즈즉즌즐즒즘즙즛증즤지직진짇질짊짐집짓짔징짖짗짙짚짜짝짠짢짣짤짧짬짭짯짰짱짲째짹짼쨀쨈쨉쨋쨌쨍쨔쨘쨤쨩쨰쩌쩍쩐쩔쩜쩝쩟쩠쩡쩨쩰쩽쪄쪘쪼쪽쫀쫃쫄쫌쫍쫏쫑쫒쫓쫘쫙쫜쫠쫬쫴쬈쬐쬔쬘쬠쬡쬧쬬쬭쬲쭁쭈쭉쭌쭐쭘쭙쭛쭝쭤쭸쭹쮀쮓쮜쮸쯍쯔쯕쯤쯧쯩찌찍찐찓찔찜찝찟찡찢찦찧차착찬찮찰참찹찻찼창찾찿채책챈챌챔챕챗챘챙챠챤챦챨챰챵처척천철첨첩첫첬청체첵첸첼쳄쳅쳇쳉쳊쳐쳔쳡쳤쳥쳬쳰촁초촉촌촐촘촙촛총촣촤촥촨촬촵촹쵀최쵠쵤쵬쵭쵯쵱쵸춈추축춘출춤춥춧충춰췄췌췍췐췔취췬췰췸췹췻췽츄츅츈츌츔츙츠측츤츨츩츰츱츳층츼치칙친칟칠칡칢침칩칫칬칭칮칰카칵칸칻칼캄캅캇캉캐캑캔캘캠캡캣캤캥캨캬캭캰컁컄커컥컨컫컬컴컵컷컸컹컽케켁켄켈켐켑켓켔켕켘켙켜켠켤켬켭켯켰켱켸코콕콘콛콜콤콥콧콩콰콱콴콸쾀쾃쾅쾌쾡쾨쾰쿄쿈쿠쿡쿤쿨쿰쿱쿳쿵쿼쿽퀀퀄퀌퀑퀘퀜퀠퀭퀴퀵퀸퀼큄큅큇큉큐큔큘큠크큭큰큲클큼큽킁킄킈키킥킨킬킴킵킷킸킹타탁탄탇탈탉탐탑탓탔탕태택탠탤탬탭탯탰탱탸턍턔터턱턴털턺턻텀텁텃텄텅테텍텐텔템텝텟텡텦텨텬텰텻텼톄톈토톡톤톧톨톰톱톳통톺톼퇀퇘퇴퇸퇻툇툉툐툥투툭툰툴툶툼툽툿퉁퉈퉜퉤퉷튀튁튄튈튐튑튕튜튠튤튬튱트특튼튿틀틂틈틉틋틍틑틔틘틜틤틥티틱틴틸팀팁팃팅파팍팎판팑팓팔팖팜팝팟팠팡팤팥패팩팬팯팰팸팹팻팼팽퍄퍅퍝퍼퍽펀펄펌펍펏펐펑펖페펙펜펠펨펩펫펭펴펵편펼폄폅폈평폐폔폘폡폣포폭폰폴폼폽폿퐁퐅퐈퐉퐝푀푄표푠푤푭푯푸푹푼푿풀풂품풉풋풍풔풩퓌퓐퓔퓜퓟퓨퓬퓰퓸퓻퓽프픈플픔픕픗픙픠픵피픽핀필핌핍핏핐핑하학한할핤핥함합핫항핰핳해핵핸핻핼햄햅햇했행햋햏햐햔햣향햬헀허헉헌헐헒헗험헙헛헝헠헡헣헤헥헨헬헴헵헷헸헹헿혀혁현혈혐협혓혔형혜혠혤혭호혹혼홀홅홈홉홋홍홑화확환활홥홧홨황홰홱홴횃횅회획횐횔횝횟횡효횬횰횹횻횽후훅훈훌훍훐훑훓훔훕훗훙훠훤훨훰훵훼훽휀휄휑휘휙휜휠휨휩휫휭휴휵휸휼흄흇흉흐흑흔흖흗흘흙흝흠흡흣흥흩희흰흴흼흽힁히힉힌힐힘힙힛힜힝힣￦🄋🄌"));
+  var input=document.getElementById('say'),miss=document.getElementById('miss');
+  var lines=document.querySelectorAll('.specs .typed');
+  var first=input.value,hint=miss.textContent;
+  function write(){
+    var v=input.value,none=Array.from(new Set(Array.from(v).filter(function(c){return c.trim()&&!have.has(c)})));
+    lines.forEach(function(l){l.textContent=v.trim()?v:first});
+    miss.textContent=none.length?'폰트에 없는 글자라 다른 글꼴로 보입니다: '+none.join(' '):hint;
+  }
+  input.addEventListener('input',write);
+
+  /* 첫 화면의 한 장: 네 문서의 표지가 차례로 (움직임 줄이기면 첫 장 그대로) */
+  var covers=document.querySelectorAll('.thing .s16'),at=0;
+  if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
+    setInterval(function(){
+      if(document.hidden||scrollY>innerHeight)return;
+      covers[at].classList.remove('on');at=(at+1)%covers.length;covers[at].classList.add('on');
+    },2400);
+  }
+
+  /* 휴대폰: 읽어 내려가는 동안에는 머리줄을 접고, 올리면 다시 보인다 (접는 모양은 CSS 가 좁은 화면에만) */
+  var top=document.querySelector('.top'),last=scrollY;
+  addEventListener('scroll',function(){
+    var y=scrollY;
+    if(Math.abs(y-last)<6)return;
+    top.classList.toggle('away',y>last&&y>innerHeight*.6);
+    last=y;
+  },{passive:true});
+})();
+</script>
+</body>
+</html>

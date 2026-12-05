@@ -12,6 +12,7 @@ from ..models import Font, Tag, FontPairing
 from ..auth import require_password_changed
 from ..license_text import full_text
 from ..redistribution import NO_REDISTRIBUTE
+from ..landing import page_of
 from ..schemas import FontCreate, FontUpdate, FontOut, FontReorderRequest
 from ..webfont_check import check_webfont, normalize_css_url
 
@@ -158,6 +159,7 @@ def _to_out(font: Font, paired_ids: set = frozenset(),
         # 재배포를 막아 둔 폰트는 파일이 있어도 없는 것으로 알린다 —
         # 그래야 버튼이 위의 배포처 링크로 간다.
         has_zip=(font.id not in NO_REDISTRIBUTE) and _has_zip(font.id),
+        download_page=page_of(font.id),
         available_weights=_available_weights(font) if with_weights else [],
         file_source=_file_source(font.id),
         file_version=_file_version(font.id, wmt),

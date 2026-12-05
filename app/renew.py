@@ -18,7 +18,8 @@ import os
 ON = True    # 2026-10-30 사용자님 지시로 켬
 
 # 관리자 화면은 일 보는 곳이라 바꾸지 않는다.
-SKIP_PREFIXES = ("/admin",)
+# /fontpicksans 는 제 디자인을 가진 전용 페이지다(2026-12-05) — 덧씌우면 바탕색·글꼴·글자색이 바뀐다.
+SKIP_PREFIXES = ("/admin", "/fontpicksans")
 
 _HEAD = ('<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/'
          'pretendardvariable-dynamic-subset.min.css">\n'
