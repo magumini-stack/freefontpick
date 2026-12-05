@@ -5,8 +5,8 @@
 → "오늘 작업한 거 다 올려야 해".
 
 쓸 곳 5가지(유튜브 썸네일·영상 자막·감성 문구·스티커·굿즈·상세페이지·이벤트) × 추천 꾸밈 7개 + 더 꾸미기.
-그리기는 전부 방문자 브라우저의 캔버스에서 한다. 화면·꾸밈은 시안 폴더의 build.py → publish.py 가 static/text-design.html 로
-갈아 끼운다(이 저장소에서 직접 고치면 다음 publish 때 덮인다).
+그리기는 전부 방문자 브라우저의 캔버스에서 한다. 화면·꾸밈의 정본은 static/text-design.html — 직접 고친다(시안 폴더의
+publish.py 는 11/13 뒤 변경을 지우므로 돌리지 않는다). 12/5 편집기 틀(static/ed-shell.css·js, GIF 만들기와 같이 씀).
 폰트 목록과 쓸 곳마다 '폰트 더보기' 목록은 요청 때 DB 에서 다시 만들어 끼운다(app/text_design_data.py, 2026-10-22 사용자님
 "새 폰트를 올릴 때마다 배포해야 해?" → "서버에서 자동으로") — 새로 등록한 폰트도 배포 없이 바로 들어간다.
 
@@ -14,7 +14,7 @@
          검색에는 안 잡히게(noindex) 돌려준다. ?font=ID 는 페이지 스크립트가 읽어 글씨를 그 폰트로 고정한다.
 
 입구: 머리글 '폰트 도구' 묶음, 메인 기능 입구 6칸(클릭은 track.py 'tdesign'), 상세페이지 제목 줄 단추, 사이트맵(seo.py).
-광고: 저장 단추 아래 칸 — app/header.py AD_SLOTS['text_design'].
+광고: 캔버스 아래 칸(휴대폰은 추천 꾸밈 목록 끝) — app/header.py AD_SLOTS['text_design'].
 """
 import traceback
 from pathlib import Path
@@ -31,7 +31,7 @@ router = APIRouter(tags=["text_design"])
 
 TEMPLATE = Path(__file__).resolve().parent.parent.parent / "static" / "text-design.html"
 
-_AD_BOX = '    <div class="ffp-ad ad" data-ad-key="text_design" data-ad-format="auto"><span class="ffp-ad-lbl">광고</span></div>\n'
+_AD_BOX = '    <div class="ffp-ad ad" data-ad-key="text_design"><span class="ffp-ad-lbl">광고</span></div>\n'
 
 
 @router.get("/text-design", response_class=HTMLResponse)

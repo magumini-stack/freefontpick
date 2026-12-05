@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko">
+<html lang="ko" class="ffp-ed ed-gif">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -520,11 +520,13 @@ select.inp{appearance:none;cursor:pointer}
        width:340px;background:var(--bg-card);border:1px solid var(--border);
        border-radius:var(--radius-md);box-shadow:var(--shadow-hover);padding:13px}
 .fxpop.open{display:flex}
-.fxpop .fxhead{display:flex;align-items:center;gap:8px;margin-bottom:10px}
-.fxpop h4{margin:0;font-size:14px;font-weight:800}
-.fxpop .fxclose{margin-left:auto;border:none;background:transparent;color:var(--text-muted);
-                font-size:19px;line-height:1;padding:1px 6px;border-radius:6px}
-.fxpop .fxclose:hover{background:var(--bg-secondary);color:var(--text-primary)}
+.fxpop{overflow-y:auto;overscroll-behavior:contain}
+.fxpop .fxhead,.bgpop .fxhead{flex:none;display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.fxpop h4,.bgpop h4{margin:0;font-size:14px;font-weight:800}
+.fxpop .fxclose,.bgpop .fxclose{margin-left:auto;border:none;background:transparent;color:var(--text-muted);
+                font-size:19px;line-height:1;padding:1px 6px;border-radius:6px;cursor:pointer}
+.fxpop .fxclose:hover,.bgpop .fxclose:hover{background:var(--bg-secondary);color:var(--text-primary)}
+.bgpop .fxnote{margin-top:8px;font-size:11px;color:var(--text-muted);line-height:1.5}
 /* 내용이 길어 팝오버 안에서 스크롤된다 */
 .fxpop .inkgrp{flex:none}
 .fxpop .fxnote{margin-top:4px;font-size:10.5px;color:var(--text-muted);line-height:1.5;flex:none}
@@ -577,12 +579,58 @@ select.inp{appearance:none;cursor:pointer}
   .toolbar>div:last-child .btn{flex:1}
 }
 </style>
+<link rel="stylesheet" href="/static/ed-shell.css">
+<style>
+/* 편집기 틀(ed-shell.css) 위의 GIF 만들기 몫 (2026-12-05) */
+html.ed-gif .ed .ed-side>.panel,html.ed-gif .ed .ed-side>.props{width:100%;max-height:none;flex:1;min-height:0;overflow-y:auto;border:0}
+html.ed-gif .ed .panel .phead{display:none}                     /* 두 화면은 왼쪽 도구 줄이 가른다 */
+html.ed-gif .ed:not([data-pane="tpl"]):not([data-pane="anim"]) .panel{display:none}
+html.ed-gif .ed[data-pane="tpl"] .props,html.ed-gif .ed[data-pane="anim"] .props{display:none}
+html.ed-gif .ed[data-pane="text"] .props>:not(#txtSec):not(#fontSec):not(#inkSec):not(#advBox){display:none}
+html.ed-gif .ed[data-pane="bg"] .props>:not(#photoSec){display:none}
+html.ed-gif .ed[data-pane="media"] .props>:not(#pgSec):not(#vgSec){display:none}
+html.ed-gif .ed .props>*{flex:none}
+html.ed-gif .ed .panel>*{flex-shrink:0}
+
+html.ed-gif .ed .stage{order:0;position:static;flex:1;min-width:0;min-height:0;border:0;display:flex;flex-direction:column;background:var(--bg-secondary)}
+html.ed-gif .ed .stagebar{flex:none;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+html.ed-gif .ed .stagebar::-webkit-scrollbar{display:none}
+html.ed-gif .ed .stagebar>*{flex:none}
+html.ed-gif .ed .stagebar .seg{flex-wrap:nowrap}
+html.ed-gif .ed .stagebar .modeseg{width:auto}
+html.ed-gif .ed .stagebar .modeseg button{flex:none;white-space:nowrap}
+html.ed-gif .ed .stagebar .chips{flex-wrap:nowrap}
+html.ed-gif .ed .appstrip{flex:none}
+html.ed-gif .ed .canvaswrap{flex:1;min-height:0;position:relative;display:block;padding:0}
+html.ed-gif .ed #cv{position:absolute;inset:0;margin:auto;max-width:calc(100% - 56px);max-height:calc(100% - 48px);width:auto;height:auto}
+html.ed-gif .ed .timeline{flex:none}
+
+@media (max-width:1500px){ html.ed-gif .ed #ratioUse{display:none} }
+@media (max-width:1100px){ html.ed-gif .ed .toolbar .note{display:none} }
+@media (max-width:860px){
+  html.ed-gif .ed .toolbar .crumb svg,html.ed-gif .ed #crumbTpl,html.ed-gif .ed .toolbar .note,html.ed-gif .ed #saveTag{display:none}
+  html.ed-gif .ed .toolbar .crumb h1{font-size:15px;white-space:nowrap}
+  html.ed-gif .ed .toolbar>div:last-child{width:auto;margin-left:auto;flex:none}
+  html.ed-gif .ed .toolbar>div:last-child .btn{flex:none;padding-left:12px;padding-right:12px;white-space:nowrap}
+  html.ed-gif .ed .stagebar{padding:6px 10px;gap:8px}
+  html.ed-gif .ed #zoomLabel,html.ed-gif .ed .vsep{display:none}
+  html.ed-gif .ed #cv{max-width:calc(100% - 20px);max-height:calc(100% - 16px)}
+  html.ed-gif .ed .timeline{padding:6px 10px;gap:3px}
+  html.ed-gif .ed .tlmeta span:not(#mSize){display:none}
+  html.ed-gif .ed .tlmeta #mSize{width:auto;margin:0;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  html.ed-gif .ed .panel,html.ed-gif .ed .props{padding:12px;gap:12px}
+  html.ed-gif .ed .modebar{display:none}
+  html.ed-gif .ed #tplView>.appstrip{flex:none;border-radius:10px}
+}
+@media (max-width:420px){ html.ed-gif .ed .toolbar .crumb h1{font-size:14px} }
+</style>
 </head>
 <body>
 
 <!--FFP_HEADER-->
 
-<div class="toolbar">
+<div class="ed" id="ed" data-pane="tpl">
+<div class="toolbar ed-top">
   <div class="crumb">
     <h1>GIF 생성기</h1>
     <svg class="ic" viewBox="0 0 24 24" style="width:13px;height:13px"><path d="m9 6 6 6-6 6"/></svg>
@@ -599,7 +647,17 @@ select.inp{appearance:none;cursor:pointer}
   </div>
 </div>
 
-<div class="work">
+<div class="work ed-work">
+    <nav class="ed-rail" aria-label="편집 도구">
+      <button type="button" data-pane="tpl" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg><span>템플릿</span></button>
+      <button type="button" data-pane="anim" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 6l10 6-10 6zM3 8h3M2 12h4M3 16h3"/></svg><span>움직임</span></button>
+      <button type="button" data-pane="text" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8V5h14v3M12 5v14M9 19h6"/></svg><span>글자</span></button>
+      <button type="button" data-pane="bg" aria-pressed="false" id="edBg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM4 16l5-5 4 4 2-2 5 5M15.5 9.2h.01"/></svg><span>배경</span></button>
+      <button type="button" data-pane="media" aria-pressed="false" id="edMedia" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h12v12H4zM8 8V4h12v12h-4"/></svg><span>사진</span></button>
+      <button type="button" class="ed-ai" aria-label="AI 추천폰트 열기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11h-8l-4 4v-4H4zM9 10.5h.01M12 10.5h.01M15 10.5h.01"/></svg><span>AI 추천</span></button>
+      <div class="ed-foot"><a href="/privacy.html" target="_blank" rel="noopener">개인정보</a><a href="/policy.html" target="_blank" rel="noopener">이용약관</a></div>
+    </nav>
+  <div class="ed-side">
   <!-- 왼쪽 패널 — 템플릿 고르기 / 움직임 고르기 두 화면을 번갈아 쓴다.
        템플릿을 고르면 곧바로 움직임 화면으로 넘어간다: 템플릿은 한 번 고르면
        끝이지만 움직임은 여러 번 갈아 끼워 보는 값이라, 고른 직후 가장 자주
@@ -639,73 +697,8 @@ select.inp{appearance:none;cursor:pointer}
     </div>
   </div>
 
-  <!-- 캔버스 -->
-  <div class="stage">
-    <div class="stagebar">
-      <div class="seg" id="ratioSeg">
-        <button class="on" data-r="16:9">16:9</button>
-        <button data-r="1:1">1:1</button>
-        <button data-r="4:5">4:5</button>
-        <button data-r="9:16">9:16</button>
-      </div>
-      <span class="psub" id="ratioUse">블로그 · 썸네일</span>
-      <span class="vsep"></span>
-      <div class="chips" id="bgChips">
-        <button class="chip on" data-bg="none">투명</button>
-        <button class="chip" data-bg="color">배경색</button>
-        <button class="chip" data-bg="photo">사진</button>
-        <input type="color" id="bgColorInput" value="#1E3A8A" title="배경색 고르기">
-      </div>
-      <div style="margin-left:auto" class="psub" id="zoomLabel"></div>
-    </div>
-
-    <!-- 움짤공방 앱 띠배너 — 모양·링크 이유는 CSS .appstrip 주석 참고 -->
-    <a class="appstrip" href="https://wisefont.co.kr/download.html?app=umzzal" target="_blank" rel="noopener"
-       aria-label="움짤공방 앱 다운로드 — GIF를 모바일에서 쉽고, 편하게 만들어보세요">
-      <span class="appstrip-msg">GIF를 모바일에서 쉽고, 편하게 만들어보세요</span>
-      <span class="appstrip-app">
-        <img src="/static/apps/umzzal.webp" width="28" height="28" alt="" decoding="async">
-        움짤공방
-      </span>
-      <span class="appstrip-cta">다운로드받기<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></span>
-    </a>
-
-    <div class="canvaswrap">
-      <canvas id="cv" class="checker" width="800" height="450"></canvas>
-    </div>
-
-    <div class="timeline">
-      <div class="tlrow">
-        <button class="btn" id="playBtn" style="width:36px;height:34px;padding:0" aria-label="재생/일시정지">
-          <svg class="ic" id="playIcon" viewBox="0 0 24 24" style="width:16px;height:16px"><path d="M7 5l12 7-12 7z"/></svg>
-        </button>
-        <span class="mono" id="tNow">0.00s</span>
-        <div class="scrub" id="scrub">
-          <div class="scrubfill" id="scrubFill" style="right:100%"></div>
-          <div class="scrubhead" id="scrubHead" style="left:0"></div>
-          <div class="ticks"><span></span><span></span><span></span><span></span><span></span></div>
-        </div>
-        <span class="mono" id="tEnd" style="color:var(--text-muted)">2.50s</span>
-      </div>
-      <div class="tlmeta">
-        <span id="mDur">길이 2.5s</span><span id="mFps">20fps</span><span id="mFrames">50프레임</span>
-        <span style="margin-left:auto;color:var(--accent);font-weight:600" id="mSize">— · 브라우저에서 바로 생성</span>
-      </div>
-    </div>
-  </div>
-
   <!-- 속성 패널 -->
   <div class="props">
-    <!-- 모드 — 두 모드가 시간 설정을 서로 다르게 쓰기 때문에(글자는 애니메이션에서,
-         사진은 장수에서 길이가 나온다) 한 화면에 섞지 않고 탭으로 가른다. -->
-    <div class="modebar">
-      <div class="seg modeseg" id="modeSeg">
-        <button class="on" data-mode="text">텍스트 GIF</button>
-        <button data-mode="photo">사진 GIF</button>
-        <button data-mode="video">영상 GIF</button>
-      </div>
-    </div>
-
     <div id="vgSec" hidden>
       <div class="lbl">영상 · 최대 <span id="vgMax">10</span>초</div>
       <input type="file" id="vgFile" accept="video/*" hidden>
@@ -847,7 +840,70 @@ select.inp{appearance:none;cursor:pointer}
       </div>
     </div>
   </div>
+  </div><!-- /.ed-side -->
+
+  <!-- 캔버스 -->
+  <div class="stage">
+    <div class="stagebar">
+      <div class="seg modeseg" id="modeSeg">
+        <button class="on" data-mode="text">텍스트 GIF</button>
+        <button data-mode="photo">사진 GIF</button>
+        <button data-mode="video">영상 GIF</button>
+      </div>
+      <span class="vsep"></span>
+      <div class="seg" id="ratioSeg">
+        <button class="on" data-r="16:9">16:9</button>
+        <button data-r="1:1">1:1</button>
+        <button data-r="4:5">4:5</button>
+        <button data-r="9:16">9:16</button>
+      </div>
+      <span class="psub" id="ratioUse">블로그 · 썸네일</span>
+      <span class="vsep"></span>
+      <div class="chips" id="bgChips">
+        <button class="chip on" data-bg="none">투명</button>
+        <button class="chip" data-bg="color">배경색</button>
+        <button class="chip" data-bg="photo">사진</button>
+        <input type="color" id="bgColorInput" value="#1E3A8A" title="배경색 고르기">
+      </div>
+      <div style="margin-left:auto" class="psub" id="zoomLabel"></div>
+    </div>
+
+    <!-- 움짤공방 앱 띠배너 — 모양·링크 이유는 CSS .appstrip 주석 참고 -->
+    <a class="appstrip" href="https://wisefont.co.kr/download.html?app=umzzal" target="_blank" rel="noopener"
+       aria-label="움짤공방 앱 다운로드 — GIF를 모바일에서 쉽고, 편하게 만들어보세요">
+      <span class="appstrip-msg">GIF를 모바일에서 쉽고, 편하게 만들어보세요</span>
+      <span class="appstrip-app">
+        <img src="/static/apps/umzzal.webp" width="28" height="28" alt="" decoding="async">
+        움짤공방
+      </span>
+      <span class="appstrip-cta">다운로드받기<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></span>
+    </a>
+
+    <div class="canvaswrap">
+      <canvas id="cv" class="checker" width="800" height="450"></canvas>
+    </div>
+
+    <div class="timeline">
+      <div class="tlrow">
+        <button class="btn" id="playBtn" style="width:36px;height:34px;padding:0" aria-label="재생/일시정지">
+          <svg class="ic" id="playIcon" viewBox="0 0 24 24" style="width:16px;height:16px"><path d="M7 5l12 7-12 7z"/></svg>
+        </button>
+        <span class="mono" id="tNow">0.00s</span>
+        <div class="scrub" id="scrub">
+          <div class="scrubfill" id="scrubFill" style="right:100%"></div>
+          <div class="scrubhead" id="scrubHead" style="left:0"></div>
+          <div class="ticks"><span></span><span></span><span></span><span></span><span></span></div>
+        </div>
+        <span class="mono" id="tEnd" style="color:var(--text-muted)">2.50s</span>
+      </div>
+      <div class="tlmeta">
+        <span id="mDur">길이 2.5s</span><span id="mFps">20fps</span><span id="mFrames">50프레임</span>
+        <span style="margin-left:auto;color:var(--accent);font-weight:600" id="mSize">— · 브라우저에서 바로 생성</span>
+      </div>
+    </div>
+  </div>
 </div>
+</div><!-- /.ed -->
 
 <!-- 진행률 / 저장 안내 -->
 <div class="ov" id="ov">
@@ -1516,6 +1572,14 @@ function placeFxPop(){
   const panel = document.querySelector('.props').getBoundingClientRect();
   const gap = 6;
 
+  /* 휴대폰은 아래 시트 — 캔버스 밑에서 화면 끝까지(패널과 도구 줄을 덮는다) */
+  if(innerWidth <= 860){
+    const y = Math.round(document.querySelector('.stage').getBoundingClientRect().bottom + 4);
+    Object.assign(pop.style, {left:'6px', width:(innerWidth - 12) + 'px', top:y + 'px',
+      maxHeight:Math.max(180, innerHeight - y - 6) + 'px'});
+    return;
+  }
+
   /* 가로: 오른쪽 패널 폭에 맞춘다. 패널보다 넓게 잡으면 캔버스를 덮는데,
      효과를 바꿨을 때 결과가 안 보이면 고르는 의미가 없다. */
   const w = Math.max(212, Math.min(panel.width - 2, innerWidth - 16));
@@ -1537,7 +1601,7 @@ function placeFxPop(){
   const bottom = Math.min(panel.bottom, innerHeight - 4);
   const below = bottom - b.bottom - gap;
   const above = b.top - top - gap;
-  const maxH = Math.max(180, Math.min(430, Math.max(below, above)));
+  const maxH = Math.max(180, Math.min(560, Math.max(below, above)));
   pop.style.maxHeight = maxH + 'px';
 
   const h = Math.min(pop.offsetHeight || maxH, maxH);
@@ -2812,7 +2876,52 @@ async function boot(){
 boot();
 </script>
 
-<!--FFP_FOOTER-->
 
+<script src="/static/ed-shell.js"></script>
+<script>
+/* 편집기 틀 ↔ GIF 편집기 잇기 (2026-12-05). 편집기 코드는 그대로 두고, 그쪽이 바꾸는 속성을 지켜본다. */
+(function(){
+  var E = window.ffpEd; if(!E) return;
+  var $ = function(id){ return document.getElementById(id); };
+  var navTpl = $('navTpl'), navAnim = $('navAnim'), media = $('edMedia'), pg = $('pgSec'), vg = $('vgSec');
+  E.el.addEventListener('ed:pane', function(e){
+    if(e.detail === 'tpl') navTpl.click();
+    if(e.detail === 'anim') navAnim.click();
+  });
+  // 템플릿을 고르면 편집기가 스스로 '움직임' 화면으로 넘긴다 — 도구 줄 표시도 따라간다
+  new MutationObserver(function(){
+    var p = E.pane(); if(p !== 'tpl' && p !== 'anim') return;
+    var now = navAnim.classList.contains('on') ? 'anim' : 'tpl';
+    if(now !== p) E.mark(now);
+  }).observe(navAnim, {attributes:true});
+  // 텍스트 / 사진 / 영상 — 모드에 따라 '배경' 자리와 '사진·영상' 자리를 바꿔 낸다
+  var last = 'text';
+  function mode(){
+    var m = !vg.hidden ? 'video' : !pg.hidden ? 'photo' : 'text';
+    if(m === last) return;
+    last = m;
+    media.hidden = m === 'text';
+    media.querySelector('span').textContent = m === 'video' ? '영상' : '사진';
+    $('edBg').hidden = m !== 'text';
+    if(m !== 'text') E.select('media');
+    else if(E.pane() === 'media') E.select('text');
+  }
+  [pg, vg].forEach(function(el){ new MutationObserver(mode).observe(el, {attributes:true, attributeFilter:['hidden']}); });
+  mode();
+  $('modeSeg').addEventListener('click', function(e){
+    var b = e.target.closest('button[data-mode]');
+    if(b && b.dataset.mode !== 'text') E.select('media');
+  });
+  $('bgChips').addEventListener('click', function(e){
+    var c = e.target.closest('.chip');
+    if(c && c.dataset.bg === 'photo') E.select('bg');
+  });
+  // 휴대폰은 캔버스 자리가 좁아, 움짤공방 띠를 템플릿 목록 맨 위로 옮긴다
+  var strip = document.querySelector('.appstrip'), home = strip.parentNode, next = strip.nextElementSibling;
+  var mq = matchMedia('(max-width:860px)');
+  function place(){ if(mq.matches) $('tplView').prepend(strip); else home.insertBefore(strip, next); }
+  mq.addEventListener('change', place); place();
+})();
+</script>
 </body>
 </html>

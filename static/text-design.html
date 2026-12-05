@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" class="ffp-ed ed-td">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -32,8 +32,9 @@ if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)
 </script>
 <!--
   텍스트 디자인 — /text-design (2026-10-21 사이트에 올림, app/routers/text_design.py).
-  원본은 Desktop\projects\폰트픽\글자이미지_시안\template.html — 거기서 고치고 build.py → publish.py 로
-  이 파일을 갈아 끼운다(이 파일을 직접 고치면 다음 publish 때 덮인다). 추천 꾸밈의 근거는 그 폴더 조사노트.md.
+  **이 파일이 정본이다 — 여기를 직접 고친다.** 처음엔 Desktop\projects\폰트픽\글자이미지_시안 의 template.html → build.py →
+  publish.py 로 만들었지만, 11/13 뒤로 이 파일만 고쳐 왔다(12/5 편집기 틀 포함). publish.py 를 돌리면 그 변경이 모두 사라지니
+  돌리지 말 것. 추천 꾸밈의 근거는 그 폴더 조사노트.md.
   폰트 상세페이지의 '이 폰트로 디자인하기' 모달은 이 페이지를 ?font=ID&embed 로 띄운다(글씨 고정·머리글·광고 없음).
 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -252,18 +253,159 @@ if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)
     .rec .cap span{display:none}
   }
 </style>
+<link rel="stylesheet" href="/static/ed-shell.css">
+<style>
+/* 편집기 틀(ed-shell.css) 위의 텍스트 디자인 몫 (2026-12-05) */
+html.ed-td .ed .ed-h1{margin:0;font-size:18px;font-weight:800;letter-spacing:-.4px;white-space:nowrap}
+html.ed-td .ed .ed-lead{margin:0;min-width:0;font-size:13px;color:var(--text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html.ed-td .ed .ed-top .btns{margin-left:auto;flex:none;flex-wrap:nowrap}
+html.ed-td .ed .ed-top .btn{padding:10px 18px;font-size:14px;line-height:1.2;white-space:nowrap}
+html.ed-td .ed .ed-top .btn.primary{flex:none;min-width:148px}
+html.ed-td .ed .toast{position:fixed;left:50%;top:124px;transform:translateX(-50%);z-index:80;margin:0;min-height:0;width:max-content;max-width:calc(100% - 24px);
+  padding:11px 18px;border-radius:999px;background:#1D1D1F;color:#fff;font-size:13.5px;line-height:1.4;text-align:center}
+html.ed-td .ed .toast:empty{display:none}
+/* PC 는 알림이 위 막대 안(복사·저장 단추 왼쪽)에 자리를 차지한다 — 아무것도 덮지 않는다 */
+@media (min-width:861px){
+  html.ed-td .ed .ed-top .toast{position:static;transform:none;flex:0 1 auto;min-width:0;max-width:none;margin-left:auto;padding:8px 14px;font-size:13px;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  html.ed-td .ed .ed-top .toast:not(:empty)~.btns{margin-left:0}
+}
+
+html.ed-td .ed .ed-side>.recs{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;padding:14px}
+html.ed-td .ed .ed-side .h2{display:block;margin:0 2px 10px}
+html.ed-td .ed .reclist{flex:none;display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin:0;padding:2px;overflow:visible;cursor:auto}
+html.ed-td .ed .reclist .rec{display:block;flex:none;width:auto;min-width:0}
+html.ed-td .ed .reclist .rec .pv{height:92px}
+html.ed-td .ed .rec .pv canvas{max-width:100%;max-height:72px}
+html.ed-td .ed .ed-side>.more{flex:1;min-height:0;overflow-y:auto;border:0;border-radius:0;background:transparent;box-shadow:none}
+html.ed-td .ed .more>summary{display:none}
+html.ed-td .ed .ctl{padding:18px 18px 24px;gap:18px}
+html.ed-td .ed[data-pane="recs"] .more{display:none}
+html.ed-td .ed:not([data-pane="recs"]) .ed-side>.recs{display:none}
+html.ed-td .ed[data-pane="text"] .ctl>:not([data-g="text"]){display:none}
+html.ed-td .ed[data-pane="color"] .ctl>:not([data-g="color"]){display:none}
+html.ed-td .ed[data-pane="fx"] .ctl>:not([data-g="fx"]){display:none}
+
+html.ed-td .ed .pane{position:static;flex:1;min-width:0;min-height:0;display:flex;flex-direction:column;gap:10px;padding:14px 24px 10px;background:var(--bg)}
+html.ed-td .ed .top{flex:none;width:100%;max-width:1000px;margin:0 auto}
+html.ed-td .ed .uses{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 0 10px;padding:1px}
+html.ed-td .ed .uses::-webkit-scrollbar{display:none}
+html.ed-td .ed .use{flex:none;font-size:14px;padding:8px 14px}
+html.ed-td .ed .txt{display:block;font-size:18px;min-height:52px;max-height:92px;padding:11px 16px}
+html.ed-td .ed .stage{flex:1;min-height:0;position:relative;display:block;padding:0;overflow:hidden}
+html.ed-td .ed .stage canvas{position:absolute;inset:0;margin:auto;max-width:calc(100% - 48px);max-height:calc(100% - 40px);width:auto;height:auto}
+html.ed-td .ed .under{flex:none;display:flex;align-items:center;gap:14px}
+html.ed-td .ed .under .bgrow{display:flex;align-items:center;gap:10px}
+html.ed-td .ed .under .bgrow label{margin:0;white-space:nowrap}
+html.ed-td .ed .under .bgrow .seg{width:210px}
+html.ed-td .ed .under .reset{margin-left:auto;align-self:center}
+html.ed-td .ed .note{flex:none;margin:0;font-size:12.5px;line-height:1.5}
+html.ed-td .ed .note .ln{display:inline;margin-right:12px}
+/* 광고 — 저장·복사 단추(위 막대)에서 가장 먼 캔버스 아래. 편집기 높이가 정해져 있어 크기를 여기서 잡는다 */
+html.ed-td .ed .ad{flex:none;align-self:stretch;height:auto;min-height:0;border:0;text-align:center;margin:0}
+html.ed-td .ed .ad .ffp-ad-lbl{margin:0 0 3px}
+html.ed-td .ed .ad ins.adsbygoogle{width:100%;max-width:728px;height:90px;margin:0 auto}
+
+@media (max-width:1180px){ html.ed-td .ed .ed-lead{display:none} }
+@media (max-height:760px) and (min-width:861px){
+  html.ed-td .ed .hint{display:none}
+  html.ed-td .ed .note .ln:first-child{display:none}
+  html.ed-td .ed .pane{gap:8px;padding-top:10px}
+}
+@media (max-width:860px){
+  html.ed-td .ed .ed-lead,html.ed-td .ed .hint,html.ed-td .ed .under{display:none}
+  html.ed-td .ed .ed-h1{font-size:15px}
+  html.ed-td .ed .ed-top .btn{padding:9px 13px}
+  html.ed-td .ed .ed-top .btn.primary{min-width:0}
+  html.ed-td .ed .pane{order:1;gap:6px;padding:8px 10px 6px}
+  html.ed-td .ed .txt{font-size:16px;min-height:44px;max-height:70px;padding:9px 12px}
+  html.ed-td .ed .stage canvas{max-width:calc(100% - 20px);max-height:calc(100% - 16px)}
+  html.ed-td .ed .note{font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  html.ed-td .ed .note .ln:first-child{display:none}
+  html.ed-td .ed .ed-side>.recs{padding:0 10px 12px}
+  html.ed-td .ed .ed-side .h2{display:none}
+  html.ed-td .ed .recs>.uses{position:sticky;top:0;z-index:2;flex:none;margin:0 -10px 6px;padding:8px 10px 6px;background:var(--bg-card)}
+  html.ed-td .ed .reclist{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  html.ed-td .ed .reclist .rec .pv{height:66px;padding:6px 8px}
+  html.ed-td .ed .rec .pv canvas{max-height:52px}
+  html.ed-td .ed .rec .cap span{display:none}
+  html.ed-td .ed .recs>.ad{margin:12px 0 6px}
+  html.ed-td .ed .recs>.ad ins.adsbygoogle{height:100px;max-width:320px}
+  html.ed-td .ed .ctl{padding:14px 14px 18px}
+  html.ed-td .ed .ctl>.bgrow label{display:block}
+}
+html.ed-td.embed .ed .ed-h1,html.ed-td.embed .ed .ed-lead{display:none}
+@media (max-width:860px){ html.ed-td.embed .ed .toast{top:56px} }
+</style>
 </head>
 <body>
 <!--FFP_HEADER-->
 
-<main class="wrap">
-  <div class="intro">
-    <div class="eyebrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7V5h16v2"/><path d="M12 5v14"/><path d="M9 19h6"/></svg> DESIGN</div>
-    <h1 class="hero-title">텍스트 디자인</h1>
-    <p class="lead">쓸 곳만 고르면,<br class="m-br"> 바로 만들어 붙이는 텍스트 디자인 툴</p>
+<main class="wrap ed" id="ed" data-pane="recs">
+  <div class="ed-top">
+    <h1 class="ed-h1">텍스트 디자인</h1>
+    <p class="ed-lead">쓸 곳만 고르면, 바로 만들어 붙이는 텍스트 디자인 툴</p>
+    <p class="toast" id="toast" role="status"></p>
+    <div class="btns">
+      <button class="btn" id="copy">복사</button>
+      <button class="btn primary" id="save">PNG 저장</button>
+    </div>
   </div>
 
-  <div class="work">
+  <div class="work ed-work">
+    <nav class="ed-rail" aria-label="편집 도구">
+      <button type="button" data-pane="recs" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.3 6.2L20 11.5l-5.7 2.3L12 20l-2.3-6.2L4 11.5l5.7-2.3z"/></svg><span>추천 꾸밈</span></button>
+      <button type="button" data-pane="text" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8V5h14v3M12 5v14M9 19h6"/></svg><span>글자</span></button>
+      <button type="button" data-pane="color" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c5 0 9 3.600 9 8 0 2.500-2 4-4.500 4H14c-1.500 0-2 1.600-1 2.600.900 1.100.300 3.400-1.600 3.400A9 9 0 0 1 12 3zM7.500 11h.01M10 7.500h.01M15 7.500h.01"/></svg><span>색</span></button>
+      <button type="button" data-pane="fx" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20L15 9M13 7l4 4M19 3v4M17 5h4M6 4v4M4 6h4"/></svg><span>효과</span></button>
+      <button type="button" class="ed-ai" aria-label="AI 추천폰트 열기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11h-8l-4 4v-4H4zM9 10.5h.01M12 10.5h.01M15 10.5h.01"/></svg><span>AI 추천</span></button>
+      <div class="ed-foot"><a href="/privacy.html" target="_blank" rel="noopener">개인정보</a><a href="/policy.html" target="_blank" rel="noopener">이용약관</a></div>
+    </nav>
+    <div class="ed-side">
+    <div class="recs">
+      <p class="h2">추천 꾸밈 <small>눌러서 바로 적용</small></p>
+      <div class="reclist" id="recs"></div>
+    </div>
+
+    <details class="more" id="more" open>
+      <summary>더 꾸미기</summary>
+      <div class="ctl">
+        <div data-g="text" class="row" id="fontRow"><label>폰트</label>
+          <button class="morebtn" id="fmoreBtn" aria-expanded="false"></button>
+          <div class="fmore" id="fmore" hidden></div>
+        </div>
+        <div data-g="text" class="row"><label>글자 배치</label>
+          <div class="seg" id="align"><button data-a="left">왼쪽</button><button data-a="center">가운데</button><button data-a="right">오른쪽</button></div>
+          <div class="sl"><span>자간</span><input type="range" id="ls" min="-10" max="40" step="1" value="0" aria-label="자간"><output id="lsv">0</output></div>
+          <div class="sl"><span>줄 간격</span><input type="range" id="lh" min="70" max="180" step="5" value="100" aria-label="줄 간격"><output id="lhv">100%</output></div>
+        </div>
+        <div data-g="color" class="row"><label>글자색</label><div class="sw" id="col"></div></div>
+        <div data-g="color" class="row"><label>강조 (자동 · [대괄호]로 직접)</label>
+          <div class="seg" id="hlmode"><button data-m="none">없음</button><button data-m="text">글자색</button><button data-m="marker">형광펜</button><button data-m="half" title="밑줄 형광펜 — 글자 아래쪽만">밑줄</button></div>
+          <div class="sw" id="hcol" style="margin-top:8px"></div>
+        </div>
+        <div data-g="fx" class="row"><label>테두리</label>
+          <div class="seg" id="ow"><button data-w="0">없음</button><button data-w="6">얇게</button><button data-w="10">보통</button><button data-w="16">굵게</button><button data-w="two">두 겹</button></div>
+          <div class="sw" id="ocol" style="margin-top:8px"></div>
+        </div>
+        <div data-g="fx" class="row"><label>그림자</label>
+          <div class="seg" id="sh"><button data-v="none">없음</button><button data-v="faint">은은하게</button><button data-v="soft">부드럽게</button><button data-v="strong">진하게</button><button data-v="glow">빛나게</button></div>
+          <div class="sw" id="gcol" style="margin-top:8px" hidden></div>
+        </div>
+        <div data-g="fx" class="row"><label>글자 뒤 박스</label>
+          <div class="seg" id="box"><button data-b="none">없음</button><button data-b="line">줄 박스</button><button data-b="pill">알약</button><button data-b="circle">동그라미</button></div>
+          <div class="sw" id="bcol" style="margin-top:8px"></div>
+        </div>
+        <div data-g="text" class="row"><label>곡선</label>
+          <div class="seg" id="curve">
+            <button data-c="none" aria-pressed="true">없음</button><button data-c="arch">아치</button><button data-c="smile">아래로</button><button data-c="wave">물결</button>
+          </div>
+          <input type="range" id="amt" min="10" max="100" value="45" aria-label="곡선 정도" hidden>
+        </div>
+      </div>
+    </details>
+    </div><!-- /.ed-side -->
+
     <div class="pane">
     <div class="top">
       <div class="uses" id="uses" role="group" aria-label="쓸 곳"></div>
@@ -273,65 +415,15 @@ if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)
       </div>
     </div>
     <div class="stage" id="stage"></div>
-
-    <div class="act">
-      <div class="btns">
-        <button class="btn primary" id="save">PNG 저장</button>
-        <button class="btn" id="copy">복사</button>
-      </div>
-      <p class="toast" id="toast"></p>
-      <p class="note" id="lic"></p>
-    </div>
-    </div><!-- /.pane -->
-
-    <div class="recs">
-      <p class="h2">추천 꾸밈 <small>눌러서 바로 적용</small></p>
-      <div class="reclist" id="recs"></div>
-    </div>
-
-    <details class="more" id="more">
-      <summary>더 꾸미기</summary>
-      <div class="ctl">
-        <div class="row" id="fontRow"><label>폰트</label>
-          <button class="morebtn" id="fmoreBtn" aria-expanded="false"></button>
-          <div class="fmore" id="fmore" hidden></div>
-        </div>
-        <div class="row"><label>글자 배치</label>
-          <div class="seg" id="align"><button data-a="left">왼쪽</button><button data-a="center">가운데</button><button data-a="right">오른쪽</button></div>
-          <div class="sl"><span>자간</span><input type="range" id="ls" min="-10" max="40" step="1" value="0" aria-label="자간"><output id="lsv">0</output></div>
-          <div class="sl"><span>줄 간격</span><input type="range" id="lh" min="70" max="180" step="5" value="100" aria-label="줄 간격"><output id="lhv">100%</output></div>
-        </div>
-        <div class="row"><label>글자색</label><div class="sw" id="col"></div></div>
-        <div class="row"><label>강조 (자동 · [대괄호]로 직접)</label>
-          <div class="seg" id="hlmode"><button data-m="none">없음</button><button data-m="text">글자색</button><button data-m="marker">형광펜</button><button data-m="half" title="밑줄 형광펜 — 글자 아래쪽만">밑줄</button></div>
-          <div class="sw" id="hcol" style="margin-top:8px"></div>
-        </div>
-        <div class="row"><label>테두리</label>
-          <div class="seg" id="ow"><button data-w="0">없음</button><button data-w="6">얇게</button><button data-w="10">보통</button><button data-w="16">굵게</button><button data-w="two">두 겹</button></div>
-          <div class="sw" id="ocol" style="margin-top:8px"></div>
-        </div>
-        <div class="row"><label>그림자</label>
-          <div class="seg" id="sh"><button data-v="none">없음</button><button data-v="faint">은은하게</button><button data-v="soft">부드럽게</button><button data-v="strong">진하게</button><button data-v="glow">빛나게</button></div>
-          <div class="sw" id="gcol" style="margin-top:8px" hidden></div>
-        </div>
-        <div class="row"><label>글자 뒤 박스</label>
-          <div class="seg" id="box"><button data-b="none">없음</button><button data-b="line">줄 박스</button><button data-b="pill">알약</button><button data-b="circle">동그라미</button></div>
-          <div class="sw" id="bcol" style="margin-top:8px"></div>
-        </div>
-        <div class="row"><label>곡선</label>
-          <div class="seg" id="curve">
-            <button data-c="none" aria-pressed="true">없음</button><button data-c="arch">아치</button><button data-c="smile">아래로</button><button data-c="wave">물결</button>
-          </div>
-          <input type="range" id="amt" min="10" max="100" value="45" aria-label="곡선 정도" hidden>
-        </div>
-        <div class="row"><label>저장 배경</label>
+    <div class="under">
+        <div class="row bgrow" id="bgRow"><label>저장 배경</label>
           <div class="seg" id="bg"><button data-b="" aria-pressed="true">투명</button><button data-b="#FFFFFF">흰색</button><button data-b="#111111">검정</button></div>
         </div>
         <button class="reset" id="reset">추천 꾸밈 그대로 되돌리기</button>
-      </div>
-    </details>
-
-    <div class="ffp-ad ad" data-ad-key="text_design" data-ad-format="auto"><span class="ffp-ad-lbl">광고</span></div>
+    </div>
+    <p class="note" id="lic"></p>
+    <div class="ffp-ad ad" data-ad-key="text_design"><span class="ffp-ad-lbl">광고</span></div>
+    </div><!-- /.pane -->
   </div>
 </main>
 
@@ -1014,14 +1106,29 @@ wire();
 buildUses();
 // 주소 끝 #0~#4 로 쓸 곳을 골라 열 수 있다(예: /text-design#3 → 스티커·굿즈). 없으면 firstUse 가 폰트 모양으로 고른다. PC 에서는 더 꾸미기를 펼쳐 둔다
 const h = location.hash.slice(1).split('-');
-// 11/24 모달(iframe)이 폭 0 일 때 불러오면 여기서 접힌 채 굳었다 — 넓어지는 순간 다시 펼친다(처음부터 넓으면 아래 한 줄이 먼저 펼친다)
-const wideMq = matchMedia('(min-width:861px)');
-if (wideMq.matches) $('more').open = true;
-wideMq.addEventListener('change', e => { if (e.matches) $('more').open = true; });
+// 더 꾸미기는 늘 펼쳐 둔다 — 무엇을 보일지는 왼쪽 도구 줄이 고른다(2026-12-05)
+$('more').open = true;
 pickUse(firstUse(h[0]));
 lateFont(h[0]);   // 페이지를 만든 뒤 등록된 폰트면 사이트에 물어 쓸 곳을 다시 고른다
 })();
 </script>
-<!--FFP_FOOTER-->
+<script src="/static/ed-shell.js"></script>
+<script>
+/* 휴대폰 자리 바꾸기 (2026-12-05) — 쓸 곳은 추천 목록 위로, 저장 배경·되돌리기는 '색' 패널로 */
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var ed = $('ed'), recs = ed.querySelector('.recs'), ctl = ed.querySelector('.ctl'), top = ed.querySelector('.top'), under = ed.querySelector('.under');
+  var uses = $('uses'), bgrow = $('bgRow'), reset = $('reset');
+  var mq = matchMedia('(max-width:860px)');
+  // 광고 칸은 처음 한 번만 옮긴다 — 광고가 들어온 뒤에 옮기면 다시 불린다
+  var ad = ed.querySelector('.ffp-ad');
+  if(ad && mq.matches) recs.appendChild(ad);
+  function place(){
+    if(mq.matches){ recs.insertBefore(uses, recs.firstChild); bgrow.setAttribute('data-g', 'color'); reset.setAttribute('data-g', 'color'); ctl.appendChild(bgrow); ctl.appendChild(reset); }
+    else { top.insertBefore(uses, top.firstChild); under.appendChild(bgrow); under.appendChild(reset); }
+  }
+  mq.addEventListener('change', place); place();
+})();
+</script>
 </body>
 </html>
