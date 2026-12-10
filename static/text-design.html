@@ -288,8 +288,6 @@ html.ed-td .ed[data-pane="fx"] .ctl>:not([data-g="fx"]){display:none}
 
 html.ed-td .ed .pane{position:static;flex:1;min-width:0;min-height:0;display:flex;flex-direction:column;gap:10px;padding:14px 24px 10px;background:var(--bg)}
 html.ed-td .ed .top{flex:none;width:100%;max-width:none;margin:0}   /* 쓸 곳·문구는 캔버스와 같은 왼쪽·오른쪽 끝 */
-/* 12/10 사용자님 "캔버스 가로가 너무 넓어 부담스럽다" — 넓은 화면에서도 가운데 칸(쓸 곳·문구·캔버스·아래 줄)은 880 까지만, 가운데 정렬 */
-@media (min-width:861px){ html.ed-td .ed .pane>:nth-child(n){width:100%;max-width:880px;margin-left:auto;margin-right:auto;box-sizing:border-box} }
 html.ed-td .ed .uses{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 0 10px;padding:1px}
 html.ed-td .ed .uses::-webkit-scrollbar{display:none}
 html.ed-td .ed .use{flex:none;font-size:14px;padding:8px 14px}
@@ -308,11 +306,79 @@ html.ed-td .ed .ad{flex:none;align-self:stretch;height:auto;min-height:0;border:
 html.ed-td .ed .ad .ffp-ad-lbl{margin:0 0 3px}
 html.ed-td .ed .ad ins.adsbygoogle{width:100%;max-width:728px;height:90px;margin:0 auto}
 
+/* ── 12/10 가운데 칸 다시 짬 (사용자님 "캔버스 가로만 줄이면 이상하잖아… 보기좋고 쓰기 편하게", 시안 A안) ──
+   가운데는 회색 책상이고, 그림은 저장될 크기 그대로 판 하나로 올린다(바둑판은 저장 범위에만 → 보이는 그대로가 PNG).
+   PC(상세페이지 모달 포함): 위 띠(쓸 곳 → 그 아래 문구) · 아래 띠(저장 배경 · 안내 · 되돌리기)를 칸 양 끝까지. 휴대폰은 그대로.
+   (B안 '오른쪽 문구 칸'으로 넣었다가 사용자님이 A안 + '문구 입력창을 쓸 곳 아래로'로 바꾸심) */
+html.ed-td .ed{--desk:#ECEDF0}
+:root[data-theme="dark"] html.ed-td .ed,html.ed-td[data-theme="dark"] .ed{--desk:#0E0F11}
+@media (prefers-color-scheme:dark){ html.ed-td:not([data-theme="light"]) .ed{--desk:#0E0F11} }
+html.ed-td .ed .top .lbl{display:none}
+@media (min-width:861px){
+  html.ed-td .ed .pane{padding:0;gap:0;background:var(--desk)}
+  html.ed-td .ed .top{display:flex;flex-direction:column;align-items:stretch;gap:10px;padding:12px 24px 14px;background:var(--bg-card);border-bottom:1px solid var(--border)}
+  html.ed-td .ed .top>.grp{min-width:0}
+  html.ed-td .ed .uses{margin:0}
+  html.ed-td .ed .txt{min-height:52px;max-height:70px;font-size:16px;line-height:1.45;padding:9px 14px;border-radius:10px;
+    background:var(--bg-secondary);border:1px solid transparent;box-shadow:none}
+  html.ed-td .ed .txt:focus{background:var(--bg-card);border-color:var(--accent);outline:none}
+  html.ed-td .ed .hint{display:none}
+  html.ed-td .ed .stage{border:0;border-radius:0;background:none}
+  html.ed-td .ed .stage canvas{max-width:min(calc(100% - 96px),920px);max-height:calc(100% - 72px);border-radius:6px;
+    background-color:var(--chk-a);
+    background-image:linear-gradient(45deg,var(--chk-b) 25%,transparent 25%,transparent 75%,var(--chk-b) 75%),
+                     linear-gradient(45deg,var(--chk-b) 25%,transparent 25%,transparent 75%,var(--chk-b) 75%);
+    background-size:16px 16px;background-position:0 0,8px 8px;
+    box-shadow:0 1px 2px rgba(16,24,40,.06),0 12px 32px -8px rgba(16,24,40,.18)}
+  html.ed-td .ed .stage.dark canvas{--chk-a:#2A2D33;--chk-b:#22252A}
+  html.ed-td .ed .dock{flex:none;display:flex;align-items:center;gap:20px;padding:10px 24px;background:var(--bg-card);border-top:1px solid var(--border)}
+  html.ed-td .ed .dock .under{display:contents}
+  html.ed-td .ed .dock .bgrow{order:1;flex:none}
+  html.ed-td .ed .dock .note{order:2;flex:1;min-width:0;color:var(--text-secondary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  html.ed-td .ed .dock .reset{order:3;flex:none;margin:0;align-self:center}
+  html.ed-td .ed .ad{padding:8px 0 6px}
+  /* 문구 칸 — 왼쪽 패널 맨 위, 어느 도구(추천·글자·색·효과)를 골라도 그대로 보인다 */
+  html.ed-td .ed .ed-side>#txtGrp{flex:none;padding:14px 14px 12px;border-bottom:1px solid var(--border)}
+  html.ed-td .ed .ed-side>#txtGrp .lbl{display:block;margin:0 2px 8px;font-size:14px;font-weight:800;letter-spacing:-.3px;color:var(--text-primary)}
+  html.ed-td .ed .ed-side>#txtGrp .lbl label{font:inherit;color:inherit;margin:0}
+  html.ed-td .ed .top{padding:12px 24px}
+}
+@media (max-width:1240px) and (min-width:861px){
+  html.ed-td .ed .top{padding:10px 18px}
+  html.ed-td .ed .dock{padding:8px 18px;gap:14px}
+}
+/* ── 그림 위에서 바로 고치기 (12/10) ── */
+html.ed-td .ed .stage{cursor:text}
+html.ed-td .ed .stage:focus-visible{outline:2px solid var(--accent);outline-offset:-4px}
+html.ed-td .ed .stage::after{content:attr(data-tip);position:absolute;left:50%;bottom:16px;transform:translate(-50%,4px);padding:6px 12px;border-radius:999px;
+  background:rgba(17,17,17,.78);color:#fff;font:600 12.5px/1.2 var(--ui);letter-spacing:-.2px;white-space:nowrap;pointer-events:none;opacity:0;
+  transition:opacity .16s ease-out,transform .16s ease-out}
+html.ed-td .ed .stage:hover::after,html.ed-td .ed .stage:focus-visible::after{opacity:1;transform:translate(-50%,0)}
+html.ed-td .ed .stage.editing::after{opacity:1;transform:translate(-50%,0)}
+html.ed-td .ed .stage canvas{transition:outline-color .15s ease-out;outline:2px solid transparent;outline-offset:3px}
+html.ed-td .ed .stage:hover canvas{outline-color:color-mix(in srgb,var(--accent) 45%,transparent)}
+html.ed-td .ed .stage.editing canvas{visibility:hidden}
+html.ed-td .ed .inplace-box{display:none}
+html.ed-td .ed .stage.editing .inplace-box{display:block;background-color:var(--chk-a);
+  background-image:linear-gradient(45deg,var(--chk-b) 25%,transparent 25%,transparent 75%,var(--chk-b) 75%),linear-gradient(45deg,var(--chk-b) 25%,transparent 25%,transparent 75%,var(--chk-b) 75%);
+  background-size:16px 16px;background-position:0 0,8px 8px;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  box-shadow:0 0 0 2px var(--accent),0 12px 32px -8px rgba(16,24,40,.22)}
+html.ed-td .ed .inplace-mirror{white-space:pre;paint-order:stroke fill;min-width:1ch;pointer-events:none}
+html.ed-td .ed .inplace-mirror .br{color:var(--text-muted);-webkit-text-stroke:0;opacity:.55}
+html.ed-td .ed .inplace-mirror .ph{color:rgba(120,120,120,.6);-webkit-text-stroke:0}
+/* 진짜 글자 칸은 거울 바로 위에 투명하게 — 글자 자리가 같아 커서·선택이 보이는 글자에 그대로 맞는다 */
+html.ed-td .ed .inplace{position:absolute;inset:0;width:100%;height:100%;box-sizing:border-box;margin:0;padding:inherit;border:0;outline:0;
+  background:transparent;resize:none;overflow:hidden;white-space:pre;font:inherit;letter-spacing:inherit;line-height:inherit;text-align:inherit;
+  color:transparent;-webkit-text-stroke:0;caret-color:var(--accent)}
+html.ed-td .ed .inplace::selection{background:color-mix(in srgb,var(--accent) 28%,transparent);color:transparent}
+/* PC 는 그림 위에서 고치니 왼쪽 문구 칸을 감춘다 — 휴대폰은 그림 위 입력칸 그대로 */
+@media (min-width:861px){ html.ed-td .ed .ed-side>#txtGrp{display:none} }
+@media (max-width:860px){ html.ed-td .ed .stage{cursor:auto} html.ed-td .ed .stage::after{display:none} html.ed-td .ed .stage:hover canvas{outline-color:transparent} }
 @media (max-width:1180px){ html.ed-td .ed .ed-lead{display:none} }
 @media (max-height:760px) and (min-width:861px){
   html.ed-td .ed .hint{display:none}
   html.ed-td .ed .note .ln:first-child{display:none}
-  html.ed-td .ed .pane{gap:8px;padding-top:10px}
+  html.ed-td .ed .top{padding-top:8px;padding-bottom:8px}
 }
 @media (max-width:860px){
   html.ed-td .ed .ed-lead,html.ed-td .ed .hint,html.ed-td .ed .under{display:none}
@@ -502,13 +568,16 @@ html.ed-td.embed .ed .ed-x:hover{background:var(--bg-secondary)}
 
     <div class="pane">
     <div class="top">
-      <div class="uses" id="uses" role="group" aria-label="쓸 곳"></div>
+      <div class="grp" id="usesGrp"><p class="lbl">쓸 곳</p>
+      <div class="uses" id="uses" role="group" aria-label="쓸 곳"></div></div>
+      <div class="grp" id="txtGrp"><p class="lbl"><label for="txt">문구</label></p>
       <div class="txtbox">
         <textarea id="txt" class="txt" rows="1" maxlength="40" aria-label="문구"></textarea>
         <p class="hint" id="hint" hidden>강조할 곳은 자동으로 골라요. 직접 고르려면 [대괄호]로 감싸 주세요.</p>
-      </div>
+      </div></div>
     </div>
     <div class="stage" id="stage"></div>
+    <div class="dock">
     <div class="under">
         <div class="row bgrow" id="bgRow"><label>저장 배경</label>
           <div class="seg" id="bg"><button data-b="" aria-pressed="true">투명</button><button data-b="#FFFFFF">흰색</button><button data-b="#111111">검정</button></div>
@@ -516,6 +585,7 @@ html.ed-td.embed .ed .ed-x:hover{background:var(--bg-secondary)}
         <button class="reset" id="reset">추천 꾸밈 그대로 되돌리기</button>
     </div>
     <p class="note" id="lic"></p>
+    </div>
     <div class="ffp-ad ad" data-ad-key="text_design"><span class="ffp-ad-lbl">광고</span></div>
     </div><!-- /.pane -->
   </div>
@@ -964,7 +1034,10 @@ async function draw(){
   if (my !== tick) return;
   const stage = $('stage');
   stage.classList.toggle('dark', needsDark(st));
-  stage.replaceChildren(render(st, 1, true));
+  // 그림만 갈아 끼운다 — 그림 위 글자 칸(.inplace)은 그대로 둔다
+  const pic = render(st, 1, true), was = stage.querySelector('canvas');
+  if (was) was.replaceWith(pic); else stage.prepend(pic);
+  if (stage.classList.contains('editing')) styleInplace();
   const cardsKey = S.use + '|' + S.text;
   if (cardsKey !== S.cardsKey || !$('recs').querySelector('.pv canvas')) {
     S.cardsKey = cardsKey;
@@ -981,6 +1054,7 @@ async function draw(){
   $('hint').hidden = !(st.hl || st.marker);
   syncControls(st);
   paintTiles();
+  stageTip(st);
 }
 let timer = 0;
 function drawSoon(){ clearTimeout(timer); timer = setTimeout(draw, 90); }
@@ -1151,11 +1225,122 @@ function syncControls(st){
   press($('bg'), 'b', st.bg || '');
 }
 
+/* ── 그림 위에서 바로 고치기 (12/10 사용자님 "문구를 캔버스에서 바로 쓸 수 있게, 클릭하면 커서가 깜박여서") ──
+   그림은 꾸밈이 다 입혀진 캔버스라 그 위 커서 자리를 맞출 수 없다. 누르면 그 자리에 같은 폰트·색·크기의 글자 칸을 띄우고
+   (테두리는 비슷하게, 곡선·박스 안 글자 자리는 반듯하게), 바깥을 누르거나 Esc 면 꾸밈이 입혀진 그림으로 돌아간다. */
+let inplace = null, inBox = null, inMirror = null;
+/* 쓰는 동안의 강조 — 원문 글자마다 강조인지(true)·대괄호인지('br'). 그림과 같은 규칙(layoutText)으로 정한 뒤 원문 자리에 되짚는다
+   (그림 쪽은 대괄호를 빼고, 한 줄이 길면 띄어쓰기에서 줄을 나누며 그 띄어쓰기를 버린다 — 남은 글자는 원문 순서 그대로다) */
+function markFlags(text, st){
+  const raw = Array.from(text), out = raw.map(() => false);
+  const auto = !!(st.hl || st.marker), manual = text.includes('[');
+  let inB = false;
+  if (!auto) return raw.map(ch => manual && (ch === '[' || ch === ']') ? 'br' : false);
+  const laid = [];
+  layoutText(text, auto, st.wrap).forEach(runs => runs.forEach(r => Array.from(r.t).forEach(ch => laid.push([ch, r.hl]))));
+  let j = 0;
+  raw.forEach((ch, i) => {
+    if (ch === '[') { inB = true; out[i] = 'br'; return; }
+    if (ch === ']' && inB) { inB = false; out[i] = 'br'; return; }
+    if (j < laid.length && laid[j][0] === ch) { out[i] = laid[j][1]; j++; }
+  });
+  return out;
+}
+function paintMirror(){
+  if (!inMirror) return;
+  const st = current(), text = inplace.value;
+  if (!text) { inMirror.innerHTML = '<span class="ph">문구를 쓰세요</span>'; return; }
+  const raw = Array.from(text), f = markFlags(text, st);
+  const hlCss = st.marker ? (st.markerHalf ? 'background:linear-gradient(transparent 58%,' + st.marker + ' 58%)' : 'background:' + st.marker)
+    : 'color:' + (st.hl || 'inherit');
+  let html = '', cur = null, buf = '';
+  const flush = () => { if (!buf) return;
+    html += cur === 'br' ? '<span class="br">' + esc(buf) + '</span>' : cur ? '<span style="' + hlCss + '">' + esc(buf) + '</span>' : esc(buf);
+    buf = ''; };
+  raw.forEach((ch, i) => { const k = f[i]; if (k !== cur) { flush(); cur = k; } buf += ch; });
+  flush();
+  inMirror.innerHTML = html + '\u200b';   // 끝 줄바꿈 뒤 빈 줄도 높이를 갖게
+}
+function styleInplace(){
+  if (!inplace) return;
+  const stage = $('stage'), st = current(), cv = stage.querySelector('canvas');
+  const k = cv && cv.width ? cv.getBoundingClientRect().width / cv.width : 0.6;
+  const size = 110 * k;
+  const c = cssOf(st.font), box = st.box && st.box.shape !== 'none' ? st.box : null;
+  Object.assign(inBox.style, {
+    fontFamily: "'" + fam(st.font, st.w) + "', 'Noto Sans KR', sans-serif",
+    fontWeight: c ? String(st.w || 400) : 'normal',
+    fontSize: size + 'px',
+    lineHeight: String((box && box.shape !== 'circle' ? 1.42 : 1.25) * (st.lh || 100) / 100),
+    letterSpacing: ((st.ls || 0) / 100) + 'em',
+    textAlign: (st.curve && st.curve !== 'none') ? 'center' : (st.align || 'center'),
+    background: box ? box.color : '',
+    borderRadius: box ? (box.shape === 'line' ? '0.12em' : '999px') : '8px',
+    padding: box ? '0.22em 0.5em' : '0.12em 0.25em',
+  });
+  // 글자색(그라데이션이면 첫 색)과 테두리 — 안쪽 테 + 바깥 테 두께를 합쳐 한 겹으로(획 뒤에 칠해 글자 살은 그대로)
+  const ow = (st.outlineW || 0) + (st.outerW || 0), edge = st.outerW ? st.outer : st.outline;
+  inMirror.style.color = st.grad ? st.grad[0] : st.color;
+  inMirror.style.webkitTextStroke = ow ? (ow * 0.015) + 'em ' + edge : '0';
+  stage.classList.toggle('dark', needsDark(st));
+  paintMirror();
+  fitInplace(size);
+  stageTip(st);
+}
+// 책상보다 넓어지면 글자 칸 전체(글자·여백·테두리 모두 em)를 줄인다 — 넘쳐서 글자 칸이 옆으로 밀리면 커서가 보이는 글자와 어긋난다
+function fitInplace(size){
+  const avail = $('stage').clientWidth - 48, w = inBox.offsetWidth;
+  if (w > avail) inBox.style.fontSize = (size * avail / w) + 'px';
+}
+function openInplace(ev){
+  const stage = $('stage');
+  if (stage.classList.contains('editing')) return;
+  if (!inplace) {
+    inBox = document.createElement('div'); inBox.className = 'inplace-box';
+    inMirror = document.createElement('div'); inMirror.className = 'inplace-mirror'; inMirror.setAttribute('aria-hidden', 'true');
+    inplace = document.createElement('textarea');
+    inplace.className = 'inplace'; inplace.setAttribute('aria-label', '문구'); inplace.maxLength = 40;
+    inplace.wrap = 'off'; inplace.spellcheck = false;
+    inBox.append(inMirror, inplace); stage.appendChild(inBox);
+    inplace.addEventListener('input', () => { S.text = inplace.value; S.touched = true; $('txt').value = S.text; fit(); styleInplace(); drawSoon(); });
+    inplace.addEventListener('keydown', e => { if (e.key === 'Escape' || (e.key === 'Enter' && (e.ctrlKey || e.metaKey))) { e.preventDefault(); e.stopPropagation(); inplace.blur(); } });
+    inplace.addEventListener('scroll', () => { inplace.scrollTop = 0; inplace.scrollLeft = 0; });
+    inplace.addEventListener('blur', () => { stage.classList.remove('editing'); draw(); });
+  }
+  inplace.value = S.text;
+  stage.classList.add('editing');
+  styleInplace();
+  inplace.focus();
+  // 누른 자리에 커서 — 글자 칸에서 그 점이 몇 번째 글자인지 묻고, 모르면 끝에
+  let at = inplace.value.length;
+  if (ev && ev.clientX != null && document.caretPositionFromPoint) {
+    const cp = document.caretPositionFromPoint(ev.clientX, ev.clientY);
+    if (cp && cp.offsetNode === inplace) at = cp.offset;
+  }
+  inplace.setSelectionRange(at, at);
+}
+// 그림 아래 안내 — 강조가 켜진 꾸밈이면 [대괄호]로 고르는 법을 함께(PC 는 왼쪽 문구 칸 안내가 없어서, 12/10 사용자님 "강조를 대괄호로 한다는 안내가 없는데?")
+function stageTip(st){
+  const stage = $('stage'), auto = !!(st.hl || st.marker), ed = stage.classList.contains('editing');
+  stage.dataset.tip = ed ? (auto ? '강조할 곳은 [대괄호]로 감싸요 · 바깥을 누르거나 Esc 면 꾸밈이 다시 입혀져요' : '바깥을 누르거나 Esc 면 꾸밈이 다시 입혀져요')
+                         : (auto ? '눌러서 바로 고치기 · [대괄호]로 감싸면 그곳이 강조돼요' : '눌러서 바로 고치기');
+}
+function wireInplace(){
+  const stage = $('stage');
+  stage.tabIndex = 0; stage.setAttribute('role', 'button'); stage.setAttribute('aria-label', '문구 고치기 — 누르면 그림 위에서 바로 써요');
+  stage.addEventListener('mousedown', e => { if (e.target === inplace) return;
+    if (matchMedia('(max-width:860px)').matches) { e.preventDefault(); $('txt').focus(); return; }   /* 휴대폰은 그림 위 입력칸으로 */
+    if (stage.classList.contains('editing')) { e.preventDefault(); inplace.focus(); return; } e.preventDefault(); openInplace(e); });
+  stage.addEventListener('keydown', e => { if (e.target === stage && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openInplace(); } });
+  addEventListener('resize', () => { if (stage.classList.contains('editing')) styleInplace(); });
+}
+
 function fit(){ const t = $('txt'); t.style.height = 'auto'; t.style.height = (t.scrollHeight + 3) + 'px'; }
 addEventListener('load', fit); addEventListener('resize', fit);
 
 function wire(){
   $('txt').addEventListener('input', e => { S.text = e.target.value; S.touched = true; fit(); drawSoon(); });
+  wireInplace();
   swatches($('col'), COLORS, cl => setOver({ color: cl, grad: null }));
   swatches($('hcol'), HCOLORS, cl => { const st = current(); setOver(st.marker ? { marker: cl } : { hl: cl, marker: null }); });
   const pick = (id, attr, fn) => { $(id).onclick = e => {
@@ -1306,7 +1491,9 @@ lateFont(h[0]);   // 페이지를 만든 뒤 등록된 폰트면 사이트에 �
   if(ad && mq.matches) recs.appendChild(ad);
   function place(){
     if(mq.matches){ recs.insertBefore(uses, recs.firstChild); bgrow.setAttribute('data-g', 'color'); reset.setAttribute('data-g', 'color'); ctl.appendChild(bgrow); ctl.appendChild(reset); }
-    else { top.insertBefore(uses, top.firstChild); under.appendChild(bgrow); under.appendChild(reset); }
+    else { $('usesGrp').appendChild(uses); under.appendChild(bgrow); under.appendChild(reset); }
+    // 12/10 PC 는 문구 칸을 왼쪽 패널 맨 위(추천 꾸밈 제목 바로 위)로 — 휴대폰은 캔버스 위 그대로
+    if(mq.matches) top.appendChild($('txtGrp')); else ed.querySelector('.ed-side').insertBefore($('txtGrp'), ed.querySelector('.ed-side').firstChild);
   }
   mq.addEventListener('change', place); place();
 })();
