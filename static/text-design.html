@@ -348,15 +348,15 @@ html.ed-td .ed .top .lbl{display:none}
   html.ed-td .ed .dock{padding:8px 18px;gap:14px}
 }
 /* ── 그림 위에서 바로 고치기 (12/10) ── */
-html.ed-td .ed .stage{cursor:text}
+html.ed-td .ed .stage canvas{cursor:text}
 html.ed-td .ed .stage:focus-visible{outline:2px solid var(--accent);outline-offset:-4px}
 html.ed-td .ed .stage::after{content:attr(data-tip);position:absolute;left:50%;bottom:16px;transform:translate(-50%,4px);padding:6px 12px;border-radius:999px;
   background:rgba(17,17,17,.78);color:#fff;font:600 12.5px/1.2 var(--ui);letter-spacing:-.2px;white-space:nowrap;pointer-events:none;opacity:0;
   transition:opacity .16s ease-out,transform .16s ease-out}
-html.ed-td .ed .stage:hover::after,html.ed-td .ed .stage:focus-visible::after{opacity:1;transform:translate(-50%,0)}
+html.ed-td .ed .stage:has(canvas:hover)::after,html.ed-td .ed .stage:focus-visible::after{opacity:1;transform:translate(-50%,0)}
 html.ed-td .ed .stage.editing::after{opacity:1;transform:translate(-50%,0)}
 html.ed-td .ed .stage canvas{transition:outline-color .15s ease-out;outline:2px solid transparent;outline-offset:3px}
-html.ed-td .ed .stage:hover canvas{outline-color:color-mix(in srgb,var(--accent) 45%,transparent)}
+html.ed-td .ed .stage canvas:hover{outline-color:color-mix(in srgb,var(--accent) 45%,transparent)}
 html.ed-td .ed .stage.editing canvas{visibility:hidden}
 html.ed-td .ed .inplace-box{display:none}
 html.ed-td .ed .stage.editing .inplace-box{display:block;background-color:var(--chk-a);
@@ -373,7 +373,7 @@ html.ed-td .ed .inplace{position:absolute;inset:0;width:100%;height:100%;box-siz
 html.ed-td .ed .inplace::selection{background:color-mix(in srgb,var(--accent) 28%,transparent);color:transparent}
 /* PC 는 그림 위에서 고치니 왼쪽 문구 칸을 감춘다 — 휴대폰은 그림 위 입력칸 그대로 */
 @media (min-width:861px){ html.ed-td .ed .ed-side>#txtGrp{display:none} }
-@media (max-width:860px){ html.ed-td .ed .stage{cursor:auto} html.ed-td .ed .stage::after{display:none} html.ed-td .ed .stage:hover canvas{outline-color:transparent} }
+@media (max-width:860px){ html.ed-td .ed .stage canvas{cursor:auto} html.ed-td .ed .stage::after{display:none} html.ed-td .ed .stage canvas:hover{outline-color:transparent} }
 @media (max-width:1180px){ html.ed-td .ed .ed-lead{display:none} }
 @media (max-height:760px) and (min-width:861px){
   html.ed-td .ed .hint{display:none}
@@ -1330,7 +1330,9 @@ function wireInplace(){
   stage.tabIndex = 0; stage.setAttribute('role', 'button'); stage.setAttribute('aria-label', '문구 고치기 — 누르면 그림 위에서 바로 써요');
   stage.addEventListener('mousedown', e => { if (e.target === inplace) return;
     if (matchMedia('(max-width:860px)').matches) { e.preventDefault(); $('txt').focus(); return; }   /* 휴대폰은 그림 위 입력칸으로 */
-    if (stage.classList.contains('editing')) { e.preventDefault(); inplace.focus(); return; } e.preventDefault(); openInplace(e); });
+    // 안쪽은 그림(바둑판 판)과 글자 칸뿐 — 둘레의 회색 책상은 '바깥'이다(12/10 사용자님 "회색 부분도 바깥으로")
+    if (stage.classList.contains('editing')) { if (!inBox.contains(e.target)) inplace.blur(); return; }
+    if (e.target.tagName === 'CANVAS') { e.preventDefault(); openInplace(e); } });
   stage.addEventListener('keydown', e => { if (e.target === stage && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openInplace(); } });
   addEventListener('resize', () => { if (stage.classList.contains('editing')) styleInplace(); });
 }
