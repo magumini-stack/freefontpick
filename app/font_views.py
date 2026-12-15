@@ -214,7 +214,7 @@ def view_order(db, days: int = 30) -> list:
 # 참조하는 외래키라 담을 수 없다. PageView(kind, key, day) 에 따로 쌓는다.
 # 거르는 규칙은 위와 똑같이 쓴다 — 봇, 그리고 30분 내 같은 페이지 새로고침.
 
-def record_page(request, kind: str, key: str, db) -> bool:
+def record_page(request, kind: str, key: str, db, dedup: bool = True) -> bool:
     """이 페이지 조회를 한 번 센다. 세지 않았으면 False.
 
     실패해도 예외를 밖으로 내보내지 않는다 — 지표 때문에 페이지가 안 뜨면
@@ -229,7 +229,8 @@ def record_page(request, kind: str, key: str, db) -> bool:
         key = (key or "")[:120]
         # 폰트 id 자리에 문자열을 넣어 같은 잠깐-기억 표를 함께 쓴다.
         # 폰트 쪽은 int 라 열쇠가 겹치지 않는다.
-        if _too_soon(_client_ip(request), "%s:%s" % (kind, key)):
+        # dedup=False: 한 사람이 여러 번 누르는 게 곧 사용량인 칸(챗봇 대화 등)은 30분 묶음을 건너뛴다.
+        if dedup and _too_soon(_client_ip(request), "%s:%s" % (kind, key)):
             return False
 
         today = date.today()

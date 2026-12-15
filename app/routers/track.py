@@ -81,6 +81,27 @@ TDTD_AD_SPOTS = {
 }
 
 
+# 우측 하단 'AI 추천폰트' 챗봇(static/chatbot.js) 사용량 — 2026-12-15 사용자님 "관리자 통계에 넣어줘".
+# 열기는 같은 사람이 30분 안에 다시 열면 한 번(= 대략 사용한 사람 수), 나머지는 누를 때마다 센다(= 사용량).
+# 직접 쓴 문장의 내용은 보내지 않는다 — 몇 번 썼는지만 센다.
+CHATBOT_EVENTS = {
+    "open": "챗봇 열기 (같은 사람 30분 안 재열기는 한 번)",
+    "chip": "질문 칩 고르기 (용도·분위기·굵기·더 보기 등)",
+    "text": "직접 말하기 (입력창·예시 문구)",
+    "pick": "추천 폰트 카드 누르기",
+}
+
+
+@router.post("/api/track/chatbot", include_in_schema=False)
+def track_chatbot(request: Request, ev: str = "", db: Session = Depends(get_db)):
+    if ev in CHATBOT_EVENTS:
+        try:
+            record_page(request, "chatbot", ev, db, dedup=(ev == "open"))
+        except Exception:
+            pass
+    return Response(status_code=204)
+
+
 @router.post("/api/track/tdtd-ad", include_in_schema=False)
 def track_tdtd_ad(request: Request, spot: str = "", db: Session = Depends(get_db)):
     # 11/10 부터 배너는 관리자 '배너 관리' 탭에서 늘고 준다(app/routers/banners.py) — 자리 이름은 home·fonts 뒤에

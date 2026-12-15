@@ -184,6 +184,25 @@ def home_tool_stats(days: int = 30, _admin=Depends(require_password_changed),
             for k, label in HOME_TOOLS.items()]
 
 
+@router.get("/chatbot")
+def chatbot_stats(days: int = 30, _admin=Depends(require_password_changed),
+                  db: Session = Depends(get_db)):
+    """'AI 추천폰트' 챗봇 사용량 (app/routers/track.py, 2026-12-15부터 센다). 안 쓰인 항목도 0 으로 넣는다."""
+    from .track import CHATBOT_EVENTS
+    since, today, days = _span(days)
+    total, on_today = {}, {}
+    for key, day, n in db.execute(
+        select(PageView.key, PageView.day, func.sum(PageView.count))
+        .where(PageView.kind == "chatbot", PageView.day >= since)
+        .group_by(PageView.key, PageView.day)
+    ).all():
+        total[str(key)] = total.get(str(key), 0) + int(n or 0)
+        if day == today:
+            on_today[str(key)] = int(n or 0)
+    return [{"key": k, "label": label, "count": total.get(k, 0), "today": on_today.get(k, 0)}
+            for k, label in CHATBOT_EVENTS.items()]
+
+
 @router.get("/tdtd-ad")
 def tdtd_ad_stats(days: int = 30, _admin=Depends(require_password_changed),
                   db: Session = Depends(get_db)):

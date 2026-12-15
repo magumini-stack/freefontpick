@@ -88,6 +88,8 @@
   function save() { try { sessionStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]; }); }
   function ga(name, p) { try { if (window.gtag) window.gtag('event', name, p || {}); } catch (e) {} }
+  // 관리자 통계용 사용량 기록(2026-12-15) — open·chip·text·pick. 직접 쓴 문장의 내용은 보내지 않는다. app/routers/track.py
+  function track(ev) { try { navigator.sendBeacon('/api/track/chatbot?ev=' + ev); } catch (e) {} }
 
   // ── 화면 ───────────────────────────────────────────────────────
   var CSS = '' +
@@ -168,10 +170,10 @@
       var a = e.target.closest('[data-a]');
       if (a) { if (a.dataset.a === 'close') setOpen(false); else if (a.dataset.a === 'reset') restart(); return; }
       var c = e.target.closest('.ffc-chip');
-      if (c) { c.parentNode.querySelectorAll('.ffc-chip').forEach(function (x) { x.classList.remove('on'); }); c.classList.add('on'); onChip(c.dataset.k, c.dataset.v, c.textContent); return; }
+      if (c) { c.parentNode.querySelectorAll('.ffc-chip').forEach(function (x) { x.classList.remove('on'); }); c.classList.add('on'); if (c.dataset.k !== 'ex') track('chip'); onChip(c.dataset.k, c.dataset.v, c.textContent); return; }
       if (e.target.closest('.ffc-tip')) setOpen(true, true);
       var it = e.target.closest('.ffc-item');
-      if (it) { ga('chatbot_pick', {font_id: it.dataset.id}); save(); }
+      if (it) { ga('chatbot_pick', {font_id: it.dataset.id}); track('pick'); save(); }
     });
     input.addEventListener('input', function () { send.disabled = !input.value.trim(); });
     root.querySelector('form').addEventListener('submit', function (e) {
@@ -187,7 +189,7 @@
     root.classList.toggle('anim', !!anim);
     root.classList.toggle('open', v);
     if (v) {
-      ga('chatbot_open');
+      ga('chatbot_open'); track('open');
       boot().then(function () { if (!S.msgs.length) greet(); scrollEnd(true); if (anim && window.innerWidth > 600) input.focus(); });
       scrollEnd(true);
     }
@@ -368,6 +370,7 @@
   }
 
   function onText(raw, fromChip) {
+    track('text');
     boot().then(function () {
       push({r: 'u', t: raw});
       var t = raw.toLowerCase().replace(/[\s.,!?~…·ㅋ"'“”‘’()]+/g, '');   // 공백·문장부호는 없애고 찾는다

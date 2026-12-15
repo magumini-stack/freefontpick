@@ -741,6 +741,15 @@
       </table>
     </div>
 
+    <h3 style="font-size:14px;font-weight:800;margin:22px 0 10px">AI 추천폰트 챗봇 사용량
+      <span style="font-weight:500;font-size:12px;color:var(--text-muted);margin-left:6px">2026-12-15부터 셉니다 · '열기'만 같은 사람이 30분 안에 다시 열면 한 번, 나머지는 누른 횟수 그대로 · 직접 쓴 문장의 내용은 저장하지 않습니다</span></h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>항목</th><th style="width:90px;text-align:center">오늘</th><th style="width:190px">기간 합계</th></tr></thead>
+        <tbody id="stBotBody"></tbody>
+      </table>
+    </div>
+
     <h3 style="font-size:14px;font-weight:800;margin:22px 0 10px">타닥타닥 배너 클릭
       <span style="font-weight:500;font-size:12px;color:var(--text-muted);margin-left:6px">2026-10-07부터 셉니다 · 10/13부터 구독 배너와 앱 다운로드 배너가 한 자리에서 번갈아 나옵니다 · 같은 사람이 30분 안에 다시 누르면 한 번</span></h3>
     <div class="table-wrap">
@@ -2923,13 +2932,14 @@ async function refreshStats(){
   const days = document.getElementById('stDays').value || '30';
   const cards = document.getElementById('stCards');
   cards.innerHTML = '<div class="st-card"><b>…</b><span>불러오는 중</span></div>';
-  let sum, daily, hubs, fonts, tools, tdtd;
+  let sum, daily, hubs, fonts, tools, tdtd, bot;
   try {
-    [sum, daily, hubs, fonts, tools, tdtd] = await Promise.all([
+    [sum, daily, hubs, fonts, tools, tdtd, bot] = await Promise.all([
       stGet('summary', days), stGet('daily', days),
       stGet('hubs', days), stGet('fonts', days),
       stGet('home-tools', days).catch(() => []),   // 메인 4칸 클릭 (app/routers/track.py)
       stGet('tdtd-ad', days).catch(() => []),      // 타닥타닥 구독 배너 클릭 (2026-10-07)
+      stGet('chatbot', days).catch(() => []),      // AI 추천폰트 챗봇 사용량 (2026-12-15)
     ]);
   } catch(e){
     cards.innerHTML = '<div class="st-card"><b>—</b><span>통계를 불러오지 못했어요</span></div>';
@@ -2944,7 +2954,15 @@ async function refreshStats(){
     + `<div class="st-card"><b>${stNum(sum.home_tool_clicks)}</b><span>메인 4칸 메뉴 클릭</span></div>`
     + `<div class="st-card"><b>${stNum(sum.convert_views)}</b><span>폰트 변환 열람</span></div>`
     + `<div class="st-card"><b>${stNum(sum.convert_downloads)}</b><span>폰트 변환 받기</span></div>`
-    + `<div class="st-card"><b>${stNum(sum.tdtd_ad_clicks || 0)}</b><span>타닥타닥 배너 클릭</span></div>`;
+    + `<div class="st-card"><b>${stNum(sum.tdtd_ad_clicks || 0)}</b><span>타닥타닥 배너 클릭</span></div>`
+    + `<div class="st-card"><b>${stNum((bot.find(b => b.key === 'open') || {}).count || 0)}</b><span>챗봇 열기</span></div>`;
+
+  /* AI 추천폰트 챗봇 — 열기·칩·말하기·카드 누르기 네 줄(app/routers/track.py CHATBOT_EVENTS) */
+  const maxBot = Math.max(1, ...bot.map(b => b.count));
+  document.getElementById('stBotBody').innerHTML = bot.map(b =>
+      `<tr><td><b>${stEsc(b.label)}</b></td><td style="text-align:center">${stNum(b.today)}</td>`
+    + `<td>${stBar(b.count, maxBot)}</td></tr>`).join('')
+    || '<tr><td colspan="3" class="st-empty">아직 기록이 없어요</td></tr>';
 
   /* 타닥타닥 배너 — 자리 × 그림(구독·앱 다운로드) 네 줄, 늘 같은 순서(app/routers/track.py TDTD_AD_SPOTS) */
   const maxTdtd = Math.max(1, ...tdtd.map(t => t.clicks));
