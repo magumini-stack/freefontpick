@@ -146,6 +146,8 @@ def sitemap(db: Session = Depends(get_db)):
         # 빈 편집기보다 '무엇을 만들 수 있는지'가 검색 결과에 더 맞는다.
         {"loc": f"{SITE_URL}/gif/templates", "priority": "0.8", "changefreq": "weekly"},
         {"loc": f"{SITE_URL}/gif", "priority": "0.7", "changefreq": "weekly"},
+        # 폰트 조합 찾기 — 헤더 메뉴에 있는 대표 도구인데 사이트맵에 빠져 있었다(2026-12-24).
+        {"loc": f"{SITE_URL}/font-pair", "priority": "0.8", "changefreq": "weekly"},
         # 폰트 변환(2026-10-06) — 변환은 브라우저에서 하고 페이지 자체는 거의 안 바뀐다.
         {"loc": f"{SITE_URL}/font-convert", "priority": "0.8", "changefreq": "monthly"},
         # 추천 폰트 자판기(2026-10-16) — 뽑기는 브라우저에서, 후보는 가끔 다시 만든다.
