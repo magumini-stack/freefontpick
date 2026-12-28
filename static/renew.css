@@ -277,6 +277,8 @@ body:has(.g-drop) .btn:active,body:has(.g-drop) .opt label:active{
   margin-bottom:16px;box-shadow:var(--shadow-card)}
 .col-main section.blk:first-child{padding-top:30px!important}
 .col-main section.blk.hidden{display:none}
+/* 왼쪽 맨 아래 카드는 아래 여백 없이 끝낸다 — 오른쪽 '같은 계열 폰트' 카드(맨 끝까지 내려와 붙는 옆 칸)와 아래 끝이 같게(12/28) */
+.col-main section.blk:last-child{margin-bottom:0}
 .btn-dl,.cta .btn{border-radius:999px;font-weight:600;letter-spacing:-.005em}
 .btn-design{border:0;border-radius:999px;background:rgba(118,118,128,.12)}
 .btn-design:hover{background:rgba(118,118,128,.2)}
