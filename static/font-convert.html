@@ -102,8 +102,11 @@ if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)
            auto 두 줄이면 그 높이를 반씩 나눠 가져 놓는 칸 아래에 빈 틈이 생겼다(10/6 사용자님 지적) */
         grid-template-rows:auto 1fr}
   .g-drop{grid-area:drop;min-width:0}
-  .g-list{grid-area:list;min-width:0}
-  .convert-ad{margin-top:36px}
+  /* 광고 칸은 오른쪽 설정 칸 맨 아래 선까지 세로로 늘린다(12/28 사용자님) — 결과 칸이 왼쪽 아랫줄(1fr)을 다 받아
+     flex 로 광고가 남는 높이를 차지하고, 광고는 그 안 가운데에 놓는다. 광고가 안 뜨면 칸째 접힌다(header.css). */
+  .g-list{grid-area:list;min-width:0;align-self:stretch;display:flex;flex-direction:column}
+  .convert-ad{margin-top:24px;flex:1 1 auto;min-height:268px;display:flex;flex-direction:column;justify-content:center}
+  .convert-ad ins.adsbygoogle{width:100%}
   .side{grid-area:side;position:sticky;top:20px;display:flex;flex-direction:column;gap:16px}
   .card{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:20px}
   .card h2{font-size:13px;font-weight:700;color:var(--text-secondary);margin:0 0 12px;letter-spacing:.2px}
@@ -293,11 +296,11 @@ if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)
         </div>
       </div>
 
-      <!-- 가로형 광고 (2026-10-07 사용자님) — 결과 칸의 맨 끝.
+      <!-- 직사각형 광고 (2026-10-07 가로형 → 12/28 사용자님 '세로 사이즈 키워 박스에 맞추기') — 결과 칸의 맨 끝.
            처음엔 결과가 비어 있어 놓는 칸·안내 바로 아래에 보이고, 변환하면 결과(#list·#outCard)가
            위에 쌓여 저절로 맨 아래로 내려간다. 광고를 옮기지 않는다 — 뜬 광고를 옮기면 다시 불린다.
            받기 단추와 헷갈리지 않게 위를 넉넉히 띄운다. 번호는 app/header.py AD_SLOTS -->
-      <div class="ffp-ad convert-ad" data-ad-key="convert_bottom" data-ad-format="horizontal"><span class="ffp-ad-lbl">광고</span></div>
+      <div class="ffp-ad convert-ad" data-ad-key="convert_bottom" data-ad-format="rectangle"><span class="ffp-ad-lbl">광고</span></div>
     </section>
 
     <aside class="side" aria-label="변환 설정">
