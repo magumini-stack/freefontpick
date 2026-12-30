@@ -22,6 +22,7 @@ from fastapi.responses import (FileResponse, HTMLResponse, JSONResponse,
 from starlette.exceptions import HTTPException as StarletteHTTPException
 from starlette.middleware.sessions import SessionMiddleware
 
+from .blocked_nets import BlockNetsMiddleware
 from .compress import SelectiveGZipMiddleware
 from . import content_cache
 from .database import SessionLocal as _SessionLocal
@@ -491,6 +492,9 @@ class HeadAsGetMiddleware:
 
 
 app.add_middleware(HeadAsGetMiddleware)
+
+# 봇 서버 대역(텐센트 클라우드) 차단 — HEAD 처리보다도 바깥, 맨 마지막에 등록한다(2026-12-30)
+app.add_middleware(BlockNetsMiddleware)
 
 # API 라우터 등록
 app.include_router(auth.router)
