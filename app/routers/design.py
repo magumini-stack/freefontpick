@@ -258,6 +258,7 @@ def render_home_sections(sections: list, banner_items: str = "") -> str:
     banner_items: 쓰는 자리 바 아래 배너 <a> 들(banners.roll_items(db, 'home'))."""
     if not sections:
         return ""
+    from ..header import AD_SLOTS
     chips = "".join(
         f'<a class="use-chip" href="#use-{_esc(s["slug"])}">{_esc(s["title"])}</a>'
         for s in sections)
@@ -305,6 +306,11 @@ def render_home_sections(sections: list, banner_items: str = "") -> str:
             f'<a class="more" href="{_esc(s.get("href") or "/use/" + s["slug"])}">'
             f'{_esc(s.get("more") or str(s["count"]) + "종 전체 보기 →")}</a></div>'
             f'<div class="font-grid">{"".join(cards)}</div></section>')
+        # 12/30 사용자님: 유튜브 썸네일과 브이로그 자막 사이에 맨 아래 광고와 같은 크기로 하나 더.
+        # 번호가 없으면(AD_SLOTS) 칸째 그리지 않는다 — 빈 상자가 나가지 않게.
+        if s["slug"] == "thumbnail" and AD_SLOTS.get("home_mid"):
+            html.append('<div class="ffp-ad home-mid-ad" data-ad-key="home_mid">'
+                        '<span class="ffp-ad-lbl">광고</span></div>')
     return "".join(html)
 
 
