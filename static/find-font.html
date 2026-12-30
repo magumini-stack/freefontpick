@@ -285,6 +285,8 @@ transition:border-color .15s;}
     .ff-none{font-size:13px;color:var(--text-secondary);margin-top:12px;padding:12px;border:1px dashed var(--border-hover);border-radius:var(--radius-sm)}
     .ff-board-title{font-size:16px;font-weight:800;margin:26px 0 4px;letter-spacing:-.3px}
     .ff-board-sub{font-size:13px;color:var(--text-secondary);margin-bottom:12px}
+    /* 이미지 올리는 칸 아래 가로 띠 광고(12/30 사용자님). 결과는 위 카드 안에 그려지므로 광고가 결과를 가리지 않는다. */
+    .ff-bottom-ad{margin:16px 0 0}
     @media(max-width:640px){.ff-wrap{padding:0 16px}.ff-card{padding:16px 14px 14px}.ff-imgwrap img{max-height:360px}}
   </style>
 </head>
@@ -338,6 +340,7 @@ transition:border-color .15s;}
         <p class="ff-none" id="ffNone" hidden>비슷한 폰트를 찾지 못했어요. 아래에서 질문을 남겨 보세요.</p>
       </div>
     </div>
+    <div class="ffp-ad ff-bottom-ad" data-ad-key="find_bottom" data-ad-format="horizontal"><span class="ffp-ad-lbl">광고</span></div>
   </section>
 
   <main class="main">

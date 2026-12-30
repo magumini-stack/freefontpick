@@ -77,6 +77,16 @@
        line-height:1.6;min-height:100vh;padding-top:57px}
 
   .fp-wrap{max-width:1240px;margin:0 auto;padding:18px 24px 60px}
+  /* 오른쪽 세로 광고 160×600 (12/30 사용자님). 화면이 1430px 이상일 때만 — 본문 폭(1192)은 그대로 두고
+     오른쪽에 칸을 더한다. 좁은 화면에서는 칸 자체를 감춘다(상세페이지 .sky 와 같은 방식). */
+  .fp-sky{display:none}
+  @media(min-width:1430px){
+    .fp-wrap{max-width:1428px;display:grid;grid-template-columns:minmax(0,1fr) 160px;column-gap:28px;align-items:start}
+    .fp-main{min-width:0}
+    .fp-sky{display:block;position:sticky;top:84px;margin-top:64px}
+    .fp-sky-ad{width:160px;min-height:600px}
+    .fp-sky-ad ins.adsbygoogle{width:160px;height:600px}
+  }
 
   /* ── 상단 바 ───────────────────────────────────────── */
   .fp-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px}
@@ -526,6 +536,7 @@
 <!--FFP_HEADER-->
 
 <main class="fp-wrap">
+<div class="fp-main">
 
   <div class="fp-bar">
     <div class="fp-seg" id="fpScript">
@@ -571,6 +582,8 @@
 
   {{FFP_PAIR_GUIDE}}
 
+</div><!-- /fp-main -->
+<aside class="fp-sky" aria-label="광고"><div class="ffp-ad fp-sky-ad" data-ad-key="pair_side"><span class="ffp-ad-lbl">광고</span></div></aside>
 </main>
 
 
